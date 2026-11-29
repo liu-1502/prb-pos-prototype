@@ -1902,6 +1902,8 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .paid-left{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .paid-left b{color:var(--ink)}
 .paid-two{display:flex;gap:10px;width:100%}
+.paid-q{margin:16px 0 0;font-size:15px;line-height:22px;font-weight:600;color:var(--ink);text-align:center}
+.paid-q + .paid-two .paid-btn{margin-top:10px}
 /* REFUND dung CHUNG kieu danh sach voi Void (nguoi dung chot 29/11): dong khong vien, dau check o dau dong (.vd-ls / .vd-l).
    Truoc do moi dong la mot o co vien, dong dang chon vien xanh — khac han hop Void du cung mot viec "chon mon". */
 .vd-l:disabled{opacity:.5;cursor:default}
@@ -2312,6 +2314,10 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .ed-sh:has(.ed-tin){align-items:flex-start}
 .ed-sh:has(.ed-tin) > div{flex:1}
 .ed-sh:has(.ed-tin) .badge{margin-top:8px}
+/* Nhan "In use" (nguoi dung bao 29/11: xanh duong cua .badge.ok tren nen xanh la nhat cua khung trong rat chuong).
+   Nay la vien trang + cham xanh brand — cung cham "in use now" o chu thich va tren o ban cua so do. */
+.badge.ed-inuse{display:inline-flex;align-items:center;gap:6px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.badge.ed-inuse i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .ed-side > .fhint:empty{display:none}
 .ed-side > .fhint{margin-top:-4px;font-size:12px;color:var(--bad-ink)}
 .ed-side > .fhint.info{color:var(--muted)}
@@ -3737,6 +3743,12 @@ table.tbl tr.his-d .ord-l{font-size:14px}
    no la mot track dac). Truoc day gop chung mot rule nen vien o nhap bi xoa
    theo, o so ban troi lo lung khong co khung. */
 :root[data-theme="yellow"] .cart-t #standNo,
+/* O TIM KIEM THONG NHAT (nguoi dung chot 29/11): moi o tim — thuc don o man Order, Today's orders, Order history, Stock — cung MOT kieu:
+   KHONG nen, vien 1.5px, cao 44px, vien thuoc; dang go thi vien mau brand. Truoc do bon o co ba kieu (nen trang co bong, nen xanh nhat,
+   vien khong nen). Dat cuoi va lap lai dung cac selector cu de thang ve do uu tien. */
+:root .search,:root[data-layout="modern"] .menu-top .search,:root[data-theme] .menu-top .search,#hisDlg .histool .search,#stockDlg .stk-bar .search{background:transparent;border:1.5px solid var(--line-2);box-shadow:none}
+:root .search.sm,:root .scrim.sheet .search.sm{height:44px}
+:root .search:focus-within,:root[data-layout="modern"] .menu-top .search:focus-within,#hisDlg .histool .search:focus-within,#stockDlg .stk-bar .search:focus-within{border-color:var(--accent)}
 :root[data-theme="yellow"] .signin{background:#fff6e6}
 /* Ban LA: cung vai tro, doi sac theo brand. Chu #171717 tren #eef4f0 dat
    16.08, ban vang tren #fff6e6 dat 16.71 — cung hang. */
@@ -4237,11 +4249,13 @@ html:root[data-theme="leaf"] .fab::before,html:root[data-theme="leaf"] .notif::b
 @keyframes cdNew{from{background:var(--accent-soft)}to{background:transparent}}
 .cd-sum{flex:none;padding:6px 14px 0;border-top:1px solid var(--line);background:var(--surface)}
 .cd-sum .row{display:flex;justify-content:space-between;padding:1px 0;font-size:12px;color:var(--muted)}
-.cd-tot{flex:none;display:flex;align-items:center;justify-content:space-between;margin:6px 8px 8px;padding:10px 14px;border-radius:12px;background:var(--accent);color:#fff}
+/* O TONG la THONG TIN, khong phai nut (nguoi dung bao 29/11: khoi bo goc nen dam tach mep trong y nhu nut Charge).
+   Nay la mot dai phang sat day va hai mep man, nen xanh nhat, khong bo goc; nhan manh bang co chu chu khong bang khoi mau. */
+.cd-tot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:10px 14px 12px;border-top:1px solid var(--line);background:var(--accent-soft);color:var(--ink)}
 .cd-tot span{font-size:13px;font-weight:600}
+.cd-tot span small{display:block;margin-top:1px;font-size:11px;font-weight:500;color:var(--muted)}
 .cd-tot b{font-size:24px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
-.cd-tot.pay{background:var(--ink)}
-.cd-tot.pay span small{display:block;font-size:11px;font-weight:500;opacity:.75}
+.cd-tot.pay b{font-size:28px;line-height:32px;color:var(--accent)}
 /* --- CAM ON --- */
 .cd-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 120%, rgba(255,255,255,.08) 0 46%, transparent 46.3%),var(--accent)}
 .cd-done .cd-logo{width:64px;height:64px;margin-bottom:10px}
@@ -7104,7 +7118,10 @@ function showPayDone(rec, change, left){ S.cdDone = {total:rec.total, change:rec
        : S.paidSess != null
        /* Nut chinh la Keep table open (nguoi dung chot 28/11): phuc vu tai ban, tra tien sau —
           luc thu tien khach thuong VAN CON NGOI; an xong, ve roi moi dong ban. */
-       ? `<div class="paid-two"><button type="button" class="btn grow paid-btn" data-act="pay-shut">Close table</button><button type="button" class="btn primary grow paid-btn" data-act="pay-done">Keep table open</button></div>`
+       /* HOI THANG dieu nhan vien biet (nguoi dung bao 29/11: "Close table" nhin qua giong DONG HOP — cung cho voi nut "Close" cua lan tra
+          mot phan, ma hau qua khac han: ket thuc phien ban). Nay co cau hoi "Have the guests at table 19 left?" va hai nut la CAU TRA LOI:
+          "Yes, close table" / "No, keep it open". Hanh dong pay-shut / pay-done giu nguyen; "close table" van la chu cua PRD (NR-27). */
+       ? `<p class="paid-q" id="paidQ">Have the guests at ${rec.type === 'dine' ? 'table ' + esc(rec.table) : 'this table'} left?</p><div class="paid-two" role="group" aria-labelledby="paidQ"><button type="button" class="btn grow paid-btn" data-act="pay-shut">Yes, close table</button><button type="button" class="btn primary grow paid-btn" data-act="pay-done">No, keep it open</button></div>`
        : `<button type="button" class="btn primary grow paid-btn" data-act="pay-done">Done</button>`}
      </div>`;
 }
@@ -7552,8 +7569,8 @@ function renderSetup(){
       + `<div class="su-rt ${g2 ? 'g2' : 'g1'}" style="--rows:${half}">` + cats.map((c, i) => { const cur = S.route[c.id] || (c.id === 'drinks' ? 'bar' : 'kitchen');
           return `<div class="su-r${g2 && i === half - 1 ? ' nb' : ''}"><span>${esc(c.label)}</span><span class="pseg su-seg" role="group" aria-label="Station for ${esc(c.label)}">${sts.map(st => `<button type="button" data-act="route-set" data-v="${st}" data-c="${c.id}" aria-pressed="${cur === st}">${S.prn[st].label}</button>`).join('')}</span></div>`; }).join('') + `</div>`
       + suH('Dish exceptions', 'A dish that prints at a different station from its menu group.')
-      /* Chua co ngoai le nao: minh hoa phieu -> may in + mot cau noi ro mac dinh, ngay tren dong them (nguoi dung chot 29/11). */
-      + `<div class="su-rt">` + (exc.length ? '' : `<div class="gempty su-nil2"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 9.4 7.8 12.6"></path><path d="M8.8 5.6 10.2 9.8"></path><path d="M11 6.5h12.6v22l-2.1-1.5-2.1 1.5-2.1-1.5-2.1 1.5-2.1-1.5-2.1 1.5z" fill="var(--surface)"></path><path d="M14.3 12h6"></path><path d="M14.3 16h6"></path><path d="M14.3 20h3.2"></path><path d="M27 18h5.6"></path><path d="m30.4 15.4 2.6 2.6-2.6 2.6"></path><path d="M38.2 14.2v-4.4h5.6v4.4"></path><rect x="35.6" y="14.2" width="10.8" height="8.4" rx="1.6" fill="var(--surface)"></rect><rect x="38.2" y="19.6" width="5.6" height="6.6" rx=".6" fill="var(--surface)"></rect></svg><b>No dish exceptions</b><span>Every dish prints at the station of its menu group. Add one below for a dish that should print somewhere else.</span></div>`)
+      /* Chua co ngoai le nao: minh hoa MAY IN dang ra giay (ve lai theo hinh nguoi dung gui 29/11, thay cho hinh phieu -> may in) + mot cau noi ro mac dinh. */
+      + `<div class="su-rt">` + (exc.length ? '' : `<div class="gempty su-nil2"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.4 10.5 8.5"></path><path d="M11.5 2.2 13.3 6"></path><path d="M11.6 16.4a2.4 2.4 0 0 1 2.4-2.4h2.7"></path><path d="M33.5 14h2.5a2.4 2.4 0 0 1 2.4 2.4"></path><path d="M16.7 16.6V7.9a.9.9 0 0 1 .9-.9h11.8l4.1 3.9v5.7z" fill="var(--surface)"></path><path d="M29.4 7.2v2.8a.9.9 0 0 0 .9.9h3"></path><path d="M20.4 11.4h6.9"></path><path d="M20.4 14.1h9.4"></path><rect x="8.6" y="16.6" width="32.7" height="12.9" rx="2.6" fill="var(--surface)"></rect><circle cx="37" cy="20.6" r="1.3"></circle><path d="M13.9 27.9v-1.4a2.2 2.2 0 0 1 2.2-2.2h17.9a2.2 2.2 0 0 1 2.2 2.2v1.4"></path><path d="M17.8 26.8h14.7l2.5 5.9a.9.9 0 0 1-.8 1.3H16a.9.9 0 0 1-.8-1.3z" fill="var(--surface)"></path><path d="M20.4 29.3h9.4"></path><path d="M20.4 31.7h9.6"></path></svg><b>No dish exceptions</b><span>Every dish prints at the station of its menu group. Add one below for a dish that should print somewhere else.</span></div>`)
       + exc.map(id => `<div class="su-r"><span>${esc(BY[id].code)} · ${esc(BY[id].name)}</span><span class="su-ex"><b>${esc(S.prn[S.dishRoute[id]].label)}</b><button type="button" class="btn sm" data-act="su-dr-del" data-v="${id}">Remove</button></span></div>`).join('')
       + `<div class="su-r"><select id="suDrDish" class="su-sel su-wide" aria-label="Dish"><option value="">Choose a dish…</option>${MENU.map(m => `<option value="${m.id}">${esc(m.code)} · ${esc(m.name)}</option>`).join('')}</select><select id="suDrSt" class="su-sel su-st" aria-label="Station">${stOpts('kitchen')}</select><button type="button" class="btn sm" data-act="su-dr-add">Add</button></div></div>`
       + suH('Table slip')
@@ -7742,13 +7759,16 @@ function edSide(){
   const shp = (v, ic, l) => `<button type="button" class="btn" data-act="ed-shape" data-v="${v}" aria-pressed="${(t.shape || 'round') === v}">${ic}${l}</button>`;
   const area = ED.areas.find(x => x.id === t.area), qv = !isNew && S.qrv[t._o] ? S.qrv[t._o] + 1 : 1;
   /* TEN SUA NGAY TREN TIEU DE (nguoi dung chot 29/11): "Table [16]" — o so ban nam trong tieu de, khong con dong Number rieng. */
-  s.innerHTML = `<div class="ed-sh"><div><span class="ed-ttl"><label for="edCode">Table</label><input id="edCode" class="ed-num ed-tin" type="text" inputmode="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(t.id)}"${busy ? ' disabled' : ''} aria-describedby="edCodeErr"></span><small>${esc(area ? area.name || 'Unnamed area' : '')}</small></div>${busy ? '<span class="badge ok">In use</span>' : isNew ? '<span class="badge pend">New</span>' : t.hidden ? '<span class="badge mute">Hidden</span>' : ''}</div>`
+  s.innerHTML = `<div class="ed-sh"><div><span class="ed-ttl"><label for="edCode">Table</label><input id="edCode" class="ed-num ed-tin" type="text" inputmode="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(t.id)}"${busy ? ' disabled' : ''} aria-describedby="edCodeErr"></span><small>${esc(area ? area.name || 'Unnamed area' : '')}</small></div>${busy ? '<span class="badge ed-inuse"><i></i>In use</span>' : isNew ? '<span class="badge pend">New</span>' : t.hidden ? '<span class="badge mute">Hidden</span>' : ''}</div>`
     + `<span class="fhint${busy ? ' info' : ''}" id="edCodeErr" role="alert">${busy ? 'Guests are seated. Change the number after the table closes.' : ''}</span>`
     + sec('',
         `<div class="vd-grp"><span class="vd-k" id="edSk">Shape</span><span class="ed-shp" role="group" aria-labelledby="edSk">${shp('round', ED_RND, 'Round')}${shp('square', ED_SQ, 'Square')}${shp('long', ED_LG, 'Long')}</span></div>`
         + (t.shape === 'long' ? `<div class="ed-row"><span class="vd-k" id="edVk">Direction</span><span class="pseg" role="group" aria-labelledby="edVk"><button type="button" data-act="ed-vert" data-v="0" aria-pressed="${!t.vert}">Across</button><button type="button" data-act="ed-vert" data-v="1" aria-pressed="${!!t.vert}">Down</button></span></div>` : '')
-        + step('edNk', 'Seats', 'ed-seats', '', t.seats, t.seats <= 1, t.seats >= 12))
-    + sec('', (many ? `<div class="vd-grp"><span class="vd-k" id="edAk">Area</span><div class="vd-chips hug" role="group" aria-labelledby="edAk">${ED.areas.map(x => chip('ed-to-area', x.id, x.id === t.area, x.name || 'Unnamed')).join('')}</div></div>` : '') + nudge)
+        )
+    /* Vach duoi khoi Shape (nguoi dung chot 29/11): Seats la mot nhom rieng. Muc Area (chuyen ban sang khu khac) DA BO khoi khung nay
+       theo yeu cau cung ngay; xu ly 'ed-to-area' van con trong code, muon dung lai chi can them lai hang chip. */
+    + sec('', step('edNk', 'Seats', 'ed-seats', '', t.seats, t.seats <= 1, t.seats >= 12))
+    + sec('', nudge)
     + sec('QR code', isNew ? `<p class="ed-tip" style="margin:0">Save first to get a QR code.</p>`
         : `<div class="ed-two"><button type="button" class="btn" data-act="tb-qr-print" data-v="${esc(t._o)}">${EDI_PRN}Print</button><button type="button" class="btn" data-act="tb-qr-new" data-v="${esc(t._o)}">${EDI_NEW}New code</button></div>`
           + (S.qrNote && S.qrNote.id === t._o ? `<p class="ed-qrn" role="status">${EDI_OK}<span>${esc(S.qrNote.text)}</span></p>` : `<p class="ed-tip">Reprint if damaged. New code if copied.</p>`),
