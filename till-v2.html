@@ -959,11 +959,35 @@ html:root[data-theme="leaf"] .cart-body{grid-template-columns:64px auto minmax(0
   html:root[data-theme="leaf"] .cart-body .cart-t #tableWrap,html:root[data-theme="leaf"] .cart-body .cart-t #dlvWrap{margin:0 16px 10px}
   html:root[data-theme="leaf"] .cart-h{padding-right:16px}
 }
+/* ===== RA RESPONSIVE HOP PHU (29/11) — tien to html:root vi khoi nay nam TRUOC cac quy tac goc cua tung hop trong file ===== */
+@media (max-width: 699px){
+  /* Bang thong bao: neo theo nut chuong (right:0, rong 344) nen o man hep troi ra ngoai mep trai. Nay trai het be ngang. */
+  html:root[data-theme][data-layout] .wmenu.nmenu{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 68px);left:12px;right:12px;min-width:0;max-width:none;width:auto}
+  /* Hop tuy chon mon: hang chan xuong dong -> nut Add to order thanh nut rong het, bo vach ngan sau bo dem */
+  html:root #optDlg .dlg-f .step{border-right:0;padding-right:0}
+  html:root #optDlg .dlg-f > #optAdd{flex:1 1 100%}
+  /* Hop thanh toan: le .paywrap con 12px nen chan (le am 20px) tran 8px */
+  html:root[data-theme][data-layout] #payDlg .payfoot{margin-left:-12px;margin-right:-12px}
+  /* Thanh Whole bill / By item / Equal shares: chu "Equal shares" lot ra ngoai nut */
+  html:root #paySplit button{padding-left:4px;padding-right:4px;font-size:13px}   /* o 85px: "Equal shares" 80px chu + le 16px tran 3px */
+  /* Nut chan hop: chu dai ("Refund RM 40.60") khong gay hai dong */
+  html:root .dlg-f:not(.payfoot) > .btn{white-space:nowrap;padding-left:10px;padding-right:10px}
+}
+@media (max-width: 420px){
+  /* Nhan hang: hai o anh canh nhau con 83px chu -> "Invoice p..."; xep mot cot */
+  html:root .phb2{grid-template-columns:minmax(0, 1fr)}
+}
+/* The mon DANG CHON tren dien thoai hep (duoi 380px, the ~159px): gia + bo dem gon can 147px ma chi co 135px -> nut + bi cat.
+   Cung cach voi tablet dung: hang gia xuong dong, moi the cao toi thieu cho truong hop do (chon mon khong doi co the). */
+@media (max-width: 379px){
+  .dish .prow{flex-wrap:wrap;row-gap:6px}
+  .dish .meta{min-height:var(--dish-meta-wrap, 128px)}
+}
 /* TABLET DUNG (700-1023px, vd 768x1024) — 29/11: bon cot 76 + auto + 1fr + 400 chi con ~250px cho menu: hang nhom mon bi
    bop ve 0px (khong thay nhom nao) va luoi mon con MOT cot. Gio cot don 340px, o tim / hang nhom mon / luoi mon xep
    chong trong cot menu, luoi mon toi thieu 140px -> hai cot. */
 @media (min-width: 700px) and (max-width: 1023px){
-  html:root[data-layout="modern"] .work{grid-template-columns:76px minmax(0,1fr) 340px;grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"rail bar cart" "rail mtop cart" "rail cats cart" "rail grid cart"}
+  html:root[data-layout="modern"] .work{grid-template-columns:76px minmax(0,1fr) 340px;grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"rail bar bar" "rail mtop cart" "rail cats cart" "rail grid cart"}   /* thanh tren chay het be ngang nhu ban goc */
   html:root[data-layout="modern"] .grid{grid-template-columns:repeat(auto-fill, minmax(140px, 1fr))}
   html:root[data-layout="modern"] .menu-top .search{flex:1 1 auto}
   /* The ~145px: gia (69) + bo dem (92) khong vua 121px -> the dang chon bi cat. O khoang nay cho hang gia xuong dong,
@@ -1458,6 +1482,7 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
    phan doi chieu khi co thac mac, nen xuong duoi. */
 .sumtot{margin:0;padding:16px 18px;border-top:0;background:color-mix(in srgb, var(--ink) 5%, var(--surface));border-radius:var(--r-md)}
 .sumtot .row{padding:3px 0}
+.sumtot .row > span:last-child{white-space:nowrap}   /* 29/11: 360px gay "RM / 25.80" */
 .sumtot .row.total{margin-top:8px;padding-top:10px;border-top:1px solid var(--line-2);color:var(--ink)}
 .sumtot .row.total span{font-size:19px;font-weight:600}
 @media (max-width:860px){.paywrap{grid-template-columns:1fr}}
@@ -4290,6 +4315,7 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
 .cd-ad p{margin:6px 0 0;font-size:13px;line-height:18px;max-width:20ch}
 .cd-ad .pic{position:absolute;border-radius:50%;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .cd-ad.brand{background:radial-gradient(circle at 100% 100%, rgba(255,255,255,.06) 0 42%, transparent 42.3%),radial-gradient(circle at 100% 100%, rgba(255,255,255,.04) 0 64%, transparent 64.3%),var(--accent);color:#fff}
+.cd-ad.brand{margin:0}   /* 29/11: trung ten voi .brand cua thanh tren (margin-right 6px) -> slide hut 6px, lo dai sang o mep phai */
 .cd-ad.brand .ey{color:rgba(255,255,255,.7)}
 .cd-ad.brand p{color:rgba(255,255,255,.82);max-width:17ch}
 .cd-ad.brand .pic{right:-44px;bottom:-40px;width:184px;height:184px;border:5px solid rgba(255,255,255,.9)}
