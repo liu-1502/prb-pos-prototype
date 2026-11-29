@@ -321,7 +321,7 @@ button:disabled{cursor:not-allowed}
 .switch{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:var(--r-lg);border:0;background:transparent;color:var(--bar-muted);font-size:13px;font-weight:600}
 .switch .track{width:36px;height:20px;border-radius:var(--r-pill);background:var(--line-2);position:relative;transition:background .15s}
 .switch .track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:var(--r-pill);background:#FFFFFF;transition:left .15s}
-.switch[aria-checked="true"] .track{background:#f9a006}
+.switch[aria-checked="true"] .track{background:var(--ink)}   /* nguoi dung chot 29/11: cong tac dang bat mau den, ap cho MOI cong tac (truoc la cam #f9a006, de lan voi mau canh bao) */
 .switch[aria-checked="true"] .track::after{left:18px}
 .user{display:inline-flex;align-items:center}
 .user select{height:44px;border-radius:var(--r-pill);border:0;background:var(--bar-2);color:var(--bar-ink);padding:0 12px;font-size:14px;font-weight:600}
@@ -360,6 +360,8 @@ button:disabled{cursor:not-allowed}
    thanh toan, lich su...) nam tren ca hai. */
 #ordDlg,#stockDlg,#poDlg{z-index:41}
 .scrim:not(.sheet){z-index:42}
+/* Refund mo TU Order history: hai hop cung z-index 42 va #rfDlg dung truoc trong HTML nen bi History che mat (loi tim thay 29/11). */
+#rfDlg{z-index:43}
 .rail .ib:hover{background:var(--surface-2);color:var(--ink)}
 /* Khong ghim Close register xuong day: nut tro ly noi o goc duoi trai dung
    dung cho do. Cac muc don len tren, mot vach ngan tach dieu huong (Till,
@@ -1900,20 +1902,24 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .paid-left{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .paid-left b{color:var(--ink)}
 .paid-two{display:flex;gap:10px;width:100%}
-.rf-ls{display:flex;flex-direction:column;gap:6px}
-.rf-l{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2);font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer}
-.rf-l.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
-.rf-l:disabled{opacity:.5;cursor:default}
-.rf-n{flex:1;min-width:0}
+/* REFUND dung CHUNG kieu danh sach voi Void (nguoi dung chot 29/11): dong khong vien, dau check o dau dong (.vd-ls / .vd-l).
+   Truoc do moi dong la mot o co vien, dong dang chon vien xanh — khac han hop Void du cung mot viec "chon mon". */
+.vd-l:disabled{opacity:.5;cursor:default}
+.vd-ln .vdi-o.rfd{color:var(--muted)}
 .ord-note.rf{color:var(--bad-ink)}
 .btn.rfb{color:var(--bad-ink)}
 .flr-lane .flr-dlv{flex:1 1 auto;min-height:0}
 /* Hai nut xep doc, rong bang nhau, chu co khoang tho (nguoi dung bao 28/11: hai nut ngang khong deu, chu sat vien). */
-.dlv-new{display:grid;grid-template-columns:minmax(0, 1fr);gap:8px;padding:6px 12px 4px}
+/* HAI NUT TAO DON GIAO HANG (nguoi dung yeu cau 29/11: dep hon): hai o canh nhau thay cho hai vien thuoc xep doc.
+   Moi o: logo kenh 36px, ten kenh, dong "+ New order" mau brand. Ca o la mot nut (data-act="dlv-new" nhu cu). */
+.dlv-new{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;padding:8px 12px 14px}
+.dlv-nb{position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:60px;padding:0 8px;border:0;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.dlv-nb .chv{width:32px;height:32px;border-radius:9px;flex:none}   /* 32px: o cot 300px (man 1280) o rong 134px, chu "foodpanda" can 72px */
+.dlv-nt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.dlv-nt b{font-size:14px;line-height:20px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlv-nt small{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;color:var(--accent);white-space:nowrap}
+.dlv-nt small svg{flex:none}
 /* Nut TAO DON (nguoi dung bao 28/11: truoc trong nhu the kenh). Dau + dung dau, chu "New", logo nho — cung ngon ngu voi "+ New" cua Takeaway. */
-.dlv-nb{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:10px;height:44px;padding:0 16px;border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
-.dlv-nb .chv{width:22px;height:22px;border-radius:6px;flex:none}
-.dlv-nb svg.pl{flex:none;color:var(--accent)}
 .dlv-nb:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .dlv-nb:active{transform:scale(.97)}
 .tk.dv .a{grid-column:3;justify-self:end}
@@ -1973,7 +1979,8 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .stk-use b{font-weight:600;color:var(--ink)}
 .stk-da{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .stk-da .btn{min-height:44px;gap:8px;font-size:14px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2)}
-.stk-da .stk-sw{width:auto;min-height:44px;margin-left:auto;padding:0 6px 0 14px;gap:12px;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2);font-weight:600}
+.stk-da .stk-sw{width:auto;min-height:44px;margin-left:auto;padding:0;gap:12px;background:transparent;font-weight:600}   /* khong nen trang, khong vien (nguoi dung chot 29/11): chi chu + cong tac */
+.stk-da .stk-sw:hover{background:transparent}
 .stk-note{margin:0}
 @media (max-width: 699px){
   .stk-hd{display:none}
@@ -2110,7 +2117,14 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .su-c .btn:not(.primary){background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2)}
 .su-rt .su-sw{width:100%;min-height:56px;padding:0;justify-content:space-between;font-weight:500}
 .su-sw{width:100%}
-.su-empty{margin:0;padding:16px 0;font-size:13px;color:var(--muted)}
+.su-rt .su-sw:hover{background:transparent}   /* nen hover cua .wmi la mot o bo goc nho, nam lot thom trong khoi (nguoi dung bao 29/11) */
+.su-wrap.nil{flex:1;display:flex;flex-direction:column}
+.su-nil{flex:1;min-height:280px}
+.su-nil span{max-width:40ch}
+/* Trang thai trong NAM TRONG mot khoi section: thap hon ban ca trang, co vach ngan voi dong them ben duoi. */
+.su-rt > .su-nil2{min-height:0;padding:24px 16px 22px;border-bottom:1px solid var(--line)}
+.su-nil2 svg{width:88px;height:66px;margin-bottom:6px}
+.su-nil2 span{max-width:48ch}
 @media (max-width: 699px){
   .su-cards{grid-template-columns:minmax(0, 1fr)}
   .su-c .su-sel,.su-c .su-in{width:auto;flex:1 1 0;max-width:200px}
@@ -2123,7 +2137,9 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .su-slt{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2);font-size:13px;font-weight:700}
 .su-slt.on{box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
 .su-slt i{font-style:normal;font-weight:500;font-size:12px}
-.su-hl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+/* Danh sach History nam trong MOT khoi co vien bo goc nhu cac section cua Stations and printers (nguoi dung chot 29/11). */
+.su-hl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:0 16px}
+.su-hl > .su-hi:last-child{border-bottom:0}
 .su-hi{display:grid;grid-template-columns:150px minmax(0, 1fr) auto;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .su-ht{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 /* ===== KHU VUC + HINH BAN (dung chung cho so do ban hang, hop chon ban, trinh sua) ===== */
@@ -2242,7 +2258,7 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .ed-g.v{top:0;bottom:0;width:1px;left:calc(50% + (var(--x) - var(--cx)) * var(--u))}
 .ed-g.h{left:0;right:0;height:1px;top:calc(50% + (var(--y) - var(--cy)) * var(--uy))}
 .ed-empty{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0 24px;text-align:center;color:var(--muted);font-size:14px;pointer-events:none}
-.ed-side{width:304px;flex:none;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2)}
+.ed-side{width:304px;flex:none;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2)}
 .ed-sh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;font-size:17px;font-weight:700;letter-spacing:-.005em}
 .ed-side .vd-chips .btn svg{flex:none}
 .ed-side .vd-step .num{min-width:36px}
@@ -2260,6 +2276,48 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .ed-qrn{margin:0;display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.45;color:var(--ink)}
 .ed-qrn svg{flex:none;margin-top:2px;color:var(--accent)}
 .ed-tip{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+/* KHUNG CHI TIET — BAN PHANG (nguoi dung chot 29/11, lan hai: "dinh cuc cuc", the trang dong khoi ton cho).
+   Khong con the trang: cac nhom ngan nhau bang MOT VACH MANH, moi dong la nhan-trai / dieu-khien-phai cao 44px,
+   mep phai cac dieu khien thang hang. Shape la mot thanh chon ba o (pseg) nam cung dong voi nhan. Hanh vi giu nguyen. */
+.ed-sec{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line-2)}
+.ed-lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;font-size:14px;font-weight:500;color:var(--ink)}
+.ed-lbl .mut{font-size:12px}
+.ed-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.ed-row > .vd-k,.ed-sec > .vd-grp > .vd-k{font-size:14px;font-weight:500;color:var(--ink)}
+.ed-side .ed-row .pseg{width:200px;flex:none}
+/* Shape: nhan mot dong, BA CHIP xuong dong duoi va chia deu be ngang (nguoi dung chot 29/11, lan ba: cung dong thi chip dinh sat nhan).
+   Chip cao 40px, vung cham 44px nho ::before; chip dang chon vien va chu mau brand. */
+.ed-shp{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px}
+.ed-shp .btn{position:relative;min-width:0;min-height:40px;height:40px;padding:0 6px;gap:5px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ed-shp .btn::before{content:"";position:absolute;inset:-2px 0}
+.ed-shp .btn[aria-pressed="true"]{color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.ed-shp svg{flex:none;width:14px;height:14px}
+@media (max-width: 1100px){ .ed-shp svg{display:none} }   /* khung chi tiet hep 260px: bo icon de chu khong bi cat */
+.ed-kv{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:26px;font-size:13px}
+.ed-kv span{color:var(--muted)}
+.ed-kv b{font-weight:600;text-align:right}
+.ed-lbl b{font-weight:600}
+.ed-num{width:96px;height:44px;box-sizing:border-box;padding:0 12px;border:1.5px solid var(--line-2);border-radius:var(--r-pill);background:var(--surface);font:inherit;font-size:16px;font-weight:600;text-align:center;color:var(--ink)}
+.ed-num:disabled{background:var(--disabled-bg);color:var(--muted)}
+.ed-sec .fhint:empty{display:none}
+.ed-sec .fhint{margin-top:-4px;color:var(--bad-ink)}
+.ed-sec .fhint.info{color:var(--muted)}
+.ed-sec .ed-tip{margin-top:-2px}
+/* Tieu de sua duoc: o nhap mang co chu cua tieu de, vien mong de biet la bam vao sua duoc. */
+.ed-ttl{display:flex;align-items:center;gap:8px;min-width:0}
+.ed-ttl label{flex:none}
+.ed-tin{width:84px;height:40px;padding:0 12px;font-size:17px;font-weight:700;letter-spacing:-.005em}
+.ed-tin.wide{flex:1;width:auto;min-width:0;text-align:left;padding:0 14px}
+.ed-tin::placeholder{font-weight:500;color:var(--muted)}
+.ed-sh:has(.ed-tin){align-items:flex-start}
+.ed-sh:has(.ed-tin) > div{flex:1}
+.ed-sh:has(.ed-tin) .badge{margin-top:8px}
+.ed-side > .fhint:empty{display:none}
+.ed-side > .fhint{margin-top:-4px;font-size:12px;color:var(--bad-ink)}
+.ed-side > .fhint.info{color:var(--muted)}
+.ed-sh small{display:block;margin-top:4px;font-size:12px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.ed-sh > div{min-width:0}
+.ed-foot2{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line-2)}
 .ed-side .su-r{min-height:36px;font-size:13px}
 .ed-side .su-r > span:first-child{color:var(--ink);font-weight:600}
 .ed-side hr{width:100%;margin:0;border:0;border-top:1px solid var(--line-2)}
@@ -4112,21 +4170,89 @@ html:root[data-theme="leaf"] .fab::before,html:root[data-theme="leaf"] .notif::b
 
 .cartbar,.ph-cart-h{display:none}
 /* Man khach (demo): khung noi goc duoi trai, mo phong mot man ngang nho quay ve phia khach. */
-.cdpanel{position:fixed;left:92px;bottom:16px;z-index:35;width:340px;border-radius:var(--r-lg);background:#1c1c1c;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
-.cd-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;color:#bdbdbd;font-size:12px}
-.cd-bar .x{width:28px;height:28px;color:#bdbdbd;background:transparent}
-.cd-screen{margin:0 8px 8px;padding:14px 16px;min-height:220px;max-height:420px;overflow:auto;border-radius:var(--r-md);background:var(--surface);color:var(--ink)}
-.cd-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-size:15px}
-.cd-h span{color:var(--muted);font-size:13px}
-.cd-l{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}
-.cd-l i{display:block;font-style:normal;color:var(--muted);font-size:12px}
-.cd-sum{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
-.cd-sum .row{padding:2px 0;font-size:13px}
-.cd-sum .row.total{margin-top:6px;color:var(--ink)}
-.cd-sum .row.total span{font-size:22px;font-weight:700}
-.cd-idle,.cd-thanks{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:160px;font-size:22px;color:var(--muted)}
-.cd-thanks b{color:var(--ink);font-size:26px}
-.cd-thanks span{font-size:16px}
+/* LOP 47 (loi nguoi dung bao 29/11: bat Customer display ma khong thay gi): lop cu 35 nam DUOI trang Tables (40), ngan keo (41) va
+   moi hop thoai (42-43), nen chi hien o man Order. Khung gia lap MOT MAN HINH RIENG quay ve khach nen phai nam tren moi trang va hop thoai
+   (ke ca hop thanh toan, de thay "To pay now"); van duoi menu tai khoan (50), ban phim ao va man PIN (55), toast (60). */
+.cdpanel{position:fixed;left:92px;bottom:16px;z-index:47;width:392px;border-radius:20px;background:#141414;box-shadow:0 16px 48px rgba(0,0,0,.38);overflow:hidden}
+.cd-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;color:#a3a3a3;font-size:12px}
+.cd-bar .x{width:28px;height:28px;color:#a3a3a3;background:transparent}
+/* MAN KHACH CO THUONG HIEU (nguoi dung yeu cau 29/11: "don dieu", dung nguon tu papparich.com.sg).
+   Bon trang thai, cung mot khung cao co dinh 340px de khong nhay (300 thi chi thay 2 mon): CHO (quang cao xoay vong), DANG GOI, DANG THU TIEN, CAM ON.
+   Mau: chi ho xanh thuong hieu --accent #0b5144 (do tren logo) + trang; khong them mau moi. Chu cua quang cao lay tu web
+   papparich.com.sg ("Asia's Top Brand!", "The pleasure of variety on your plate", "Lose The Sugar, Not The Taste"); gia lay tu thuc don
+   cua ban thu. Khach KHONG bam duoc gi tren man nay. */
+.cd-screen{position:relative;margin:0 8px 8px;height:340px;overflow:hidden;border-radius:14px;background:var(--surface);color:var(--ink)}
+.cd-logo{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#fff}
+.cd-logo img{width:30px;height:31px;object-fit:contain;display:block}
+.cd-ig{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+/* --- CHO: ba trang quang cao xoay vong 6 giay --- */
+.cd-ads{position:absolute;inset:0}
+.cd-ad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:18px 20px;opacity:0;transition:opacity .6s ease;overflow:hidden}
+.cd-ad.on{opacity:1}
+.cd-ad .ey{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cd-ad h3{margin:6px 0 0;font-size:26px;line-height:30px;font-weight:700;letter-spacing:-.01em;max-width:11ch}
+.cd-ad p{margin:6px 0 0;font-size:13px;line-height:18px;max-width:20ch}
+.cd-ad .pic{position:absolute;border-radius:50%;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cd-ad.brand{background:radial-gradient(circle at 100% 100%, rgba(255,255,255,.06) 0 42%, transparent 42.3%),radial-gradient(circle at 100% 100%, rgba(255,255,255,.04) 0 64%, transparent 64.3%),var(--accent);color:#fff}
+.cd-ad.brand .ey{color:rgba(255,255,255,.7)}
+.cd-ad.brand p{color:rgba(255,255,255,.82);max-width:17ch}
+.cd-ad.brand .pic{right:-44px;bottom:-40px;width:184px;height:184px;border:5px solid rgba(255,255,255,.9)}
+.cd-ad.brand .cd-logo{margin-bottom:14px}
+.cd-ad.soft{background:var(--accent-soft);color:var(--accent-soft-ink)}
+.cd-ad.soft .ey{color:var(--accent)}
+.cd-ad.soft p{color:var(--muted)}
+.cd-ad.soft .pic{right:-20px;top:50%;transform:translateY(-50%);width:176px;height:176px;border:5px solid #fff}
+.cd-pr{display:inline-flex;align-items:baseline;gap:4px;align-self:flex-start;margin-top:14px;padding:6px 14px;border-radius:var(--r-pill);background:var(--accent);color:#fff;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.cd-pr small{font-size:11px;font-weight:600;opacity:.8}
+.cd-ad.photo{padding:0;color:#fff;background:#000}
+.cd-ad.photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cd-ad.photo .ov{position:relative;align-self:stretch;margin-top:auto;padding:60px 20px 40px;background:linear-gradient(to top, rgba(4,30,25,.92) 0, rgba(4,30,25,.7) 55%, transparent)}
+.cd-ad.photo .ey{color:rgba(255,255,255,.75)}
+.cd-ad.photo h3{max-width:16ch;font-size:22px;line-height:26px}
+.cd-ad.photo .cd-pr{background:#fff;color:var(--accent)}
+.cd-adf{position:absolute;left:20px;right:20px;bottom:12px;display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
+.cd-dots{display:flex;gap:5px}
+.cd-dots i{width:6px;height:6px;border-radius:3px;background:currentColor;opacity:.35;transition:width .3s,opacity .3s}
+.cd-dots i.on{width:18px;opacity:.95}
+.cd-adf.lt{color:#fff}
+.cd-adf.dk{color:var(--accent)}
+/* --- DANG GOI / DANG THU TIEN --- */
+.cd-ord{position:absolute;inset:0;display:flex;flex-direction:column}
+.cd-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--accent);color:#fff}
+.cd-top .cd-logo{width:32px;height:32px}
+.cd-top .cd-logo img{width:24px;height:25px}
+.cd-top b{font-size:14px;font-weight:700;line-height:18px}
+.cd-top small{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.75)}
+.cd-tbl{margin-left:auto;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.16);font-size:12px;font-weight:600;white-space:nowrap}
+.cd-ls{flex:1;min-height:0;overflow:auto;padding:4px 14px}
+.cd-l{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cd-l:last-child{border-bottom:0}
+.cd-l img{flex:none;width:34px;height:34px;border-radius:8px;object-fit:cover}
+.cd-l .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cd-l .t b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd-l .t i{font-style:normal;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd-l .q{flex:none;min-width:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.cd-l > .num{flex:none;white-space:nowrap;font-weight:600}
+.cd-l.new{animation:cdNew 1.2s ease-out}
+@keyframes cdNew{from{background:var(--accent-soft)}to{background:transparent}}
+.cd-sum{flex:none;padding:6px 14px 0;border-top:1px solid var(--line);background:var(--surface)}
+.cd-sum .row{display:flex;justify-content:space-between;padding:1px 0;font-size:12px;color:var(--muted)}
+.cd-tot{flex:none;display:flex;align-items:center;justify-content:space-between;margin:6px 8px 8px;padding:10px 14px;border-radius:12px;background:var(--accent);color:#fff}
+.cd-tot span{font-size:13px;font-weight:600}
+.cd-tot b{font-size:24px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.cd-tot.pay{background:var(--ink)}
+.cd-tot.pay span small{display:block;font-size:11px;font-weight:500;opacity:.75}
+/* --- CAM ON --- */
+.cd-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 120%, rgba(255,255,255,.08) 0 46%, transparent 46.3%),var(--accent)}
+.cd-done .cd-logo{width:64px;height:64px;margin-bottom:10px}
+.cd-done .cd-logo img{width:48px;height:50px}
+.cd-done h3{margin:0;font-size:28px;line-height:32px;font-weight:700}
+.cd-done .ms{font-size:13px;color:rgba(255,255,255,.75)}
+.cd-paid{display:flex;gap:8px;margin-top:12px}
+.cd-paid span{display:flex;flex-direction:column;gap:2px;min-width:104px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:11px;color:rgba(255,255,255,.75)}
+.cd-paid b{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
+.cd-done .cd-ig{position:absolute;bottom:12px;color:rgba(255,255,255,.8)}
+@media (prefers-reduced-motion: reduce){ .cd-ad{transition:none} .cd-l.new{animation:none} }
 @media (max-width: 699px){ .cdpanel{left:12px;right:12px;width:auto;bottom:calc(var(--ph-bot, 0px) + 12px)} }
 /* THONG BAO MAT KET NOI: dang toast, mau do loi cua design system (bg_error #e41e32, text_light),
    KHONG tu tat — chi an khi co mang lai. Noi o giua phan trong cua header de khong che nut nao. */
@@ -4444,8 +4570,8 @@ html:root[data-theme="leaf"] .fab::before,html:root[data-theme="leaf"] .notif::b
 
 <!-- hoan tien (T-054, NR-74). Khong dong khi cham ra nen: dang go PIN. -->
 <div class="scrim vtall" id="rfDlg" hidden>
-  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rfTitle" style="max-width:480px">
-    <div class="dlg-h"><div><h2 id="rfTitle">Refund</h2><p id="rfSub"></p></div><button type="button" class="x" data-act="rf-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rfTitle" style="max-width:460px">
+    <div class="dlg-h"><div class="vd-ht"><h2 id="rfTitle">Refund</h2><p id="rfSub"></p></div><button type="button" class="x" data-act="rf-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
     <div class="dlg-b vd-b" id="rfBody"></div>
     <div class="dlg-f"><span class="fhint" id="rfHow" style="flex:1;min-width:0"></span><button type="button" class="btn" data-act="rf-close">Cancel</button><button type="button" class="btn danger" id="rfOk" data-act="rf-ok" disabled>Refund</button></div>
   </div>
@@ -5953,18 +6079,47 @@ function renderBar(){
 /* ===== MAN HINH CHO KHACH (PRD NR-56, ban demo — nguoi dung chot 29/11: khung noi trong menu Demo) =====
    Man thu hai tren may POS quay ve phia khach: cac mon, phi, thue va tong cua bill dang nhap; luc thu tien
    hien so phai tra, xong hien cam on va tien thoi. Chi DOC tu bill dang mo, khong co nut nao cho khach. */
-S.cd = false; S.cdDone = null;
+S.cd = false; S.cdDone = null; S.cdAd = 0; let CD_TIMER = null, CD_LAST = null;
+const CD_IG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"></circle></svg>';
+const cdLogo = () => { const b = document.querySelector('.rail-logo .blogo'); return `<span class="cd-logo"><img src="${b ? b.src : ''}" alt=""></span>`; };
+/* Ba trang quang cao. Chu lay tu papparich.com.sg; mon va gia lay tu thuc don cua ban thu (MENU), khong tu dat gia. */
+function cdAds(){
+  const m = id => BY[id], dish = id => m(id) ? `<img class="pic" src="${IMG[id]}" alt="">` : '';
+  const r1 = m('r1'), d3 = m('d3');
+  return [
+    {cls:'brand', f:'lt', html:`${cdLogo()}<span class="ey">PappaRich</span><h3>Asia’s Top Brand!</h3><p>The pleasure of variety on your plate</p>${dish('nlb')}`},
+    d3 ? {cls:'soft', f:'dk', html:`<span class="ey">Less sugar</span><h3>Lose The Sugar, Not The Taste</h3><p>${esc(d3.name)}, made with stevia</p><span class="cd-pr"><small>RM</small>${d3.price.toFixed(2)}</span>${dish('d3')}`} : null,
+    r1 ? {cls:'photo', f:'lt', html:`<img src="${IMG['r1']}" alt=""><div class="ov"><span class="ey">Our signature</span><h3>${esc(r1.name)}</h3><span class="cd-pr"><small>RM</small>${r1.price.toFixed(2)}</span></div>`} : null
+  ].filter(Boolean);
+}
+function cdAdShow(){ const ads = document.querySelectorAll('#cdScreen .cd-ad'), n = ads.length; if (!n) return;
+  ads.forEach((x, k) => x.classList.toggle('on', k === S.cdAd % n));
+  document.querySelectorAll('#cdScreen .cd-dots i').forEach((x, k) => x.classList.toggle('on', k === S.cdAd % n));
+  const f = document.querySelector('#cdScreen .cd-adf'); if (f) f.className = 'cd-adf ' + (ads[S.cdAd % n].dataset.f || 'lt'); }
+function cdTimer(on){ if (on && !CD_TIMER) CD_TIMER = setInterval(() => { S.cdAd++; cdAdShow(); }, 6000); if (!on && CD_TIMER) { clearInterval(CD_TIMER); CD_TIMER = null; } }
+/* ===== MAN HINH CHO KHACH (PRD NR-56) — ban demo trong menu Demo. Chi DOC tu bill dang mo. ===== */
 function renderCD(){
-  $('#cdPanel').hidden = !S.cd; $('#cdSw').setAttribute('aria-checked', String(S.cd)); if (!S.cd) return;
-  const o = S.orders[S.act], head = `<div class="cd-h"><b>${esc(OUTLET.name)}</b>${o && o.type === 'dine' && String(o.table).trim() ? `<span>${esc(tblLabel(o.table))}</span>` : o && o.type === 'take' ? '<span>Takeaway</span>' : ''}</div>`;
-  if (S.cdDone) { const d = S.cdDone;
-    $('#cdScreen').innerHTML = head + `<div class="cd-thanks"><b>Thank you</b><span class="num">Paid ${rm(d.total)}</span>${d.change ? `<span class="num">Change ${rm(d.change)}</span>` : ''}</div>`; return; }
-  if (!o || !S.cart.length) { $('#cdScreen').innerHTML = head + `<div class="cd-idle">Welcome</div>`; return; }
+  $('#cdPanel').hidden = !S.cd; $('#cdSw').setAttribute('aria-checked', String(S.cd));
+  const sc = $('#cdScreen');
+  if (!S.cd) { cdTimer(false); sc.dataset.mode = ''; return; }
+  const o = S.orders[S.act], where = o && o.type === 'dine' && String(o.table).trim() ? tblLabel(o.table) : o && o.type === 'take' ? 'Takeaway' : '';
+  if (S.cdDone) { const d = S.cdDone; cdTimer(false); sc.dataset.mode = 'done';
+    sc.innerHTML = `<div class="cd-done">${cdLogo()}<h3>Thank you!</h3><span class="ms">Terima kasih · See you again</span><div class="cd-paid"><span>Paid<b>${rm(d.total)}</b></span>${d.change ? `<span>Change<b>${rm(d.change)}</b></span>` : ''}</div><span class="cd-ig">${CD_IG}@papparichsg</span></div>`; return; }
+  if (!o || !S.cart.length) {           /* CHO: giu nguyen DOM neu dang o che do nay de quang cao khong bi ve lai giua chung */
+    CD_LAST = null;
+    if (sc.dataset.mode !== 'idle') { const ads = cdAds(); sc.dataset.mode = 'idle';
+      sc.innerHTML = `<div class="cd-ads">${ads.map(x => `<div class="cd-ad ${x.cls}" data-f="${x.f}">${x.html}</div>`).join('')}</div><div class="cd-adf"><span class="cd-dots">${ads.map(() => '<i></i>').join('')}</span><span class="cd-ig">${CD_IG}@papparichsg</span></div>`;
+      cdAdShow(); }
+    cdTimer(true); return; }
+  cdTimer(false); sc.dataset.mode = 'order';
   const tt = totals(), paying = !$('#payDlg').hidden && S.pay ? payScope() : null;
-  $('#cdScreen').innerHTML = head + `<div class="cd-lines">` + S.cart.slice().reverse().map(l => `<div class="cd-l"><span>${l.qty}× ${esc(BY[l.id].name)}${lineDesc(l) ? `<i>${esc(lineDesc(l))}</i>` : ''}</span><span class="num">${rm(l.unit * l.qty)}</span></div>`).join('') + `</div>`
+  const keys = S.cart.map(l => l.key + ':' + l.qty), prev = CD_LAST || []; CD_LAST = keys;
+  sc.innerHTML = `<div class="cd-ord"><div class="cd-top">${cdLogo()}<span><b>PappaRich</b><small>${esc(OUTLET.name.replace(/^PappaRich\s*/, ''))}</small></span>${where ? `<span class="cd-tbl">${esc(where)}</span>` : ''}</div>`
+    + `<div class="cd-ls">` + S.cart.slice().reverse().map(l => { const d = lineDesc(l), isNew = prev.length && !prev.includes(l.key + ':' + l.qty);
+        return `<div class="cd-l${isNew ? ' new' : ''}"><span class="q">${l.qty}×</span><img src="${IMG[l.id]}" alt=""><span class="t"><b>${esc(BY[l.id].name)}</b>${d ? `<i>${esc(d)}</i>` : ''}</span><span class="num">${rm(l.unit * l.qty)}</span></div>`; }).join('') + `</div>`
     + `<div class="cd-sum"><div class="row num"><span>Subtotal</span><span>${rm(tt.sub)}</span></div>${tt.disc ? `<div class="row num"><span>Discount</span><span>−${rm(tt.disc)}</span></div>` : ''}`
-    + `${tt.sc ? `<div class="row num"><span>Service charge 10%</span><span>${rm(tt.sc)}</span></div>` : ''}<div class="row num"><span>SST 6%</span><span>${rm(tt.sst)}</span></div>`
-    + `<div class="row total num"><span>${paying ? 'To pay now' : 'Total'}</span><span>${rm(paying ? paying.total : tt.total)}</span></div></div>`;
+    + `${tt.sc ? `<div class="row num"><span>Service charge 10%</span><span>${rm(tt.sc)}</span></div>` : ''}<div class="row num"><span>SST 6%</span><span>${rm(tt.sst)}</span></div></div>`
+    + `<div class="cd-tot${paying ? ' pay' : ''}"><span>${paying ? 'To pay now' : 'Total'}${paying && paying.label ? `<small>${esc(paying.label)} · bill ${rm(tt.total)}</small>` : paying && paying.round ? `<small>Rounded to 5 sen</small>` : ''}</span><b>${rm(paying ? paying.total : tt.total)}</b></div></div>`;
 }
 function render(){ S.cdDone = null; renderPrn(); if (!$('#setupDlg').hidden) renderSetup(); renderBar(); renderCats(); renderGrid(); renderCart(); if (!$('#asstDlg').hidden) renderAsst(); if (!$('#stockDlg').hidden) renderStock(); if (!$('#ovDlg').hidden) renderOverview(); if (!$('#flrDlg').hidden) renderFloor(); flrBadge();  renderCD(); }
 
@@ -6419,8 +6574,8 @@ function renderFloor(){
     (!PHASE.deliveryFeed ? '' : `<section class="flr-pane flr-deliv"><header class="flr-ph"><h3>Delivery${FLR_DELIV.length ? ` <em>${FLR_DELIV.length} open${nReady ? ' \u00b7 ' + nReady + ' ready' : ''}</em>` : ''}</h3></header>`
     + (dcards ? `<div class="flr-cards${dlist.length >= 6 ? ' dense' : ''}">${dcards}</div>` : `<p class="flr-note">No delivery orders right now.</p>`) + `</section>`)
     + `<section class="flr-pane flr-dlv" aria-labelledby="flrDlvT"><header class="flr-ph"><h3 id="flrDlvT">Delivery${dlvs.length ? ` <em>${dlvs.length} open</em>` : ''}</h3></header>`
-      + `<div class="dlv-new">${SLOT_CH.map(([ch]) => { const c = FLR_CH[ch]; return `<button type="button" class="dlv-nb" data-act="dlv-new" data-v="${ch}" aria-label="New ${esc(c.name)} order"><svg class="pl" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg><span class="chv logo bleed" style="background-image:url(${c.logo})" aria-hidden="true"></span>New ${esc(c.name)} order</button>`; }).join('')}</div>`
-      + (dlvs.length ? `<div class="flr-cards${dlvs.length >= 6 ? ' dense' : ''}">${dcardsOpen}</div>` : `<p class="flr-note">When an order comes in on the GrabFood or foodpanda tablet, key it in here.</p>`) + `</section>`
+      + `<div class="dlv-new">${SLOT_CH.map(([ch]) => { const c = FLR_CH[ch]; return `<button type="button" class="dlv-nb" data-act="dlv-new" data-v="${ch}" aria-label="New ${esc(c.name)} order"><span class="chv logo bleed" style="background-image:url(${c.logo})" aria-hidden="true"></span><span class="dlv-nt"><b>${esc(c.name)}</b><small><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>New order</small></span></button>`; }).join('')}</div>`
+      + (dlvs.length ? `<div class="flr-cards${dlvs.length >= 6 ? ' dense' : ''}">${dcardsOpen}</div>` : '') + `</section>`   /* dong ghi chu "When an order comes in…" da bo (nguoi dung chot 29/11) */
     + `<section class="flr-pane flr-take"><header class="flr-ph"><h3>Takeaway${takes.length ? ` <em>${takes.length} open</em>` : ''}</h3>`
     + `<button type="button" class="flr-new" data-act="flr-take-new" aria-label="New takeaway order"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>New</button></header>`
     + (cards ? `<div class="flr-cards">${cards}</div>` : `<p class="flr-note">No takeaway orders open.</p>`) + `</section>`;
@@ -7247,17 +7402,19 @@ function openRefund(rid){
   o.lines.forEach((l, i) => { S.rf.sel[i] = l.qty - (l.rf || 0); });       /* mac dinh: ca hoa don */
   $('#rfSub').textContent = `${ordNo(o.no)} · ${o.type === 'dine' ? tblName(o.table) : 'Takeaway'} · paid ${rm(o.total)} by ${METH[o.method] || o.method} at ${o.at}`;
   $('#rfBody').innerHTML =
-    (o.lines.length ? `<div class="vd-grp"><span class="vd-k">Items to refund</span><div class="rf-ls" id="rfLines"></div></div>` : `<p class="note" style="margin:0">This was a share of a split bill. The whole share is refunded.</p>`)
+    (o.lines.length ? `<div class="vd-grp"><span class="vd-k" id="rfIk">Items to refund</span><div class="vd-ls" id="rfLines" role="group" aria-labelledby="rfIk"></div></div>` : `<p class="note" style="margin:0">This was a share of a split bill. The whole share is refunded.</p>`)
     + `<div class="vd-grp"><span class="vd-k" id="rfRk">Reason</span><div class="vd-chips hug" role="group" aria-labelledby="rfRk">${reasonChips(REFUND_REASONS, 'rf-reason')}</div>${reasonOther('rfOth')}</div>`
-    + `<div class="vd-grp"><span class="vd-k" id="rfMk">Was it made?</span><div class="vd-chips two" role="group" aria-labelledby="rfMk"><button type="button" class="btn" data-act="rf-made" data-v="1" aria-pressed="true">Yes, it was made</button><button type="button" class="btn" data-act="rf-made" data-v="0" aria-pressed="false">No, not made</button></div><span class="fhint" id="rfMade"></span></div>`
+    + `<div class="vd-grp"><span class="vd-k" id="rfMk">Was it made?</span><div class="vd-chips hug" role="group" aria-labelledby="rfMk"><button type="button" class="btn" data-act="rf-made" data-v="1" aria-pressed="true">Yes, it was made</button><button type="button" class="btn" data-act="rf-made" data-v="0" aria-pressed="false">No, not made</button></div><span class="fhint" id="rfMade"></span></div>`
     ;   /* PIN quan ly: man PIN dung chung (askPin), khong con o PIN trong form */
   rfSync(); openLayer('#rfDlg', '[data-act="rf-reason"]');
 }
 function rfSync(){
   const o = rfRec(); if (!o) return; const c = rfCalc(), cash = o.method === 'cash';
   const box = $('#rfLines');
+  /* Cung mot dong nhu hop Void: dau check, ten mon + dong phu (tuy chon cua mon, phan da hoan), so tien ben phai. */
   if (box) box.innerHTML = o.lines.map((l, i) => { const av = l.qty - (l.rf || 0), q = Math.min(av, S.rf.sel[i] || 0);
-    return `<button type="button" class="rf-l${q ? ' on' : ''}" data-act="rf-tog" data-i="${i}" aria-pressed="${q > 0}"${av ? '' : ' disabled'}><span class="sqc${q ? ' on' : ''}" aria-hidden="true"></span><span class="rf-n">${l.qty}× ${esc(BY[l.id].name)}${av < l.qty ? ` <small class="mut">${l.qty - av} already refunded</small>` : ''}</span><span class="num">${rm(l.amt)}</span></button>`; }).join('');
+    const d = [l.desc || '', av < l.qty ? `${l.qty - av} already refunded` : ''].filter(Boolean).join(' · ');
+    return `<div class="vd-li"><button type="button" class="vd-l" data-act="rf-tog" data-i="${i}" aria-pressed="${q > 0}"${av ? '' : ' disabled'}><span class="sqc${q ? ' on' : ''}" aria-hidden="true"></span><span class="vd-ln"><span>${l.qty}× ${esc(BY[l.id].name)}</span>${d ? `<span class="vdi-o">${esc(d)}</span>` : ''}</span><span class="vd-la num">${rm(l.amt)}</span></button></div>`; }).join('');
   document.querySelectorAll('#rfBody [data-act="rf-reason"]').forEach(b => chipOn(b, b.dataset.v === S.rf.reason));
   document.querySelectorAll('#rfBody [data-act="rf-made"]').forEach(b => chipOn(b, (b.dataset.v === '1') === S.rf.made));
   $('#rfOthF').hidden = S.rf.reason !== REASON_OTHER;
@@ -7365,9 +7522,11 @@ function renderSetup(){
     return;
   } else if (tab === 'history') {
     const items = S.log.filter(e => e.kind === 'setup').slice().reverse();
-    body = suH('Change history', 'Every saved change to tables, printers and routing, newest first. HQ can read it.')
-      + (items.length ? `<div class="su-hl">` + items.map(e => `<div class="su-hi"><div class="su-ht">${esc(e.time)} · ${esc(e.user)}</div><div class="su-hx">${esc(e.text)}</div>${e.synced ? '<span class="badge mute">Synced to HQ</span>' : '<span class="badge pend">Waiting to sync</span>'}</div>`).join('') + `</div>`
-                     : `<p class="note">No changes yet. Saved changes show up here.</p>`);
+    /* Chua co thay doi nao: minh hoa + chu nam GIUA man (nguoi dung chot 29/11), cung net ve va cung kieu voi trang thai trong
+       cua luoi mon (.gempty). Tieu de section chi hien khi da co danh sach, de khong lap lai cung mot cau. */
+    body = items.length ? suH('Change history', 'Every saved change to tables, printers and routing, newest first. HQ can read it.')
+        + `<div class="su-hl">` + items.map(e => `<div class="su-hi"><div class="su-ht">${esc(e.time)} · ${esc(e.user)}</div><div class="su-hx">${esc(e.text)}</div>${e.synced ? '<span class="badge mute">Synced to HQ</span>' : '<span class="badge pend">Waiting to sync</span>'}</div>`).join('') + `</div>`
+      : `<div class="gempty su-nil"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.4 9.4 9.6 12.6"></path><path d="M10.6 5.6 12 9.8"></path><rect x="14" y="4.6" width="19" height="26.8" rx="2.4" fill="var(--surface)"></rect><path d="M18 10.6h11"></path><path d="M18 15.4h11"></path><path d="M18 20.2h5.4"></path><circle cx="32.6" cy="25.6" r="6.6" fill="var(--surface)"></circle><path d="M32.6 22.2v3.6l2.4 1.5"></path></svg><b>No changes yet</b><span>Saved changes to tables, printers and routing show up here. HQ can read them.</span></div>`;
   } else {
     /* NR-40 tram che bien (moi tram mot may in + may du phong; them tram la cau hinh), NR-41 dinh tuyen theo nhom va ngoai le
        theo mon, NR-06 ky thuat vien dat dia chi may in. Moi thay doi ghi vao History (NR-24, NR-06: co dau vet). */
@@ -7393,14 +7552,16 @@ function renderSetup(){
       + `<div class="su-rt ${g2 ? 'g2' : 'g1'}" style="--rows:${half}">` + cats.map((c, i) => { const cur = S.route[c.id] || (c.id === 'drinks' ? 'bar' : 'kitchen');
           return `<div class="su-r${g2 && i === half - 1 ? ' nb' : ''}"><span>${esc(c.label)}</span><span class="pseg su-seg" role="group" aria-label="Station for ${esc(c.label)}">${sts.map(st => `<button type="button" data-act="route-set" data-v="${st}" data-c="${c.id}" aria-pressed="${cur === st}">${S.prn[st].label}</button>`).join('')}</span></div>`; }).join('') + `</div>`
       + suH('Dish exceptions', 'A dish that prints at a different station from its menu group.')
-      + `<div class="su-rt">` + exc.map(id => `<div class="su-r"><span>${esc(BY[id].code)} · ${esc(BY[id].name)}</span><span class="su-ex"><b>${esc(S.prn[S.dishRoute[id]].label)}</b><button type="button" class="btn sm" data-act="su-dr-del" data-v="${id}">Remove</button></span></div>`).join('')
+      /* Chua co ngoai le nao: minh hoa phieu -> may in + mot cau noi ro mac dinh, ngay tren dong them (nguoi dung chot 29/11). */
+      + `<div class="su-rt">` + (exc.length ? '' : `<div class="gempty su-nil2"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 9.4 7.8 12.6"></path><path d="M8.8 5.6 10.2 9.8"></path><path d="M11 6.5h12.6v22l-2.1-1.5-2.1 1.5-2.1-1.5-2.1 1.5-2.1-1.5-2.1 1.5z" fill="var(--surface)"></path><path d="M14.3 12h6"></path><path d="M14.3 16h6"></path><path d="M14.3 20h3.2"></path><path d="M27 18h5.6"></path><path d="m30.4 15.4 2.6 2.6-2.6 2.6"></path><path d="M38.2 14.2v-4.4h5.6v4.4"></path><rect x="35.6" y="14.2" width="10.8" height="8.4" rx="1.6" fill="var(--surface)"></rect><rect x="38.2" y="19.6" width="5.6" height="6.6" rx=".6" fill="var(--surface)"></rect></svg><b>No dish exceptions</b><span>Every dish prints at the station of its menu group. Add one below for a dish that should print somewhere else.</span></div>`)
+      + exc.map(id => `<div class="su-r"><span>${esc(BY[id].code)} · ${esc(BY[id].name)}</span><span class="su-ex"><b>${esc(S.prn[S.dishRoute[id]].label)}</b><button type="button" class="btn sm" data-act="su-dr-del" data-v="${id}">Remove</button></span></div>`).join('')
       + `<div class="su-r"><select id="suDrDish" class="su-sel su-wide" aria-label="Dish"><option value="">Choose a dish…</option>${MENU.map(m => `<option value="${m.id}">${esc(m.code)} · ${esc(m.name)}</option>`).join('')}</select><select id="suDrSt" class="su-sel su-st" aria-label="Station">${stOpts('kitchen')}</select><button type="button" class="btn sm" data-act="su-dr-add">Add</button></div></div>`
       + suH('Table slip')
       + `<div class="su-rt"><button type="button" class="wmi switch su-sw" role="switch" aria-checked="${S.slip}" data-act="slip-toggle">Print a copy of each round at the counter<span class="track"></span></button></div>`
       + suH('Hub')
       + `<div class="su-rt"><div class="su-r"><span class="su-hub"><i class="su-dot${S.offline ? ' off' : ''}"></i>${S.offline ? 'Running without HQ. Ordering, printing and payment keep working.' : 'Connected to HQ · last report a few seconds ago'}</span></div></div>`;
   }
-  sb.innerHTML = '<div class="su-wrap">' + body + '</div>';
+  sb.innerHTML = '<div class="su-wrap' + (tab === 'history' && !S.log.some(e => e.kind === 'setup') ? ' nil' : '') + '">' + body + '</div>';
 }
 /* ===== TRINH SUA SO DO BAN (Outlet setup → Floor plan) =====
    Nguoi dung yeu cau 28/11: dung set-up ban ngay tai cua hang — them, sua, keo tha,
@@ -7541,59 +7702,63 @@ function edSideKey(){ return ED.mode + '|' + (ED.sel || 'area:' + ED.area); }
 function edSide(){
   const s = $('#edSide'); if (!s) return; s.dataset.for = edSideKey(); ED.typing = null;
   const chip = (act, v, on, lbl) => `<button type="button" class="btn" data-act="${act}" data-v="${esc(v)}" aria-pressed="${on}">${on ? CHIP_CK : ''}${esc(lbl)}</button>`;
-  const step = (id, lbl, act, extra, val, lo, hi) => `<div class="vd-row"><span class="vd-k" id="${id}">${lbl}</span><div class="vd-step" role="group" aria-labelledby="${id}"><button type="button" class="btn" data-act="${act}" ${extra} data-d="-1" aria-label="Less"${lo ? ' disabled' : ''}>−</button><span class="num" aria-live="polite">${val}</span><button type="button" class="btn" data-act="${act}" ${extra} data-d="1" aria-label="More"${hi ? ' disabled' : ''}>+</button></div></div>`;
-  const nudge = `<div class="vd-row"><span class="vd-k" id="edPk">Nudge</span><div class="ed-nudge" role="group" aria-labelledby="edPk">${[['l', 180, 'left'], ['u', 270, 'up'], ['d', 90, 'down'], ['r', 0, 'right']].map(([v, d, l]) => `<button type="button" class="btn" data-act="ed-nudge" data-v="${v}" aria-label="Move ${l}">${ED_ARW(d)}</button>`).join('')}</div></div>`;
+  const step = (id, lbl, act, extra, val, lo, hi) => `<div class="ed-row"><span class="vd-k" id="${id}">${lbl}</span><div class="vd-step" role="group" aria-labelledby="${id}"><button type="button" class="btn" data-act="${act}" ${extra} data-d="-1" aria-label="Less"${lo ? ' disabled' : ''}>−</button><span class="num" aria-live="polite">${val}</span><button type="button" class="btn" data-act="${act}" ${extra} data-d="1" aria-label="More"${hi ? ' disabled' : ''}>+</button></div></div>`;
+  const sec = (lbl, body, extra) => `<div class="ed-sec">${lbl ? `<div class="ed-lbl"><span>${lbl}</span>${extra || ''}</div>` : ''}${body}</div>`;
+  const nudge = `<div class="ed-row"><span class="vd-k" id="edPk">Move</span><div class="ed-nudge" role="group" aria-labelledby="edPk">${[['l', 180, 'left'], ['u', 270, 'up'], ['d', 90, 'down'], ['r', 0, 'right']].map(([v, d, l]) => `<button type="button" class="btn" data-act="ed-nudge" data-v="${v}" aria-label="Move ${l}">${ED_ARW(d)}</button>`).join('')}</div></div>`;
   if (ED.mode === 'preview') {
-    s.innerHTML = `<div class="ed-sh"><span>Staff view</span></div><p class="ed-tip">This is the plan staff see when they seat guests or choose a table. Switch back to Edit to change it.</p><hr>`
-      + ED.areas.map(a => { const st = edStats(a.id); return `<div class="su-r"><span>${esc(a.name) || 'Unnamed'}<span class="mut"> · expo on ${esc(a.expo || 'Counter printer')}</span></span><span>${st.n} tables · ${st.seats} seats</span></div>`; }).join('');
+    s.innerHTML = `<div class="ed-sh"><div>Staff view<small>What staff see when seating guests</small></div></div>`
+      /* Dung lai 29/11 (nguoi dung bao: chu lech): truoc la MOT dong hai ve cung xuong dong ("Dining room · expo on Counter printer" /
+         "27 tables · 114 seats"). Nay moi khu la mot nhom: ten khu, roi cac dong nhan-trai / gia-tri-phai thang cot. */
+      + ED.areas.map(a => { const st = edStats(a.id), kv = (k, v) => `<div class="ed-kv"><span>${k}</span><b>${v}</b></div>`;
+          return sec(`<b>${esc(a.name) || 'Unnamed area'}</b>`, kv('Tables', st.n) + kv('Seats', st.seats) + (st.hid ? kv('Hidden tables', st.hid) : '') + kv('Expo printer', esc(a.expo || 'Counter printer'))); }).join('')
+      + (ED.areas.length > 1 ? (() => { const st = edStats(); return sec('<b>All areas</b>', `<div class="ed-kv"><span>Tables</span><b>${st.n}</b></div><div class="ed-kv"><span>Seats</span><b>${st.seats}</b></div>`); })() : '');
     return;
   }
   const m = edM();
   if (m) {
     const def = MARKS[m.type] || MARKS.other;
-    s.innerHTML = `<div class="ed-sh"><span>Landmark</span><span class="badge mute">${esc(def[0])}</span></div>`
-      + `<div class="vd-grp"><span class="vd-k" id="edMt">Type</span><div class="vd-chips hug" role="group" aria-labelledby="edMt">${Object.keys(MARKS).map(k => chip('ed-mk-type', k, m.type === k, MARKS[k][0])).join('')}</div></div>`
-      + (m.type === 'wall' ? '' : `<label class="field">Label<input id="edMkLabel" type="text" inputmode="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="No label" value="${esc(m.label || '')}"></label>`)
-      + step('edMw', 'Width', 'ed-mk-size', 'data-ax="w"', m.w, m.w <= 0.25, m.w >= 14)
-      + step('edMh', 'Depth', 'ed-mk-size', 'data-ax="h"', m.h, m.h <= 0.25, m.h >= 9)
-      + `<p class="ed-tip">1 is the width of one table. You can also drag the round handle at its corner.</p>`
-      + nudge
-      + `<hr><div class="ed-two"><button type="button" class="btn" data-act="ed-mk-rot">${EDI_ROT}Rotate</button><button type="button" class="btn" data-act="ed-dup">${EDI_DUP}Duplicate</button></div>`
+    s.innerHTML = `<div class="ed-sh"><div>${m.type === 'wall' ? esc(def[0]) : `<span class="ed-ttl"><input id="edMkLabel" class="ed-num ed-tin wide" type="text" inputmode="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Add a label" value="${esc(m.label || '')}" aria-label="Label"></span>`}<small>Landmark · ${esc(def[0])}</small></div></div>`
+      + sec('Type', `<div class="vd-chips hug" role="group" aria-label="Type">${Object.keys(MARKS).map(k => chip('ed-mk-type', k, m.type === k, MARKS[k][0])).join('')}</div>`)
+      + sec('', step('edMw', 'Width', 'ed-mk-size', 'data-ax="w"', m.w, m.w <= 0.25, m.w >= 14) + step('edMh', 'Depth', 'ed-mk-size', 'data-ax="h"', m.h, m.h <= 0.25, m.h >= 9) + nudge
+          + `<p class="ed-tip">1 = one table wide. Or drag the corner handle.</p>`)
+      + `<div class="ed-foot2"><div class="ed-two"><button type="button" class="btn" data-act="ed-mk-rot">${EDI_ROT}Rotate</button><button type="button" class="btn" data-act="ed-dup">${EDI_DUP}Duplicate</button></div>`
       + `<div class="ed-two"><button type="button" class="btn rfb" data-act="ed-del">${EDI_DEL}Remove</button></div>`
-      + `<p class="ed-tip">Overlap two landmarks to build an L or U shaped counter.</p>`;
+      + `<p class="ed-tip">Overlap two to make an L or U counter.</p></div>`;
     return;
   }
   const t = edT();
   if (!t) {
     const a = edA(), i = ED.areas.indexOf(a), many = ED.areas.length > 1, has = ED.tables.some(x => x.area === a.id);
-    s.innerHTML = `<div class="ed-sh"><span>Area</span></div>`
-      + `<label class="field">Area name<input id="edAreaName" type="text" inputmode="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="e.g. Level 1, Terrace" value="${esc(a.name)}"></label>`
-      + `<div class="vd-grp"><span class="vd-k" id="edXk">Expo printer</span><div class="vd-chips hug" role="group" aria-labelledby="edXk">${expoPrinters().map(n => chip('ed-expo', n, (a.expo || 'Counter printer') === n, n)).join('')}</div>`
-        + `<p class="ed-tip">Gets the full ticket of every round from tables in this area. Pick the printer at this area's pass.</p></div>`
-      + (many ? `<div class="vd-grp"><span class="vd-k">Position of this tab</span><div class="ed-two"><button type="button" class="btn" data-act="ed-area-ord" data-v="-1"${i === 0 ? ' disabled' : ''}>${ED_ARW(180)}Earlier</button><button type="button" class="btn" data-act="ed-area-ord" data-v="1"${i === ED.areas.length - 1 ? ' disabled' : ''}>Later${ED_ARW(0)}</button></div></div>` : '')
-      + (many ? `<div class="ed-two"><button type="button" class="btn rfb" data-act="ed-area-del"${has ? ' disabled' : ''}>Delete this area</button></div>` + (has ? `<p class="ed-tip">Move its tables to another area before deleting it.</p>` : '') : '')
+    const st = edStats(a.id);
+    s.innerHTML = `<div class="ed-sh"><div><span class="ed-ttl"><input id="edAreaName" class="ed-num ed-tin wide" type="text" inputmode="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Area name" value="${esc(a.name)}" aria-label="Area name"></span><small>Area · ${st.n} tables · ${st.seats} seats</small></div></div>`
+      + sec('Expo printer', `<div class="vd-chips hug" role="group" aria-label="Expo printer">${expoPrinters().map(n => chip('ed-expo', n, (a.expo || 'Counter printer') === n, n)).join('')}</div>`
+          + `<p class="ed-tip">Prints the full ticket for this area.</p>`)
+      + (many ? sec('Tab order', `<div class="ed-two"><button type="button" class="btn" data-act="ed-area-ord" data-v="-1"${i === 0 ? ' disabled' : ''}>${ED_ARW(180)}Earlier</button><button type="button" class="btn" data-act="ed-area-ord" data-v="1"${i === ED.areas.length - 1 ? ' disabled' : ''}>Later${ED_ARW(0)}</button></div>`) : '')
+      + (many ? `<div class="ed-foot2"><div class="ed-two"><button type="button" class="btn rfb" data-act="ed-area-del"${has ? ' disabled' : ''}>Delete this area</button></div>` + (has ? `<p class="ed-tip">Move its tables out first.</p>` : '') + `</div>` : '')
     ;
     return;
   }
   const busy = edBusy(t), isNew = !t._o, many = ED.areas.length > 1;
   const shp = (v, ic, l) => `<button type="button" class="btn" data-act="ed-shape" data-v="${v}" aria-pressed="${(t.shape || 'round') === v}">${ic}${l}</button>`;
-  s.innerHTML = `<div class="ed-sh"><span>Table ${esc(t.id)}</span>${busy ? '<span class="badge ok">In use</span>' : isNew ? '<span class="badge pend">New</span>' : t.hidden ? '<span class="badge mute">Hidden</span>' : ''}</div>`
-    + `<label class="field">Table number<input id="edCode" type="text" inputmode="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(t.id)}"${busy ? ' disabled' : ''} aria-describedby="edCodeErr"><span class="fhint" id="edCodeErr" role="alert">${busy ? 'Guests are at this table. Change the number after it is closed.' : ''}</span></label>`
-    + `<div class="vd-grp"><span class="vd-k" id="edSk">Shape</span><div class="vd-chips three" role="group" aria-labelledby="edSk">${shp('round', ED_RND, 'Round')}${shp('square', ED_SQ, 'Square')}${shp('long', ED_LG, 'Long')}</div></div>`
-    + (t.shape === 'long' ? `<div class="vd-row"><span class="vd-k" id="edVk">Direction</span><span class="pseg" role="group" aria-labelledby="edVk"><button type="button" data-act="ed-vert" data-v="0" aria-pressed="${!t.vert}">Across</button><button type="button" data-act="ed-vert" data-v="1" aria-pressed="${!!t.vert}">Down</button></span></div>` : '')
-    + step('edNk', 'Seats', 'ed-seats', '', t.seats, t.seats <= 1, t.seats >= 12)
-    + (many ? `<div class="vd-grp"><span class="vd-k" id="edAk">Area</span><div class="vd-chips hug" role="group" aria-labelledby="edAk">${ED.areas.map(a => chip('ed-to-area', a.id, a.id === t.area, a.name || 'Unnamed')).join('')}</div></div>` : '')
-    + nudge
-    + `<div class="vd-grp"><span class="vd-k">Table QR${!isNew && S.qrv[t._o] ? `<span class="mut"> · code ${S.qrv[t._o] + 1}</span>` : ''}</span>`
-      + (isNew ? `<p class="ed-tip">Save first. The table gets its QR code once it is saved.</p>` : `<div class="ed-two"><button type="button" class="btn" data-act="tb-qr-print" data-v="${esc(t._o)}">${EDI_PRN}Print</button><button type="button" class="btn" data-act="tb-qr-new" data-v="${esc(t._o)}">${EDI_NEW}New code</button></div>`
-        + (S.qrNote && S.qrNote.id === t._o ? `<p class="ed-qrn" role="status">${EDI_OK}<span>${esc(S.qrNote.text)}</span></p>` : `<p class="ed-tip">Guests scan it to order from this table. Print it again if the sticker is damaged; make a new code if the old one was copied.</p>`)) + `</div>`
-    /* NR-24: ban da luu chi AN, khong xoa (don cu van giu so ban). Nut an dat canh Duplicate cho de thay
-       (nguoi dung yeu cau 28/11), thay cho cong tac "Show on the floor plan" truoc day. Ban moi chua luu thi xoa han. */
-    + `<hr><div class="ed-two"><button type="button" class="btn" data-act="ed-dup">${EDI_DUP}Duplicate</button>`
+  const area = ED.areas.find(x => x.id === t.area), qv = !isNew && S.qrv[t._o] ? S.qrv[t._o] + 1 : 1;
+  /* TEN SUA NGAY TREN TIEU DE (nguoi dung chot 29/11): "Table [16]" — o so ban nam trong tieu de, khong con dong Number rieng. */
+  s.innerHTML = `<div class="ed-sh"><div><span class="ed-ttl"><label for="edCode">Table</label><input id="edCode" class="ed-num ed-tin" type="text" inputmode="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(t.id)}"${busy ? ' disabled' : ''} aria-describedby="edCodeErr"></span><small>${esc(area ? area.name || 'Unnamed area' : '')}</small></div>${busy ? '<span class="badge ok">In use</span>' : isNew ? '<span class="badge pend">New</span>' : t.hidden ? '<span class="badge mute">Hidden</span>' : ''}</div>`
+    + `<span class="fhint${busy ? ' info' : ''}" id="edCodeErr" role="alert">${busy ? 'Guests are seated. Change the number after the table closes.' : ''}</span>`
+    + sec('',
+        `<div class="vd-grp"><span class="vd-k" id="edSk">Shape</span><span class="ed-shp" role="group" aria-labelledby="edSk">${shp('round', ED_RND, 'Round')}${shp('square', ED_SQ, 'Square')}${shp('long', ED_LG, 'Long')}</span></div>`
+        + (t.shape === 'long' ? `<div class="ed-row"><span class="vd-k" id="edVk">Direction</span><span class="pseg" role="group" aria-labelledby="edVk"><button type="button" data-act="ed-vert" data-v="0" aria-pressed="${!t.vert}">Across</button><button type="button" data-act="ed-vert" data-v="1" aria-pressed="${!!t.vert}">Down</button></span></div>` : '')
+        + step('edNk', 'Seats', 'ed-seats', '', t.seats, t.seats <= 1, t.seats >= 12))
+    + sec('', (many ? `<div class="vd-grp"><span class="vd-k" id="edAk">Area</span><div class="vd-chips hug" role="group" aria-labelledby="edAk">${ED.areas.map(x => chip('ed-to-area', x.id, x.id === t.area, x.name || 'Unnamed')).join('')}</div></div>` : '') + nudge)
+    + sec('QR code', isNew ? `<p class="ed-tip" style="margin:0">Save first to get a QR code.</p>`
+        : `<div class="ed-two"><button type="button" class="btn" data-act="tb-qr-print" data-v="${esc(t._o)}">${EDI_PRN}Print</button><button type="button" class="btn" data-act="tb-qr-new" data-v="${esc(t._o)}">${EDI_NEW}New code</button></div>`
+          + (S.qrNote && S.qrNote.id === t._o ? `<p class="ed-qrn" role="status">${EDI_OK}<span>${esc(S.qrNote.text)}</span></p>` : `<p class="ed-tip">Reprint if damaged. New code if copied.</p>`),
+        isNew ? '' : `<span class="mut">Code ${qv}</span>`)
+    /* NR-24: ban da luu chi AN, khong xoa (don cu van giu so ban). Ban moi chua luu thi xoa han. */
+    + `<div class="ed-foot2"><div class="ed-two"><button type="button" class="btn" data-act="ed-dup">${EDI_DUP}Duplicate</button>`
       + (isNew ? `<button type="button" class="btn rfb" data-act="ed-del">${EDI_DEL}Remove</button>`
          : t.hidden ? `<button type="button" class="btn" data-act="ed-hide">${EDI_SHOW}Show table</button>`
          : `<button type="button" class="btn rfb" data-act="ed-hide"${busy ? ' disabled' : ''}>${EDI_HIDE}Hide table</button>`) + `</div>`
-    + (isNew ? '' : `<p class="ed-tip">${busy ? 'Guests are at this table, so it cannot be hidden yet.' : t.hidden ? 'Hidden from staff. Past orders keep this table number.' : 'Hiding keeps past orders on this table. You can show it again any time.'}</p>`);
+      + (isNew ? '' : `<p class="ed-tip">${busy ? 'Can’t hide while guests are seated.' : t.hidden ? 'Hidden from staff. Past orders keep its number.' : 'Hiding keeps past orders.'}</p>`) + `</div>`;
   edCodeMsg();
 }
 function edShell(){
@@ -8985,7 +9150,7 @@ document.addEventListener('click', e => {
       { const n = netWaiting(); $('#netSub').textContent = n ? `${n} item${n > 1 ? 's' : ''} waiting to be sent to HQ` : 'Nothing waiting to be sent yet'; }
       openLayer('#netDlg', '#netDlg .btn.primary'); break;
     case 'net-close': closeLayer('#netDlg'); break;
-    case 'cd-toggle': S.cd = !S.cd; S.cdDone = null; renderCD(); break;
+    case 'cd-toggle': S.cd = !S.cd; S.cdDone = null; S.cdAd = 0; $('#cdScreen').dataset.mode = ''; renderCD(); break;
     case 'cart-open': document.documentElement.classList.add('cart-open'); break;
     case 'cart-close': document.documentElement.classList.remove('cart-open'); break;
     case 'tk-view': openTk(v); $('#toast').hidden = true; break;
@@ -9122,7 +9287,8 @@ document.addEventListener('click', e => {
     case 'rf-close': S.rf = null; closeLayer('#rfDlg'); break;
     case 'rf-reason': if (S.rf) { S.rf.reason = v; rfSync(); if (v === REASON_OTHER) focusOther('rfOth'); } break;
     case 'rf-made': if (S.rf) { S.rf.made = v === '1'; rfSync(); } break;
-    case 'rf-tog': { const o = rfRec(), i = Number(el.dataset.i); if (!o) break; S.rf.sel[i] = (S.rf.sel[i] || 0) > 0 ? 0 : o.lines[i].qty - (o.lines[i].rf || 0); rfSync(); break; }
+    case 'rf-tog': { const o = rfRec(), i = Number(el.dataset.i); if (!o) break; S.rf.sel[i] = (S.rf.sel[i] || 0) > 0 ? 0 : o.lines[i].qty - (o.lines[i].rf || 0); rfSync();
+      { const b = document.querySelector(`#rfLines [data-act="rf-tog"][data-i="${i}"]`); if (b) b.focus({preventScroll:true}); } break; }
     case 'rf-ok': { if (!S.rf) break; const c = rfCalc(); if (!(c.amt > 0) || !reasonText(S.rf.reason, S.rf.other)) break;
       $('#rfDlg').hidden = true;
       askPin({onPin:pin => confirmRefund(pin), onBack:() => { $('#rfDlg').hidden = false; }, onClose:() => { S.rf = null; }}); break; }
