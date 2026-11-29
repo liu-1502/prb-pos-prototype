@@ -7286,9 +7286,12 @@ function openTbPop(el, i){
     + `<div class="tbp-sum"><div class="tbp-ls" tabindex="0" aria-label="Items on this table">${rows}</div>`
     + `<div class="tbp-tot"><span>Total</span><span class="num">${rm(total)}</span></div>`
     + (un ? `<p class="tbp-note">${un} item${un > 1 ? 's' : ''} not sent to the kitchen yet</p>` : '') + `</div>`
-    + `<div class="tbp-acts"><div class="tbp-main"><button type="button" class="btn primary" data-act="tbp-add">${EDIT_SVG}Edit</button>`
+    /* NUT CHINH (nguoi dung chot 29/11): mon da gui het thi viec hay lam nhat voi ban nay la THU TIEN (ban nao cung tra dung mot lan,
+       goi them thi chi mot phan so ban) -> Charge la nut chinh, GIU NGUYEN vi tri ben phai; Edit thanh nut vien.
+       Con mon chua gui, hoac waiter (khong co Charge): Edit van la nut chinh nhu cu. */
+    + `<div class="tbp-acts"><div class="tbp-main"><button type="button" class="btn ${!un && !waiter ? 'ghost' : 'primary'}" data-act="tbp-add">${EDIT_SVG}Edit</button>`
     /* O thu hai (nguoi dung chot 29/11): con mon chua gui thi la Send to kitchen, gui het roi thi la Charge. Hai nut bang nhau. */
-    + (un ? `<button type="button" class="btn ghost" data-act="tbp-send">Send to kitchen · ${un}</button>` : (waiter ? '' : `<button type="button" class="btn ghost" data-act="tbp-charge">Charge</button>`)) + `</div>`
+    + (un ? `<button type="button" class="btn ghost" data-act="tbp-send">Send to kitchen · ${un}</button>` : (waiter ? '' : `<button type="button" class="btn primary" data-act="tbp-charge">Charge</button>`)) + `</div>`
     /* Hang duoi: hanh dong cua ban (Print bill, Move, Merge) va cua cac luot da gui (Rush, Reprint, Void) — nut vien, co icon. */
     + `<div class="tbp-row">${waiter ? '' : `<button type="button" class="btn ghost" data-act="tbp-bill">${BILL_SVG}Print bill</button>`}<button type="button" class="btn ghost" data-act="tbp-move">${MOVE_SVG}Move</button><button type="button" class="btn ghost" data-act="tbp-merge">${MERGE_SVG}Merge</button>`
     + `<button type="button" class="btn ghost" data-act="tbp-rush"${sentN ? '' : ' disabled'}>${RUSH_SVG}Rush</button><button type="button" class="btn ghost" data-act="tbp-reprint"${sentN ? '' : ' disabled'}>${REPRINT_SVG}Reprint</button><button type="button" class="btn ghost vd" data-act="tbp-void"${voidN ? '' : ' disabled'}>${VOID_SVG}Void</button></div></div>`;
@@ -7296,7 +7299,7 @@ function openTbPop(el, i){
   const b = el.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
   const left = b.right + 12 + w <= innerWidth - 8 ? b.right + 12 : Math.max(8, b.left - 12 - w);
   p.style.left = left + 'px'; p.style.top = Math.max(8, Math.min(b.top - 8, innerHeight - h - 8)) + 'px';
-  const f = p.querySelector('[data-act="tbp-add"]'); if (f) f.focus({preventScroll:true});
+  const f = p.querySelector('.tbp-main .btn.primary') || p.querySelector('[data-act="tbp-add"]'); if (f) f.focus({preventScroll:true});
 }
 /* DAT PIN MOI (NR-12) cho tai khoan acct: buoc 1 nhap PIN moi, buoc 2 nhap lai. PIN la khoa dang nhap nen khong duoc trung.
    needCur (nguoi dung chot 29/11): DOI PIN CUA MINH thi phai nhap dung PIN HIEN TAI truoc (buoc 0) — may dang mo san ma ai cung doi duoc
@@ -7757,9 +7760,9 @@ function edSide(){
   }
   const busy = edBusy(t), isNew = !t._o, many = ED.areas.length > 1;
   const shp = (v, ic, l) => `<button type="button" class="btn" data-act="ed-shape" data-v="${v}" aria-pressed="${(t.shape || 'round') === v}">${ic}${l}</button>`;
-  const area = ED.areas.find(x => x.id === t.area), qv = !isNew && S.qrv[t._o] ? S.qrv[t._o] + 1 : 1;
+  const qv = !isNew && S.qrv[t._o] ? S.qrv[t._o] + 1 : 1;   /* dong ten khu duoi tieu de da bo (nguoi dung chot 29/11): tab khu phia tren da cho biet */
   /* TEN SUA NGAY TREN TIEU DE (nguoi dung chot 29/11): "Table [16]" — o so ban nam trong tieu de, khong con dong Number rieng. */
-  s.innerHTML = `<div class="ed-sh"><div><span class="ed-ttl"><label for="edCode">Table</label><input id="edCode" class="ed-num ed-tin" type="text" inputmode="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(t.id)}"${busy ? ' disabled' : ''} aria-describedby="edCodeErr"></span><small>${esc(area ? area.name || 'Unnamed area' : '')}</small></div>${busy ? '<span class="badge ed-inuse"><i></i>In use</span>' : isNew ? '<span class="badge pend">New</span>' : t.hidden ? '<span class="badge mute">Hidden</span>' : ''}</div>`
+  s.innerHTML = `<div class="ed-sh"><div><span class="ed-ttl"><label for="edCode">Table</label><input id="edCode" class="ed-num ed-tin" type="text" inputmode="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(t.id)}"${busy ? ' disabled' : ''} aria-describedby="edCodeErr"></span></div>${busy ? '<span class="badge ed-inuse"><i></i>In use</span>' : isNew ? '<span class="badge pend">New</span>' : t.hidden ? '<span class="badge mute">Hidden</span>' : ''}</div>`
     + `<span class="fhint${busy ? ' info' : ''}" id="edCodeErr" role="alert">${busy ? 'Guests are seated. Change the number after the table closes.' : ''}</span>`
     + sec('',
         `<div class="vd-grp"><span class="vd-k" id="edSk">Shape</span><span class="ed-shp" role="group" aria-labelledby="edSk">${shp('round', ED_RND, 'Round')}${shp('square', ED_SQ, 'Square')}${shp('long', ED_LG, 'Long')}</span></div>`
