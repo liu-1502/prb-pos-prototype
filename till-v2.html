@@ -1390,6 +1390,13 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
    ngang hang voi Confirm. */
 .payacts [data-act="pay-close"]{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2)}
 .dlg-f{position:sticky;bottom:0;z-index:2;background:var(--surface);padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* CHAN HOP THOAI THONG NHAT (nguoi dung chot 29/11: "sao cho 2 button 2 dau vay"). Truoc do co ba kieu: hai nut hai dau
+   (margin-left:auto), hai nut don ve ben phai sau dong nhac, va hai nut chia doi. Nay MOI hop: cac nut nam canh nhau va RONG BANG NHAU;
+   dong nhac (.fhint) nam rieng mot hang phia tren, trong thi an. Khong ap cho hop tuy chon mon (co bo dem) va chan Payment / Close register. */
+.dlg-f:not(.payfoot) > .btn{flex:1 1 0;min-width:0;margin-left:0!important}
+.dlg-f:not(.payfoot) > .fhint{flex:1 1 100%!important;min-width:0}
+.dlg-f:not(.payfoot) > .fhint:empty{display:none}
+#optDlg .dlg-f > .btn{flex:0 1 auto}
 
 /* Hai cot nhu ban tham khao: TRAI la hoa don (dang tinh tien cai gi), PHAI la
    thao tac tra tien. Truoc day man nay khong he hien danh sach mon — thu ngan
@@ -1776,6 +1783,23 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 /* So "ke them ghe": vien NET DUT, chu van dam — khong con xam nhu nut bi khoa. Dong nhan co vach keo het hang. */
 .pxb.over{border-style:dashed}
 .pxb.over.on{border-style:solid}
+/* GHEP BAN TRONG KHI XEP KHACH (nguoi dung yeu cau 29/11). Nhom dong hon so ghe + 2 thi hop de xuat cac ban trong gan nhat. */
+.pj{display:flex;flex-direction:column;gap:14px}
+.pj-ts{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px}
+.pj-t{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 12px;border:1.5px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.pj-t[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.pj-t span{min-width:0;display:flex;flex-direction:column}
+.pj-t b{font-size:15px;font-weight:600}
+.pj-t small{font-size:12px;color:var(--muted)}
+.pj-m{margin:0;padding:10px 14px;border-radius:var(--r-md);background:var(--surface-2);font-size:14px;color:var(--ink)}
+.pj-m b{font-weight:600}
+.pj-m span{color:var(--muted)}
+.pj-f{display:flex;gap:10px}
+.pj-f .btn{flex:1 1 0;min-width:0}
+.pj-j{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)}
+.pj-jc{display:inline-flex;align-items:center;gap:2px;height:36px;padding:0 4px 0 12px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink);font-weight:600}
+.pj-jc button{position:relative;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.pj-jc button::before{content:"";position:absolute;inset:-8px}
 .pax-ov{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted)}
 .pax-ov::after{content:"";flex:1;height:1px;background:var(--line)}
 .rdacts{flex:none;display:inline-flex;align-items:center;gap:8px}
@@ -3877,22 +3901,17 @@ html:root[data-theme="leaf"] .tpanel{padding-top:6px}
 /* Chu thich = so dem. Chu tron, vach ke nhat, mau chi o cham tron phia truoc
    (khong nen bo tron: hinh pill co so dem bi doc thanh nut loc). Moi cham ve
    DUNG kieu o ban no dem: trang vien nhat / trang vien day / dac / warning. */
-.flr-stats{display:flex;align-items:center;gap:5px;margin-left:auto}
+.flr-stats{display:flex;align-items:center;gap:0;margin-left:auto}
 /* CHU THICH KHONG DUOC TRAN (UX-REVIEW-TILL-5 #5). Them muc "to clear" la sau
    muc, o 1280px hang chu thich can 704px ma chi con ~630px: muc cuoi bi cat.
    Gio ca hang chu thich tu rot xuong dong thu hai khi khong du cho. */
 .flr-main .flr-ph{flex-wrap:wrap;row-gap:6px}
 .flr-main .flr-stats{flex-wrap:wrap;row-gap:6px;justify-content:flex-end}
-/* DAI THONG KE BAN thanh cac CHIP (nguoi dung bao 29/11: don dieu). Truoc la mot hang chu xam ngan nhau bang vach doc.
-   Moi trang thai la mot vien thuoc: mau cua o ban + con so dam + nhan. Trang thai bang 0 thi mo di; hai muc CAN CHU Y noi han len:
-   "waiting 10m+" to ca chip mau warning nhu o ban cho lau, "not sent" vien dam nhu huy hieu +n tren o ban. */
-.flr-stat{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px 0 7px;border-radius:var(--r-pill);background:color-mix(in srgb, var(--ink) 4%, var(--surface));font-size:13px;color:var(--muted);white-space:nowrap}
-.flr-stat b{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.flr-stat.zero{opacity:.5}
-.flr-stat.late{background:var(--warn-solid, #f9a006);color:var(--ink)}
-.flr-stat.late .dot{display:none}
-.flr-stat.late{padding-left:10px}
-.flr-stat.unsent{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.flr-stat{display:inline-flex;align-items:center;gap:8px;height:20px;padding:0 16px;font-size:13px;color:var(--muted);white-space:nowrap}
+.flr-stat + .flr-stat{border-left:1px solid var(--line-2)}
+.flr-stat:first-child{padding-left:0}
+.flr-stat:last-child{padding-right:0}
+.flr-stat b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .flr-stat .dot{width:14px;height:14px;border-radius:50%;flex:none;box-sizing:border-box}
 .flr-stat .dot.free{background:var(--surface);border:1.5px solid var(--tb-free)}
 .flr-stat .dot.seat{background:var(--accent-soft);border:3px solid var(--accent)}
@@ -4660,7 +4679,7 @@ html:root[data-theme="leaf"] .fab::before,html:root[data-theme="leaf"] .notif::b
 <div class="scrim" id="paxDlg" hidden data-scrim="pax">
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="paxTitle" style="max-width:400px">
     <div class="dlg-h"><div><h2 id="paxTitle"></h2><p id="paxSub"></p></div><button type="button" class="x" data-act="pax-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
-    <div class="dlg-b"><div class="pax-grid" id="paxGrid"></div>
+    <div class="dlg-b"><div id="paxJoined" hidden></div><div class="pax-grid" id="paxGrid"></div><div class="pj" id="paxJoin" hidden></div>
       <div class="pax-other"><label class="field"><span id="paxInLbl">Other number</span><input id="paxIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="13 or more"></label><div class="keys" id="paxPad" role="group" aria-label="Quantity keys"><button type="button" class="key" data-act="pax-key" data-v="1">1</button><button type="button" class="key" data-act="pax-key" data-v="2">2</button><button type="button" class="key" data-act="pax-key" data-v="3">3</button><button type="button" class="key" data-act="pax-key" data-v="4">4</button><button type="button" class="key" data-act="pax-key" data-v="5">5</button><button type="button" class="key" data-act="pax-key" data-v="6">6</button><button type="button" class="key" data-act="pax-key" data-v="7">7</button><button type="button" class="key" data-act="pax-key" data-v="8">8</button><button type="button" class="key" data-act="pax-key" data-v="9">9</button><button type="button" class="key sm" data-act="pax-key" data-v="clear" aria-label="Clear">Clear</button><button type="button" class="key" data-act="pax-key" data-v="0">0</button><button type="button" class="key" data-act="pax-key" data-v="back" aria-label="Delete last digit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"></path><path d="m12 9 6 6"></path><path d="m18 9-6 6"></path></svg></button></div><button type="button" class="btn primary" id="paxOk" data-act="pax-pick" data-v="" disabled>Confirm</button></div></div>
   </div>
 </div>
@@ -6363,7 +6382,29 @@ function renderClr(){
 let flrMove = null;
 /* So ghe cua ban KE CA cac ban da gop vao no: nhom dong thi gop ban, nen luoi so khach phai tinh theo tong ghe. */
 function paxSeats(id){ return flrSeats(id) + mergedInto(id).reduce((a, k) => a + flrSeats(k), 0); }
+/* BAN TRONG GAN NHAT de ghep: cung khu, khong an, khong phai o giao hang, chua co don, khong cho don, chua gop vao ban nao. */
+function paxFree(id){ const me = FLOOR.find(t => t.id === String(id)); if (!me) return [];
+  return FLOOR.filter(t => t.id !== me.id && !t.hidden && (t.area || '') === (me.area || '') && !isSlot(t.id) && !S.merged[t.id] && flrFindRaw(t.id) < 0 && !flrDirty(t.id))
+    .map(t => ({id:t.id, seats:flrSeats(t.id), d:Math.hypot(t.x - me.x, t.y - me.y)})).sort((a, b) => a.d - b.d).slice(0, 4); }
+/* BUOC GHEP BAN. Thuc te: +1, +2 khach thi ke them ghe; dong hon nua thi nhan vien day hai ban sat nhau. Truoc day may chi canh bao
+   "over its 4 seats" va ban ben canh van hien TRONG — nguoi khac co the xep khach khac vao dung cai ban da ghep.
+   Chon san so ban gan nhat vua du cho; bo chon duoc. Ban duoc ghep dung co che S.merged san co (o ban ghi "with 1", dong phien thi tra lai).
+   PRD NR-28 chi noi "merge two tables"; ghep mot ban TRONG ngay luc xep khach la phan PRD khong ta — cho PO. */
+function renderPaxJoin(){
+  const j = flrPax.join, id = flrPax.table, base = paxSeats(id), change = flrPax.mode === 'change';
+  const seatsOf = k => (j.cands.find(c => c.id === k) || {seats:0}).seats, total = base + j.sel.reduce((a, k) => a + seatsOf(k), 0), short = j.n - total;
+  $('#paxGrid').hidden = true; $('#paxJoined').hidden = true; $('#paxDlg .pax-other').hidden = true;
+  $('#paxTitle').textContent = `Table ${id} · ${j.n} guests`;
+  $('#paxSub').textContent = `${tblLabel(id)} seats ${base}. Join a free table for this group?`;
+  const box = $('#paxJoin'); box.hidden = false;
+  box.innerHTML = `<div class="vd-grp"><span class="vd-k" id="pjK">Free tables nearby</span><div class="pj-ts" role="group" aria-labelledby="pjK">`
+      + j.cands.map(c => { const on = j.sel.includes(c.id); return `<button type="button" class="pj-t" data-act="pax-join-tog" data-v="${esc(c.id)}" aria-pressed="${on}"><i class="sqc${on ? ' on' : ''}" aria-hidden="true"></i><span><b>Table ${esc(c.id)}</b><small>${c.seats} seats</small></span></button>`; }).join('') + `</div></div>`
+    + `<p class="pj-m" role="status"><b>${total} seats</b> for ${j.n} guests<span>${short > 0 ? ` · ${short} extra chair${short > 1 ? 's' : ''} needed` : ' · enough'}</span></p>`
+    + `<div class="pj-f"><button type="button" class="btn" data-act="pax-join-back">Back</button>`
+    + `<button type="button" class="btn primary" data-act="pax-join-ok">${j.sel.length ? (change ? 'Join table ' : 'Open table ' + esc(id) + ' + ') + j.sel.map(esc).join(' + ') : (change ? 'Keep table ' + esc(id) + ' only' : 'Open table ' + esc(id) + ' only')}</button></div>`;
+}
 function renderPax(){
+  { const pj = $('#paxJoin'); if (pj) { pj.hidden = true; pj.innerHTML = ''; } $('#paxDlg .pax-other').hidden = false; $('#paxJoined').hidden = true; }
   /* Che do 'qty': cham con so so luong mon thi CHI co mot o de go so (nguoi dung chot 29/11: luoi 1-12 goi y
      so luong khong co can cu; da cho sua thi cu go). O nhap san so hien tai, duoc chon het de go de len. */
   const isQty = flrPax.mode === 'qty';
@@ -6383,6 +6424,9 @@ function renderPax(){
      Hien 1..so ghe, roi DUNG HAI so "ke them ghe" duoi mot dong nhan — nut vien net dut, khong xam. Nhom dong hon thi go o Other number
      (hoac gop ban). PRD NR-22 giu nguyen: vuot so ghe chi CANH BAO, khong chan. */
   const seats = paxSeats(flrPax.table), top = seats + 2;
+  { const jo = flrPax.mode === 'change' ? ((S.orders[S.act] || {}).joined || []).filter(k => S.merged[k] === String(flrPax.table)) : [], jb = $('#paxJoined');
+    jb.hidden = !jo.length;
+    jb.innerHTML = jo.length ? `<div class="pj-j"><span>Joined</span>${jo.map(k => `<span class="pj-jc">Table ${esc(k)}<button type="button" data-act="pax-unjoin" data-v="${esc(k)}" aria-label="Release table ${esc(k)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></span>`).join('')}</div>` : ''; }
   const pb = n => `<button type="button" class="pxb${n === cur ? ' on' : ''}${n > seats ? ' over' : ''}" data-act="pax-pick" data-v="${n}" aria-label="${n} guest${n > 1 ? 's' : ''}${n > seats ? `, ${n - seats} more than the seats` : ''}"${n === cur ? ' aria-pressed="true"' : ''}>${n}</button>`;
   $('#paxGrid').innerHTML = Array.from({length:seats}, (_, k) => pb(k + 1)).join('')
     + `<div class="pax-ov">More than ${seats} seats</div>` + pb(seats + 1) + pb(seats + 2);
@@ -6465,6 +6509,7 @@ function mergeInto(ia, ib){
   B.openAt = Math.min(B.openAt || Date.now(), A.openAt || Date.now());
   B.msgs = (B.msgs || []).concat(A.msgs || []); B.voids = (B.voids || []).concat(A.voids || []);
   mergedInto(A.table).forEach(k => { S.merged[k] = String(B.table); });
+  if ((A.joined || []).length) B.joined = (B.joined || []).concat(A.joined);   /* ban ghep luc xep khach di theo phien */
   S.merged[String(A.table)] = String(B.table);
   (S.qrPend || []).forEach(p => { if (String(p.table) === String(A.table)) p.table = String(B.table); });   /* A5: luot QR cho duyet di theo phien */
   S.orders.splice(ia, 1); S.act = S.orders.indexOf(B);
@@ -6537,11 +6582,11 @@ function flrPaint(pick){
   return {html: flrMarks(ar.id) + tiles, cnt, nUn, guests};
 }
 function flrLegend(cnt, nUn){
-  const chip = (k, lbl) => `<span class="flr-stat${cnt[k] ? '' : ' zero'}"><i class="dot ${k}"></i><b>${cnt[k]}</b><span class="lbl">${lbl}</span></span>`;
+  const chip = (k, lbl) => `<span class="flr-stat"><i class="dot ${k}"></i><b>${cnt[k]}</b><span class="lbl">${lbl}</span></span>`;
   return chip('free', 'free') + chip('seat', 'to order') + chip('busy', 'ordered')
     + (cnt.clr ? chip('clr', 'paid') : '')
-    + (cnt.late ? `<span class="flr-stat warn late"><i class="dot late"></i><b>${cnt.late}</b><span class="lbl">waiting ${FLR_LATE_MIN}m+</span></span>` : '')
-    + (nUn ? `<span class="flr-stat warn unsent"><i class="ubk" aria-hidden="true">+</i><b>${nUn}</b><span class="lbl">not sent</span></span>` : '');
+    + (cnt.late ? `<span class="flr-stat warn"><i class="dot late"></i><b>${cnt.late}</b><span class="lbl">waiting ${FLR_LATE_MIN}m+</span></span>` : '')
+    + (nUn ? `<span class="flr-stat warn"><i class="ubk" aria-hidden="true">+</i><b>${nUn}</b><span class="lbl">not sent</span></span>` : '');
 }
 /* Hop chon ban. flrMove = {i, from}: don dang can ban; from = ban hien tai
    (chuyen ban) hoac '' (don chua co ban). */
@@ -8853,6 +8898,8 @@ function undo(lid){
    vua hien ra duoi ngon tay (the don giao hang o goc so do ban). Trong 450ms
    sau khi doi man, moi cham bi bo qua. */
 let tapLock = 0;
+let SCRIM_DOWN = null;
+document.addEventListener('pointerdown', e => { SCRIM_DOWN = e.target && e.target.matches && e.target.matches('[data-scrim]') ? e.target : null; }, true);
 document.addEventListener('click', e => {
   if (Date.now() < tapLock) { e.preventDefault(); e.stopPropagation(); return; }
   S.tkPending = null;   /* phieu cho xem chi gan vao thong bao cua CHINH lan cham nay */
@@ -8866,7 +8913,9 @@ document.addEventListener('click', e => {
     /* Hop thanh toan KHONG dong khi cham ra nen (28/11): cham nham luc dang nhap
        tien lam mat so da go, va cham ra nen o man "Payment received" lam mat so
        tien thoi. Dong bang nut X / Close. */
-    if (scrim && e.target === scrim) { const k = scrim.dataset.scrim; ({net:'#netDlg', tk:'#tkDlg', tp:'#tpDlg', clr:'#clrDlg', pax:'#paxDlg', dlv:'#dlvDlg', opt:'#optDlg', kmsg:'#kmsgDlg', disc:'#discDlg', qr:'#qrDlg', asst:'#asstDlg', close:'#closeDlg', po:'#poDlg', ord:'#ordDlg', stock:'#stockDlg', ov:'#ovDlg', his:'#hisDlg', note:'#noteDlg', rush:'#rushDlg'})[k] && closeLayer('#' + scrim.id); }
+    /* Chi dong khi cu cham BAT DAU tren chinh nen mo (loi nguoi dung bao 29/11): bam vao o nhap -> ban phim ao bat len, hop bi day
+       len giua luc nhan va luc nha -> click roi vao nen mo va hop bi dong oan. SCRIM_DOWN ghi nen mo duoc nhan xuong o pointerdown. */
+    if (scrim && e.target === scrim && SCRIM_DOWN === scrim) { const k = scrim.dataset.scrim; ({net:'#netDlg', tk:'#tkDlg', tp:'#tpDlg', clr:'#clrDlg', pax:'#paxDlg', dlv:'#dlvDlg', opt:'#optDlg', kmsg:'#kmsgDlg', disc:'#discDlg', qr:'#qrDlg', asst:'#asstDlg', close:'#closeDlg', po:'#poDlg', ord:'#ordDlg', stock:'#stockDlg', ov:'#ovDlg', his:'#hisDlg', note:'#noteDlg', rush:'#rushDlg'})[k] && closeLayer('#' + scrim.id); }
     return;
   }
   const a = el.dataset.act, v = el.dataset.v;
@@ -9471,8 +9520,25 @@ document.addEventListener('click', e => {
       else inp.value = ((flrPax.fresh ? '' : inp.value) + v).slice(0, 2);
       flrPax.fresh = false; paxSync(); break; }
 
+    case 'pax-join-tog': { const j = flrPax && flrPax.join; if (!j) break; j.sel = j.sel.includes(v) ? j.sel.filter(k => k !== v) : j.sel.concat(v); renderPaxJoin();
+      { const b = [...document.querySelectorAll('#paxJoin .pj-t')].find(x => x.dataset.v === v); if (b) b.focus({preventScroll:true}); } break; }
+    case 'pax-join-back': { const j = flrPax && flrPax.join; if (!j) break; flrPax.join = null; renderPax(); $('#paxIn').value = String(j.n); paxSync(); $('#paxIn').focus(); break; }
+    case 'pax-join-ok': { const j = flrPax && flrPax.join; if (!j) break; const id = String(flrPax.table), sel = j.sel.slice();
+      sel.forEach(k => { S.merged[k] = id; });               /* ghep truoc de so ghe va loi canh bao tinh ca ban moi ghep */
+      flrPax.join = null; flrPax.joined = true;
+      fire('pax-pick', j.n);                                  /* di tiep DUNG duong mo ban / doi so khach san co */
+      { const k = flrFindRaw(id), o = k >= 0 ? S.orders[k] : null;
+        if (o && sel.length) { o.joined = (o.joined || []).concat(sel); render(); toast(`${tblLabel(id)} · ${j.n} guests · ${sel.length > 1 ? 'tables' : 'table'} joined`); }
+        else if (!o) sel.forEach(x => { delete S.merged[x]; }); }   /* khong mo duoc ban thi tra lai cac ban vua ghep */
+      break; }
+    case 'pax-unjoin': { const o = S.orders[S.act]; if (!o) break; delete S.merged[v]; o.joined = (o.joined || []).filter(k => k !== v);
+      render(); renderPax(); toast(`Table ${v} is free again`); break; }
     case 'pax-pick': {
       const n = Number(v), id = flrPax.table;
+      /* Dong hon so ghe + 2 va con ban trong gan do: hoi ghep ban truoc khi mo (xem renderPaxJoin). */
+      if (flrPax.mode !== 'qty' && !flrPax.joined && !flrPax.join && n > paxSeats(id) + 2) { const cands = paxFree(id);
+        if (cands.length) { let need = n - paxSeats(id); const sel = []; for (const c of cands) { if (need <= 2 || sel.length >= 3) break; sel.push(c.id); need -= c.seats; }   /* thieu 1-2 cho thi ke them ghe, khong lay them ca mot ban */
+          flrPax.join = {n, cands, sel}; renderPaxJoin(); { const b = $('#paxJoin .btn.primary'); if (b) b.focus({preventScroll:true}); } break; } }
       if (flrPax.mode === 'qty') {            /* chon so luong mon */
         if (!(n >= 1)) break;
         if (flrPax.key) {                     /* dong chua gui trong gio */
