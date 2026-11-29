@@ -1819,10 +1819,9 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 @media (max-width: 699px){ .tbpop{left:12px!important;right:12px;top:auto!important;bottom:calc(var(--ph-bot, 0px) + 12px);width:auto} }
 /* BUOC DUYET PIN: dung lai cham PIN va luoi phim cua man dang nhap. */
 .vp{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.vp-k{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
 .vd-ht{flex:1;min-width:0}
 .dlg.vpin .dlg-h{align-items:center}
-.dlg.vpin .vd-ht{text-align:center}   /* tieu de can giua giua hai nut tron (nguoi dung chot 29/11) */   /* chi con tieu de: can giua theo hai nut tron */
+.dlg.vpin .vd-ht{text-align:center;text-wrap:balance}   /* tieu de can giua giua hai nut tron (nguoi dung chot 29/11) */   /* chi con tieu de: can giua theo hai nut tron */
 .vp .msg{margin:0;min-height:21px;font-size:14px;font-weight:600;color:var(--bad-ink)}
 .vp .keys{width:100%}
 .vp .key{cursor:pointer}
@@ -4269,10 +4268,9 @@ html:root[data-theme="leaf"] .fab::before,html:root[data-theme="leaf"] .notif::b
     <div class="dlg-h"><button type="button" class="x" data-act="pp-back" aria-label="Back to the form"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><div class="vd-ht"><h2 id="ppTitle">Manager approval</h2></div><button type="button" class="x" data-act="pp-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
     <div class="dlg-b"><div class="vp">
       <div class="vd-warn" id="ppWarn" role="alert" hidden></div>
-      <p class="vp-k" id="ppK">Manager PIN</p>
       <div class="pins" id="ppDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <p class="msg" id="ppErr" role="alert"></p>
-      <div class="keys" role="group" aria-labelledby="ppK"><button type="button" class="key" data-act="pp-key" data-v="1">1</button><button type="button" class="key" data-act="pp-key" data-v="2">2</button><button type="button" class="key" data-act="pp-key" data-v="3">3</button><button type="button" class="key" data-act="pp-key" data-v="4">4</button><button type="button" class="key" data-act="pp-key" data-v="5">5</button><button type="button" class="key" data-act="pp-key" data-v="6">6</button><button type="button" class="key" data-act="pp-key" data-v="7">7</button><button type="button" class="key" data-act="pp-key" data-v="8">8</button><button type="button" class="key" data-act="pp-key" data-v="9">9</button><button type="button" class="key sm" data-act="pp-key" data-v="clear">Clear</button><button type="button" class="key" data-act="pp-key" data-v="0">0</button><button type="button" class="key" data-act="pp-key" data-v="back" aria-label="Delete last digit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"></path><path d="m12 9 6 6"></path><path d="m18 9-6 6"></path></svg></button></div>
+      <div class="keys" role="group" aria-labelledby="ppTitle"><button type="button" class="key" data-act="pp-key" data-v="1">1</button><button type="button" class="key" data-act="pp-key" data-v="2">2</button><button type="button" class="key" data-act="pp-key" data-v="3">3</button><button type="button" class="key" data-act="pp-key" data-v="4">4</button><button type="button" class="key" data-act="pp-key" data-v="5">5</button><button type="button" class="key" data-act="pp-key" data-v="6">6</button><button type="button" class="key" data-act="pp-key" data-v="7">7</button><button type="button" class="key" data-act="pp-key" data-v="8">8</button><button type="button" class="key" data-act="pp-key" data-v="9">9</button><button type="button" class="key sm" data-act="pp-key" data-v="clear">Clear</button><button type="button" class="key" data-act="pp-key" data-v="0">0</button><button type="button" class="key" data-act="pp-key" data-v="back" aria-label="Delete last digit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"></path><path d="m12 9 6 6"></path><path d="m18 9-6 6"></path></svg></button></div>
     </div></div>
   </div>
 </div>
@@ -7046,13 +7044,13 @@ function openTbPop(el, i){
 /* DAT PIN MOI (NR-12) cho tai khoan acct: buoc 1 nhap PIN moi, buoc 2 nhap lai. PIN la khoa dang nhap nen khong duoc trung.
    needCur (nguoi dung chot 29/11): DOI PIN CUA MINH thi phai nhap dung PIN HIEN TAI truoc (buoc 0) — may dang mo san ma ai cung doi duoc
    PIN la chiem duoc tai khoan. Quen PIN la chuyen khac, PRD khong noi nen KHONG dung. Reset Staff PIN (Till admin dat lai) khong qua buoc nay. */
-function setNewPin(acct, title, needCur){
+function setNewPin(acct, needCur){
   const oldPin = Object.keys(USERS).find(k => USERS[k] === acct);
-  const step0 = () => askPin({title, label:'Enter your current PIN', onPin:p0 => { if (p0 !== oldPin) return 'That is not your current PIN.'; step1(); }});
-  const step1 = msg => { askPin({title, label:`New PIN for ${acct.name}`, onBack:needCur ? () => step0() : undefined, onPin:p1 => {
+  const step0 = () => askPin({label:'Current PIN', onPin:p0 => { if (p0 !== oldPin) return 'That is not your current PIN.'; step1(); }});
+  const step1 = msg => { askPin({label:`New PIN for ${acct.name}`, onBack:needCur ? () => step0() : undefined, onPin:p1 => {
     if (p1 === oldPin) return 'That is the current PIN. Choose a new one.';
     if (USERS[p1]) return 'That PIN is already used by another account. Choose another.';
-    askPin({title, label:'Enter the new PIN again', onBack:() => step1(), onPin:p2 => {
+    askPin({label:'Confirm new PIN', onBack:() => step1(), onPin:p2 => {
       if (p2 !== p1) { step1('The two PINs did not match. Enter the new PIN again.'); return; }
       delete USERS[oldPin]; USERS[p1] = acct; renderPinHint();
       S.log.push({id:S.seq++, time:hhmm(), user:userName(), kind:'setup', text:`${acct.name} PIN changed`, undone:false, synced:!S.offline, noUndo:true});
@@ -7070,7 +7068,7 @@ let PP = null;
 function ppDots(msg){ const p = $('#ppDots'), n = PP ? PP.pin.length : 0;
   [...p.children].forEach((d, k) => d.classList.toggle('on', k < n)); p.classList.toggle('err', !!msg); $('#ppErr').textContent = msg || ''; }
 function askPin(o){ PP = Object.assign({pin:''}, o);
-  $('#ppTitle').textContent = o.title || 'Manager approval'; $('#ppK').textContent = o.label || 'Manager PIN';
+  $('#ppTitle').textContent = o.label || 'Manager PIN';   /* MOT dong chu duy nhat: viec can lam, nam o tieu de (nguoi dung chot 29/11: thong tin quan trong ma chu nho; bo ten luong) */
   const w = $('#ppWarn'); w.hidden = !o.warn; w.textContent = o.warn || '';
   ppDots(''); tapLock = Date.now() + 450; openLayer('#ppDlg', '.key'); }
 function ppKey(v){ if (!PP) return;
@@ -9104,8 +9102,8 @@ document.addEventListener('click', e => {
       flrMove = {i, from:o.table, mode:a === 'tbp-merge' ? 'merge' : 'move'}; renderPick(); openLayer('#tpDlg', '.tb.to');
       break; }
     case 'pp-key': ppKey(v); break;
-    case 'staff-pin': { toggleWho(false); if (!(S.acct && S.acct.fixed && S.acct.id === 'manager')) break; const st = Object.values(USERS).find(u => u.fixed && u.id === 'cashier'); if (st) setNewPin(st, 'Reset Staff PIN'); break; }
-    case 'my-pin': toggleWho(false); if (S.acct && !S.acct.fixed) setNewPin(S.acct, 'Change my PIN', true); break;
+    case 'staff-pin': { toggleWho(false); if (!(S.acct && S.acct.fixed && S.acct.id === 'manager')) break; const st = Object.values(USERS).find(u => u.fixed && u.id === 'cashier'); if (st) setNewPin(st); break; }
+    case 'my-pin': toggleWho(false); if (S.acct && !S.acct.fixed) setNewPin(S.acct, true); break;
     case 'pp-back': ppLeave('back'); break;
     case 'pp-close': ppLeave('close'); break;
     /* BAN DA TRA VAN MO (PRD NR-53, T-052, NR-68): khach goi them sau khi tra. Mo
