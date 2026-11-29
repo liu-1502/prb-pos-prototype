@@ -1397,6 +1397,10 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .dlg-f:not(.payfoot) > .fhint{flex:1 1 100%!important;min-width:0}
 .dlg-f:not(.payfoot) > .fhint:empty{display:none}
 #optDlg .dlg-f > .btn{flex:0 1 auto}
+/* NUT PHU trong hop thoai (nguoi dung chot 29/11): KHONG nen, vien 1.5px — cung kieu .btn.ghost da dung o bang cua ban va Open floor plan.
+   Truoc do nut phu (Back, Cancel, Order more, Yes close table...) la khoi nen xanh nhat khong vien. Nut chinh va nut nguy hiem giu nguyen. */
+:root .dlg-f .btn:not(.primary):not(.danger):not(.dark),:root .pj-f > .btn:not(.primary),:root .paid-two > .btn:not(.primary){background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+:root .dlg-f .btn:not(.primary):not(.danger):not(.dark):hover:not(:disabled),:root .pj-f > .btn:not(.primary):hover,:root .paid-two > .btn:not(.primary):hover{background:color-mix(in srgb, var(--ink) 6%, transparent)}
 
 /* Hai cot nhu ban tham khao: TRAI la hoa don (dang tinh tien cai gi), PHAI la
    thao tac tra tien. Truoc day man nay khong he hien danh sach mon — thu ngan
