@@ -1953,17 +1953,19 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .btn.rfb{color:var(--bad-ink)}
 .flr-lane .flr-dlv{flex:1 1 auto;min-height:0}
 /* Hai nut xep doc, rong bang nhau, chu co khoang tho (nguoi dung bao 28/11: hai nut ngang khong deu, chu sat vien). */
-/* HAI NUT TAO DON GIAO HANG (nguoi dung yeu cau 29/11: dep hon): hai o canh nhau thay cho hai vien thuoc xep doc.
-   Moi o: logo kenh 36px, ten kenh, dong "+ New order" mau brand. Ca o la mot nut (data-act="dlv-new" nhu cu). */
-.dlv-new{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;padding:8px 12px 14px}
-.dlv-nb{position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:60px;padding:0 8px;border:0;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font:inherit;color:var(--ink);text-align:left;cursor:pointer}
-.dlv-nb .chv{width:32px;height:32px;border-radius:9px;flex:none}   /* 32px: o cot 300px (man 1280) o rong 134px, chu "foodpanda" can 72px */
-.dlv-nt{min-width:0;display:flex;flex-direction:column;gap:1px}
-.dlv-nt b{font-size:14px;line-height:20px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dlv-nt small{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;color:var(--accent);white-space:nowrap}
-.dlv-nt small svg{flex:none}
+/* HAI NUT TAO DON GIAO HANG — phan biet HANH DONG voi DON (nguoi dung bao 29/11: hai o trang co logo nhin y nhu the don ben duoi).
+   Nut tao don: vien thuoc mot dong, dau + dung dau — kieu "them moi" (ban dau khong nen + net dut, xem ghi chu sua lan hai ben duoi). The don ben duoi van la the trang dac.
+   Giua hai nhom co mot vach mong. Hanh dong (data-act="dlv-new") va nhan doc man hinh giu nguyen. */
+.dlv-new{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;padding:8px 12px 12px}
+.dlv-nb{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;height:44px;padding:0 6px;border:1.5px solid var(--line-2);border-radius:var(--r-pill);background:var(--surface);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+/* Sua lan hai (nguoi dung bao 29/11: vien net dut khong nen bi CHIM tren nen xanh nhat): nen trang, vien lien; dau + mau brand dung dau
+   de doc ra la "them". Van khac the don: dang vien thuoc mot dong, thap 44px, co vach ngan ben duoi. */
+.dlv-nb > svg{flex:none;width:16px;height:16px;color:var(--accent)}   /* dau + dang NET nhu moi icon khac (nguoi dung bao 29/11: cham tron to dac la lac bo icon) */
+.dlv-nb .chv{width:18px;height:18px;border-radius:5px;flex:none}   /* 18px: o 134px (man 1280) phai vua "foodpanda" */
+.dlv-nb b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dlv-sep{height:1px;margin:0 12px 4px;background:var(--line-2)}
 /* Nut TAO DON (nguoi dung bao 28/11: truoc trong nhu the kenh). Dau + dung dau, chu "New", logo nho — cung ngon ngu voi "+ New" cua Takeaway. */
-.dlv-nb:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.dlv-nb:hover{border-color:var(--ink)}
 .dlv-nb:active{transform:scale(.97)}
 .tk.dv .a{grid-column:3;justify-self:end}
 .slotg{display:grid;grid-template-rows:repeat(5, auto);grid-auto-flow:column;grid-auto-columns:minmax(0, 1fr);gap:8px;padding:8px 12px 14px}
@@ -3789,6 +3791,14 @@ table.tbl tr.his-d .ord-l{font-size:14px}
    vien khong nen). Dat cuoi va lap lai dung cac selector cu de thang ve do uu tien. */
 :root .search,:root[data-layout="modern"] .menu-top .search,:root[data-theme] .menu-top .search,#hisDlg .histool .search,#stockDlg .stk-bar .search{background:transparent;border:1.5px solid var(--line-2);box-shadow:none}
 :root .search.sm,:root .scrim.sheet .search.sm{height:44px}
+/* HAI NUT CUOI THANH NHOM MON (nguoi dung hoi 29/11: kho nhin). Truoc la hai bieu tuong tran, khong vien, khong nen: mui ten den va
+   luoi xam, khong biet la bam duoc. Nay la hai nut tron 40px vien 1.5px nhu nut chuong tren thanh tren; chip bi cat o mep phai mo dan
+   de bao con nhom phia sau. Hanh vi giu nguyen (cuon nhom mon; doi kieu luoi). */
+html:root[data-layout="modern"] .cscroll,html:root[data-layout="modern"] .cview{width:40px;height:40px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line-2);color:var(--ink)}
+html:root[data-layout="modern"] .cscroll:hover,html:root[data-layout="modern"] .cview:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+html:root[data-layout="modern"] .cview[aria-pressed="true"]{background:var(--accent);box-shadow:none;color:var(--accent-ink)}
+html:root[data-layout="modern"] .catsrow{gap:8px}
+html:root[data-layout="modern"] .catsrow:has(.cscroll:not(.off)) .cats{-webkit-mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent);mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent)}
 /* THE MON DANG CO TRONG DON (nguoi dung hoi 29/11: trang thai dang chon kho nhin): truoc la vong 2px mau den tren the trang — lan voi
    vien xam cua the thuong va voi vong focus. Nay vong 2px mau brand + phan chu nen xanh nhat, nhin luot la thay mon nao da co. */
 html:root[data-theme="leaf"] .dish.in::after{border:2px solid var(--accent)}
@@ -3925,7 +3935,7 @@ html:root[data-theme="leaf"] .tpanel{padding-top:6px}
 /* DAO NEN (theo yeu cau nguoi dung): khung ban an KHONG nen, chi co VIEN;
    cot phai moi la phan co nen xam. Mat bang la vung lam viec chinh nen de
    trang cho thoang; hai danh sach ben phai gom lai bang nen. */
-.flr-main{flex:1;background:none;border:1.5px solid var(--line-2)}
+.flr-main{flex:1;background:none;border:1px solid var(--line-2)}   /* vien 1px (nguoi dung chot 29/11; truoc la 1.5px) */
 /* SO DO = LUOI DEU, GIU DUNG QUAN HE VI TRI CUA MAP THAT.
    Da thu chep sat tung do lech cua map Raptor (khu phai thap hon nua hang,
    hang cuoi lech nua cot...). Bo, vi: map Raptor cung chi la so do ai do keo
@@ -4216,16 +4226,14 @@ html:root[data-theme="leaf"] .pgtt{flex-direction:row;align-items:center;gap:10p
    (tieu de + Online) cao bang nut. */
 html:root[data-theme="leaf"] .bar-in{padding:8px 24px;min-height:0}
 html:root[data-theme="leaf"] .pgt h1{font-size:18px}
-html:root[data-theme="leaf"] .fab,html:root[data-theme="leaf"] .notif{width:40px;height:40px}
-html:root[data-theme="leaf"] .fab .aiimg{width:28px;height:28px}
-html:root[data-theme="leaf"] .who{position:relative;height:40px;gap:8px;padding:0 12px 0 5px}
-html:root[data-theme="leaf"] .who .av{width:30px;height:30px;font-size:14px}
+html:root[data-theme="leaf"] .fab,html:root[data-theme="leaf"] .notif{width:44px;height:44px}   /* 29/11: ba nut thanh tren len 44px that, khong con phai noi vung cham */
+html:root[data-theme="leaf"] .fab .aiimg{width:30px;height:30px}
+html:root[data-theme="leaf"] .who{position:relative;height:44px;gap:8px;padding:0 12px 0 5px}
+html:root[data-theme="leaf"] .who .av{width:34px;height:34px;font-size:15px}
 /* Chu trong nut tai khoan cach vien 3px (nguoi dung bao 29/11 "sat stroke"): ep line-height hai dong
    ten + vai tro (giu nguyen co chu) -> khoi chu 30px, cach vien 5px tren duoi; anh dai dien 30px cung cach 5px. */
 html:root[data-theme="leaf"] .who .wt b{line-height:16px}
 html:root[data-theme="leaf"] .who .wt small{line-height:14px}
-html:root[data-theme="leaf"] .who::before{content:"";position:absolute;inset:-2px}
-html:root[data-theme="leaf"] .fab::before,html:root[data-theme="leaf"] .notif::before{content:"";position:absolute;inset:-3.5px}   /* tinh tu mep trong vien 1.5px: 37 + 7 = 44 */
 
 .cartbar,.ph-cart-h{display:none}
 /* Man khach (demo): khung noi goc duoi trai, mo phong mot man ngang nho quay ve phia khach. */
@@ -4370,6 +4378,9 @@ html:root[data-theme="leaf"] .fab::before,html:root[data-theme="leaf"] .notif::b
   html:root[data-theme][data-layout] .flr-main{flex:none;height:min(58vh, 520px)}
   html:root[data-theme][data-layout] .flr-lane{width:auto;flex-direction:column}
   html:root[data-theme][data-layout] .scrim:not(.sheet){padding:12px;bottom:var(--ph-bot)}
+  /* Dong tren thang do uu tien cua .kb-on .scrim (dong 818) nen tren dien thoai hop thoai KHONG nhich len khi ban phim bat: o dang go nam duoi ban phim.
+     Tra lai dung luat do cho dien thoai; day hop thoai cach day ban phim 12px, tru phan thanh dieu huong ma lop phu da chua san. */
+  html.kb-on:root[data-theme][data-layout] .scrim:not(.sheet){padding-bottom:calc(var(--kb, 0px) - var(--ph-bot, 0px) + 12px)}
   html:root[data-theme][data-layout] .scrim:not(.sheet) .dlg{width:100%;max-width:100%;max-height:100%}
   html:root[data-theme][data-layout] .toast{bottom:calc(var(--ph-bot) + 72px)}
   /* Hang nut cuoi gio: chu ngan lai cho vua 390px (Send to kitchen tran 17px). */
@@ -6670,8 +6681,8 @@ function renderFloor(){
     (!PHASE.deliveryFeed ? '' : `<section class="flr-pane flr-deliv"><header class="flr-ph"><h3>Delivery${FLR_DELIV.length ? ` <em>${FLR_DELIV.length} open${nReady ? ' \u00b7 ' + nReady + ' ready' : ''}</em>` : ''}</h3></header>`
     + (dcards ? `<div class="flr-cards${dlist.length >= 6 ? ' dense' : ''}">${dcards}</div>` : `<p class="flr-note">No delivery orders right now.</p>`) + `</section>`)
     + `<section class="flr-pane flr-dlv" aria-labelledby="flrDlvT"><header class="flr-ph"><h3 id="flrDlvT">Delivery${dlvs.length ? ` <em>${dlvs.length} open</em>` : ''}</h3></header>`
-      + `<div class="dlv-new">${SLOT_CH.map(([ch]) => { const c = FLR_CH[ch]; return `<button type="button" class="dlv-nb" data-act="dlv-new" data-v="${ch}" aria-label="New ${esc(c.name)} order"><span class="chv logo bleed" style="background-image:url(${c.logo})" aria-hidden="true"></span><span class="dlv-nt"><b>${esc(c.name)}</b><small><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>New order</small></span></button>`; }).join('')}</div>`
-      + (dlvs.length ? `<div class="flr-cards${dlvs.length >= 6 ? ' dense' : ''}">${dcardsOpen}</div>` : '') + `</section>`   /* dong ghi chu "When an order comes in…" da bo (nguoi dung chot 29/11) */
+      + `<div class="dlv-new">${SLOT_CH.map(([ch]) => { const c = FLR_CH[ch]; return `<button type="button" class="dlv-nb" data-act="dlv-new" data-v="${ch}" aria-label="New ${esc(c.name)} order"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg><span class="chv logo bleed" style="background-image:url(${c.logo})" aria-hidden="true"></span><b>${esc(c.name)}</b></button>`; }).join('')}</div>`
+      + (dlvs.length ? `<div class="dlv-sep" aria-hidden="true"></div><div class="flr-cards${dlvs.length >= 6 ? ' dense' : ''}">${dcardsOpen}</div>` : '') + `</section>`   /* dong ghi chu "When an order comes in…" da bo (nguoi dung chot 29/11) */
     + `<section class="flr-pane flr-take"><header class="flr-ph"><h3>Takeaway${takes.length ? ` <em>${takes.length} open</em>` : ''}</h3>`
     + `<button type="button" class="flr-new" data-act="flr-take-new" aria-label="New takeaway order"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>New</button></header>`
     + (cards ? `<div class="flr-cards">${cards}</div>` : `<p class="flr-note">No takeaway orders open.</p>`) + `</section>`;
@@ -6846,7 +6857,9 @@ function openPay(){
     S.pay = {method:isSlot(o.table) ? (slotCh(o.table) === 'grab' ? 'gf' : 'fp') : 'cash', entry:'', custom:false, mode:o.split ? 'equal' : 'all', sel:{}, n:o.split ? o.split.n : 2};
     payEntryReset(); }
   $('#extRef').value = '';
-  resetPay(); renderPay(); openLayer('#payDlg', '[data-act="pay-method"][data-v="cash"]');
+  /* Don giao hang (GrabFood / foodpanda): ma don cua kenh la o BAT BUOC duy nhat va chua nhap thi Confirm bi khoa, nen dat con tro vao
+     do ngay khi mo (nguoi dung chot 29/11) — ban phim bat len va o tu cuon len tren ban phim. O tuy chon (ma duyet the) thi khong. */
+  resetPay(); renderPay(); openLayer('#payDlg', REF[S.pay.method] && REF[S.pay.method].req ? '#extRef' : '[data-act="pay-method"][data-v="cash"]');
 }
 /* PHUONG THUC THANH TOAN (28/11, theo brief + thuc te Malaysia).
    Hang ngoai — dung nhieu nhat:
@@ -9134,7 +9147,7 @@ document.addEventListener('click', e => {
     /* Chon phuong thuc can ma: keo o ma + dong nhac len TREN chan dinh. Thieu
        buoc nay thi chon vi xong o ma bat buoc nam khuat duoi chan (the vi cao). */
     case 'pay-method': if (v !== S.pay.method) $('#extRef').value = ''; S.pay.method = v; renderPay();
-      if (REF[v]) vkbReveal($('#extRef')); break;
+      if (v === 'gf' || v === 'fp') $('#extRef').focus(); else if (REF[v]) vkbReveal($('#extRef')); break;
     case 'quick': S.pay.entry = v; S.pay.custom = false; renderPay(); break;
     case 'pay-close': closeLayer('#payDlg'); resetPay(); break;
     /* Khoa 600ms sau Confirm: cham thu hai cua mot lan "cham dup" (cam ung chap
@@ -9903,6 +9916,10 @@ S.thread.push({role:'bot', html: PO_ON
       paidLines:r.lines.map(l => ({id:l.id, qty:l.qty, mods:qrDefaults(l.id), note:'', unit:BY[l.id].price, key:l.id + '|seed||s1', sent:l.qty, sentAt:Date.now() - 38 * 60000, paid:true}))}); }
   open('take', '',    8,  [L('nlb', 1), L('kopi', 1)]);
   open('take', '',    2,  [L('teh', 2), L('roti', 2)]);
+  /* Hai don giao hang nhap tay de cot Delivery khong trong (nguoi dung yeu cau 29/11). Dat SAU hai don mang ve de so don cu khong doi.
+     Don giao hang la don 'dine' gan vao o GF / FP; mon da gui bep nhu mot ban da goi. */
+  open('dine', 'GF1', 9,  [L('nlb', 1), L('roti', 2), L('teh', 2)]);
+  open('dine', 'FP1', 4,  [L('roti', 1), L('kopi', 2)]);
   /* ?many tren URL: canh gio cao diem, de xem cot phai chiu nhieu don ra sao.
      Chi dung tra de khong dung toi ton kho cua mon an. */
   if (/[?&]many\b/.test(location.search)){
