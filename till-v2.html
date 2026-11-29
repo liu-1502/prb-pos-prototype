@@ -1,7 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="leaf" data-layout="modern">
 <head>
 <meta charset="utf-8">
+<!-- Theme xanh ghi CUNG o day (nguoi dung bao 29/11: ban tren GitHub load ra mau nau roi moi nhay sang xanh). Nut doi theme
+     da bo, nhung CSS van giu cac bo mau cu va :root khong co data-theme thi lay bo NAU. Tep nang ~4MB nen trinh duyet ve trang
+     truoc khi toi setTheme('leaf') o cuoi tep. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
 <title>Till v2 · PappaRich</title>
@@ -1769,6 +1772,9 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 /* Hop so luong: chi mot o nhap, khong co vach ngan voi luoi o tren. */
 .pax-other.only{margin-top:0;padding-top:0;border-top:0}
 .tklink.row-l{margin:0;color:var(--accent-fg, var(--accent));font-weight:600}
+/* Ma don o dong phu duoi so tien LA link, mo chi tiet don trong Orders (nguoi dung chot 29/11). Chi hien MOT cho, khong lap
+   thanh dong rieng trong bang. Hoa don da in; can in lai thi nam trong chi tiet don. */
+.paid-sub .tklink{position:relative}.paid-sub .tklink::before{content:"";position:absolute;inset:-13px -10px}   /* chu 13px cao ~19px: noi vung cham vo hinh len ~44px */
 .tklink.in{margin:0 6px 0 0;color:var(--accent-fg, var(--accent));font-weight:600}
 /* Hop duyet luot QR: bang mon tu cuon ben trong, khoi tong + hai nut luon thay (giong hop thanh toan). */
 #qrDlg .dlg{display:flex;flex-direction:column;overflow:hidden}
@@ -7199,14 +7205,13 @@ function showPayDone(rec, change, left){ S.cdDone = {total:rec.total, change:rec
        <span class="paid-ill" aria-hidden="true"><svg viewBox="0 0 48 44" aria-hidden="true"><rect x="-1.3" y="-2.9" width="2.6" height="5.8" rx="1.3" fill="currentColor" transform="translate(9.1 11.7) rotate(-39)"></rect><rect x="-1.3" y="-2.8" width="2.6" height="5.6" rx="1.3" fill="currentColor" transform="translate(13.3 8.8) rotate(-21)"></rect><circle cx="27" cy="22" r="14" fill="currentColor"></circle><path d="m21 22 4.2 4.2L33 18.4" fill="none" stroke="var(--surface)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
        <p class="paid-h">${rec.part ? esc(rec.part) + ' received' : 'Payment received'}</p>
        <p class="paid-amt num">${rm(rec.total)}</p>
-       <p class="paid-sub">${ordNo(rec.no)} · ${esc(rec.type === 'dine' ? (isSlot(rec.table) ? 'Delivery · ' : 'Dine-in · Table ') + rec.table : 'Takeaway')}${nIt ? ` · ${nIt} item${nIt > 1 ? 's' : ''}` : ''}</p>
+       <p class="paid-sub"><button type="button" class="tklink row-l num" data-act="pay-ord" data-v="${rec.no}" aria-label="Open order ${ordNo(rec.no)} in Orders">${ordNo(rec.no)}</button> · ${esc(rec.type === 'dine' ? (isSlot(rec.table) ? 'Delivery · ' : 'Dine-in · Table ') + rec.table : 'Takeaway')}${nIt ? ` · ${nIt} item${nIt > 1 ? 's' : ''}` : ''}</p>
        <div class="paid-sum">
          ${cash ? `<div class="row num"><span>Change due</span><span>${rm(change)}</span></div>` : ''}
          ${rec.disc ? `<div class="row num"><span>Discount · ${esc(rec.discName)}</span><span>−${rm(rec.disc)}</span></div>` : ''}
          <div class="row num"><span>Paid by</span><span>${esc(METH[rec.method] || 'Cash')}</span></div>
          ${rec.ref ? `<div class="row num"><span>${esc(REF[rec.method].label)}</span><span>${esc(rec.ref)}</span></div>` : ''}
          <div class="row num"><span>Kitchen</span><span>${sent ? 'Sent' : 'Not sent yet'}</span></div>
-         <div class="row"><span>Receipt</span><button type="button" class="tklink row-l" data-act="tk-view" data-v="${rec.tkId || ''}">View</button></div>
        </div>
        ${left > 0 ? `<p class="paid-left num">Still to pay on ${rec.type === 'dine' ? 'table ' + esc(rec.table) : 'this order'}: <b>${rm(left)}</b></p>
        <div class="paid-two"><button type="button" class="btn grow paid-btn" data-act="pay-next">Close</button><button type="button" class="btn primary grow paid-btn" data-act="pay-again">Take next payment</button></div>`
@@ -9073,6 +9078,10 @@ document.addEventListener('click', e => {
     case 'pay-next': closeLayer('#payDlg'); resetPay(); break;
     /* Dong man ket qua: closeLayer tu dua ve noi mo don (S.afterPay). Ban van mo (T-052). */
     case 'pay-done': S.paidSess = null; flrMove = null; closeLayer('#payDlg'); tapLock = Date.now() + 450; break;
+    /* Ma don trong hop da thanh toan: dong hop nhu nut Close (ban giu nguyen), roi mo don do trong Orders · Paid, bung san chi tiet. */
+    case 'pay-ord': S.paidSess = null; flrMove = null; S.afterPay = null; closeLayer('#payDlg');
+      S.ordF = 'paid'; S.hisQ = ''; S.ordOpen = Number(v); renderOrds(); openLayer('#ordDlg', '.x');
+      setTimeout(() => { const c = $('#ordBody [data-act="ord-toggle"][data-v="' + v + '"]'); if (c) c.scrollIntoView({block:'nearest'}); }, 0); tapLock = Date.now() + 450; break;
     /* Khach tra xong roi ve: dong ban ngay tai day (NR-27), khoi phai ve so do cham ban roi moi dong. */
     case 'pay-shut': { const no = S.paidSess; S.paidSess = null; flrMove = null;
       const i = S.orders.findIndex(o => o.no === no && sessPaid(o)), id = i >= 0 ? S.orders[i].table : '';
