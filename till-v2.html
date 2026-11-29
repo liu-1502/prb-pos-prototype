@@ -450,7 +450,10 @@ button:disabled{cursor:not-allowed}
 /* KHONG xuong dong (nguoi dung bao 29/11): truoc day flex-wrap:wrap — the hep hon 191px thi bo dem so luong (92px) khong nam vua canh
    gia (69px) nen rot xuong dong, the DANG CHON cao len va day ca hang lech. Nay hang gia luon mot dong; luoi toi thieu 192px
    (o trong 168 >= 69 + 6 + 92), con dien thoai (the ~173px) dung bo dem gon hon. */
-.dish .prow{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;width:100%;margin-top:auto}
+.dish .prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;row-gap:6px;width:100%;margin-top:auto}
+/* 30/11 (nguoi dung bao bi cat nut +): luoi 192px chi du SAT (69 + 6 + 92 = 167 <= 168), lech vai px la bo dem tran va bi cat
+   vi the overflow:hidden. Nguoi dung chap nhan "nhay UI cung duoc nhung dung cut": cho xuong dong O MOI be ngang — du cho
+   thi van mot hang nhu cu, thieu thi bo dem xuong duoi gia. */
 @media (max-width: 699px){
   .dish .prow{gap:4px}
   .dish .qstep{gap:2px}
