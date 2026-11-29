@@ -411,7 +411,7 @@ button:disabled{cursor:not-allowed}
    tri min nay. Do duoc: gia dai nhat trong menu "RM 13.90" rong 65.8px, cong
    gap 6 + stepper 82 + padding .meta 24 (theme do) = 178px. Duoi nguong do thi
    stepper rot xuong dong, de lai khoang trong giua the. 184 cho du 6px. */
-.grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(184px, 1fr));gap:12px;align-content:start;grid-auto-rows:max-content}
+.grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(192px, 1fr));gap:12px;align-content:start;grid-auto-rows:max-content}
 .cview{display:none}
 /* LUOI GON (A3): anh thap, chu nho hon, cot hep — the van cham ca the de them mon. */
 :root .grid.compact{grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));gap:8px}
@@ -444,7 +444,16 @@ button:disabled{cursor:not-allowed}
    the ten 2 dong cao bang nhau. */
 .dish .meta{display:flex;flex-direction:column;gap:2px;width:100%;min-height:96px;padding:10px 10px 12px}
 .dish .nm{align-self:start}
-.dish .prow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;margin-top:auto}
+/* KHONG xuong dong (nguoi dung bao 29/11): truoc day flex-wrap:wrap — the hep hon 191px thi bo dem so luong (92px) khong nam vua canh
+   gia (69px) nen rot xuong dong, the DANG CHON cao len va day ca hang lech. Nay hang gia luon mot dong; luoi toi thieu 192px
+   (o trong 168 >= 69 + 6 + 92), con dien thoai (the ~173px) dung bo dem gon hon. */
+.dish .prow{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;width:100%;margin-top:auto}
+@media (max-width: 699px){
+  .dish .prow{gap:4px}
+  .dish .qstep{gap:2px}
+  .dish .qstep button{width:26px;height:26px}
+  .dish .qstep .qnum{width:auto;min-width:18px;height:26px;padding:0}   /* 26+2+18+2+26 = 74; 69 + 4 + 74 = 147 <= 150 (o trong cua the 174px) */
+}
 .dish .add,.dish .qstep{margin-left:auto}
 /* Nut phu trai kin ca the: bam cho nao tren the cung mo sheet tuy chon.
    z-index 1 de no nam tren anh va chu, nhung duoi stepper (z-index 2). */
@@ -1764,7 +1773,11 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .qnum::before{content:"";position:absolute;inset:-8px -2px}
 .step .qnum{min-width:32px;height:32px}
 /* So khach vuot so ghe cua ban (U11): nhat hon, van chon duoc (NR-22: canh bao, khong chan). */
-.pxb.over{color:var(--muted);border-color:var(--line)}
+/* So "ke them ghe": vien NET DUT, chu van dam — khong con xam nhu nut bi khoa. Dong nhan co vach keo het hang. */
+.pxb.over{border-style:dashed}
+.pxb.over.on{border-style:solid}
+.pax-ov{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted)}
+.pax-ov::after{content:"";flex:1;height:1px;background:var(--line)}
 .rdacts{flex:none;display:inline-flex;align-items:center;gap:8px}
 .lrush:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .lrush.on{color:var(--muted)}
@@ -3748,6 +3761,12 @@ table.tbl tr.his-d .ord-l{font-size:14px}
    vien khong nen). Dat cuoi va lap lai dung cac selector cu de thang ve do uu tien. */
 :root .search,:root[data-layout="modern"] .menu-top .search,:root[data-theme] .menu-top .search,#hisDlg .histool .search,#stockDlg .stk-bar .search{background:transparent;border:1.5px solid var(--line-2);box-shadow:none}
 :root .search.sm,:root .scrim.sheet .search.sm{height:44px}
+/* THE MON DANG CO TRONG DON (nguoi dung hoi 29/11: trang thai dang chon kho nhin): truoc la vong 2px mau den tren the trang — lan voi
+   vien xam cua the thuong va voi vong focus. Nay vong 2px mau brand + phan chu nen xanh nhat, nhin luot la thay mon nao da co. */
+html:root[data-theme="leaf"] .dish.in::after{border:2px solid var(--accent)}
+html:root[data-theme="leaf"] .dish.in .meta{background:var(--accent-soft)}
+/* Khoang cach giua khung mon va dong Subtotal: 24px -> 16px (nguoi dung chot 29/11). */
+html:root[data-theme="leaf"] .tpanel{padding-top:6px}
 :root .search:focus-within,:root[data-layout="modern"] .menu-top .search:focus-within,#hisDlg .histool .search:focus-within,#stockDlg .stk-bar .search:focus-within{border-color:var(--accent)}
 :root[data-theme="yellow"] .signin{background:#fff6e6}
 /* Ban LA: cung vai tro, doi sac theo brand. Chu #171717 tren #eef4f0 dat
@@ -3858,17 +3877,22 @@ table.tbl tr.his-d .ord-l{font-size:14px}
 /* Chu thich = so dem. Chu tron, vach ke nhat, mau chi o cham tron phia truoc
    (khong nen bo tron: hinh pill co so dem bi doc thanh nut loc). Moi cham ve
    DUNG kieu o ban no dem: trang vien nhat / trang vien day / dac / warning. */
-.flr-stats{display:flex;align-items:center;gap:0;margin-left:auto}
+.flr-stats{display:flex;align-items:center;gap:5px;margin-left:auto}
 /* CHU THICH KHONG DUOC TRAN (UX-REVIEW-TILL-5 #5). Them muc "to clear" la sau
    muc, o 1280px hang chu thich can 704px ma chi con ~630px: muc cuoi bi cat.
    Gio ca hang chu thich tu rot xuong dong thu hai khi khong du cho. */
 .flr-main .flr-ph{flex-wrap:wrap;row-gap:6px}
 .flr-main .flr-stats{flex-wrap:wrap;row-gap:6px;justify-content:flex-end}
-.flr-stat{display:inline-flex;align-items:center;gap:8px;height:20px;padding:0 16px;font-size:13px;color:var(--muted);white-space:nowrap}
-.flr-stat + .flr-stat{border-left:1px solid var(--line-2)}
-.flr-stat:first-child{padding-left:0}
-.flr-stat:last-child{padding-right:0}
-.flr-stat b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+/* DAI THONG KE BAN thanh cac CHIP (nguoi dung bao 29/11: don dieu). Truoc la mot hang chu xam ngan nhau bang vach doc.
+   Moi trang thai la mot vien thuoc: mau cua o ban + con so dam + nhan. Trang thai bang 0 thi mo di; hai muc CAN CHU Y noi han len:
+   "waiting 10m+" to ca chip mau warning nhu o ban cho lau, "not sent" vien dam nhu huy hieu +n tren o ban. */
+.flr-stat{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px 0 7px;border-radius:var(--r-pill);background:color-mix(in srgb, var(--ink) 4%, var(--surface));font-size:13px;color:var(--muted);white-space:nowrap}
+.flr-stat b{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.flr-stat.zero{opacity:.5}
+.flr-stat.late{background:var(--warn-solid, #f9a006);color:var(--ink)}
+.flr-stat.late .dot{display:none}
+.flr-stat.late{padding-left:10px}
+.flr-stat.unsent{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 .flr-stat .dot{width:14px;height:14px;border-radius:50%;flex:none;box-sizing:border-box}
 .flr-stat .dot.free{background:var(--surface);border:1.5px solid var(--tb-free)}
 .flr-stat .dot.seat{background:var(--accent-soft);border:3px solid var(--accent)}
@@ -4285,7 +4309,9 @@ html:root[data-theme="leaf"] .fab::before,html:root[data-theme="leaf"] .notif::b
   html:root[data-theme][data-layout] .rail .ib{width:56px;height:48px}
   html:root[data-theme][data-layout] .bar{order:0;margin:0;padding:10px 16px 0}
   html:root[data-theme][data-layout] .bar .pgt h1{font-size:20px}
-  html:root[data-theme][data-layout] .who .wt,html:root[data-theme][data-layout] .who > svg{display:none}
+  /* Dien thoai: an ten va vai tro, GIU mui ten sau avatar de biet day la menu so xuong (nguoi dung bao 29/11; truoc an ca mui ten). */
+  html:root[data-theme][data-layout] .who .wt{display:none}
+  html:root[data-theme][data-layout] .who{gap:4px;padding:0 8px 0 5px}
   html:root[data-theme][data-layout] .menu{display:contents}
   html:root[data-theme][data-layout] .menu-top{order:1;padding:0 16px;margin:0}
   html:root[data-theme][data-layout] .menu-top .search{width:100%;flex:1}
@@ -6335,6 +6361,8 @@ function renderClr(){
    hoac dong so do. Don giu nguyen moi thu (mon, so da gui, so khach, gio
    ngoi) — chi doi so ban. Ban goc trong ngay vi chua co thanh toan nao o do. */
 let flrMove = null;
+/* So ghe cua ban KE CA cac ban da gop vao no: nhom dong thi gop ban, nen luoi so khach phai tinh theo tong ghe. */
+function paxSeats(id){ return flrSeats(id) + mergedInto(id).reduce((a, k) => a + flrSeats(k), 0); }
 function renderPax(){
   /* Che do 'qty': cham con so so luong mon thi CHI co mot o de go so (nguoi dung chot 29/11: luoi 1-12 goi y
      so luong khong co can cu; da cho sua thi cu go). O nhap san so hien tai, duoc chon het de go de len. */
@@ -6350,11 +6378,16 @@ function renderPax(){
   if (isQty) { $('#paxTitle').textContent = flrPax.name; $('#paxSub').textContent = 'How many?'; $('#paxIn').value = String(flrPax.cur || 1); paxSync(); return; }
   const cur = isQty ? flrPax.cur : flrPax.mode === 'change' ? (S.orders[S.act].pax || 0) : 0;
   $('#paxTitle').textContent = isQty ? flrPax.name : 'Table ' + flrPax.table;
-  $('#paxSub').textContent = isQty ? 'How many?' : (flrPax.mode === 'change' ? 'Change the number of guests.' : 'How many guests?') + ` Seats ${flrSeats(flrPax.table)}.`;
-  const seats = flrPax.mode === 'qty' ? 99 : flrSeats(flrPax.table);
-  $('#paxGrid').innerHTML = Array.from({length:12}, (_, k) => k + 1).map(n =>
-    `<button type="button" class="pxb${n === cur ? ' on' : ''}${n > seats ? ' over' : ''}" data-act="pax-pick" data-v="${n}" aria-label="${n} guest${n > 1 ? 's' : ''}"${n === cur ? ' aria-pressed="true"' : ''}>${n}</button>`).join('');
-  $('#paxIn').value = cur > 12 ? String(cur) : ''; paxSync();
+  $('#paxSub').textContent = isQty ? 'How many?' : (flrPax.mode === 'change' ? 'Change the number of guests.' : 'How many guests?') + ` Seats ${paxSeats(flrPax.table)}.`;
+  /* LUOI SO THEO SO GHE (nguoi dung chot 29/11: ban 4 ghe ma chao toi 12 la "can"; so 5-12 chu xam trong nhu bi khoa ma van bam duoc).
+     Hien 1..so ghe, roi DUNG HAI so "ke them ghe" duoi mot dong nhan — nut vien net dut, khong xam. Nhom dong hon thi go o Other number
+     (hoac gop ban). PRD NR-22 giu nguyen: vuot so ghe chi CANH BAO, khong chan. */
+  const seats = paxSeats(flrPax.table), top = seats + 2;
+  const pb = n => `<button type="button" class="pxb${n === cur ? ' on' : ''}${n > seats ? ' over' : ''}" data-act="pax-pick" data-v="${n}" aria-label="${n} guest${n > 1 ? 's' : ''}${n > seats ? `, ${n - seats} more than the seats` : ''}"${n === cur ? ' aria-pressed="true"' : ''}>${n}</button>`;
+  $('#paxGrid').innerHTML = Array.from({length:seats}, (_, k) => pb(k + 1)).join('')
+    + `<div class="pax-ov">More than ${seats} seats</div>` + pb(seats + 1) + pb(seats + 2);
+  $('#paxIn').placeholder = `${top + 1} or more`;
+  $('#paxIn').value = cur > top ? String(cur) : ''; paxSync();
 }
 /* O nhap so khach khac: chi nhan chu so, bo so 0 dung dau, toi da hai chu so. */
 function paxSync(){
@@ -6504,11 +6537,11 @@ function flrPaint(pick){
   return {html: flrMarks(ar.id) + tiles, cnt, nUn, guests};
 }
 function flrLegend(cnt, nUn){
-  const chip = (k, lbl) => `<span class="flr-stat"><i class="dot ${k}"></i><b>${cnt[k]}</b><span class="lbl">${lbl}</span></span>`;
+  const chip = (k, lbl) => `<span class="flr-stat${cnt[k] ? '' : ' zero'}"><i class="dot ${k}"></i><b>${cnt[k]}</b><span class="lbl">${lbl}</span></span>`;
   return chip('free', 'free') + chip('seat', 'to order') + chip('busy', 'ordered')
     + (cnt.clr ? chip('clr', 'paid') : '')
-    + (cnt.late ? `<span class="flr-stat warn"><i class="dot late"></i><b>${cnt.late}</b><span class="lbl">waiting ${FLR_LATE_MIN}m+</span></span>` : '')
-    + (nUn ? `<span class="flr-stat warn"><i class="ubk" aria-hidden="true">+</i><b>${nUn}</b><span class="lbl">not sent</span></span>` : '');
+    + (cnt.late ? `<span class="flr-stat warn late"><i class="dot late"></i><b>${cnt.late}</b><span class="lbl">waiting ${FLR_LATE_MIN}m+</span></span>` : '')
+    + (nUn ? `<span class="flr-stat warn unsent"><i class="ubk" aria-hidden="true">+</i><b>${nUn}</b><span class="lbl">not sent</span></span>` : '');
 }
 /* Hop chon ban. flrMove = {i, from}: don dang can ban; from = ban hien tai
    (chuyen ban) hoac '' (don chua co ban). */
@@ -9451,7 +9484,7 @@ document.addEventListener('click', e => {
       }
       if (flrPax.mode === 'change') {
         S.orders[S.act].pax = n; closeLayer('#paxDlg'); render();
-        toast(`Table ${id} \u00b7 ${n} guest${n > 1 ? 's' : ''}` + (n > flrSeats(id) ? ` \u00b7 over its ${flrSeats(id)} seats` : '')); break;
+        toast(`Table ${id} \u00b7 ${n} guest${n > 1 ? 's' : ''}` + (n > paxSeats(id) ? ` \u00b7 over its ${paxSeats(id)} seats` : '')); break;
       }
       /* Gan ban cho CHINH don dang mo neu no la don an tai cho chua co ban (ke ca
          khi da nhap mon — truong hop bam Send/Charge bi doi ban va duoc dua sang
@@ -9477,7 +9510,7 @@ document.addEventListener('click', e => {
         const r = sendToKitchen(S.orders[S.act]); if (r.food + r.bar) { renderCart(); toast(`Table ${id} \u00b7 sent ${sentMsg(r)} first`); }
         openPay(); tapLock = Date.now() + 450; break;
       }
-      toast(`Table ${id} opened · ${n} guest${n > 1 ? 's' : ''}` + (n > flrSeats(id) ? ` · over its ${flrSeats(id)} seats` : '')); break; }
+      toast(`Table ${id} opened · ${n} guest${n > 1 ? 's' : ''}` + (n > paxSeats(id) ? ` · over its ${paxSeats(id)} seats` : '')); break; }
     case 'ov-open': if (!PHASE.overview) break; if (S.user !== 'manager') { toast('Overview is for managers only'); break; } flrFit(); renderOverview(); openLayer('#ovDlg'); break;
     case 'ov-range': S.ovRange = v; renderOverview(); break;
     /* Tu Tong quan di THANG vao man chi tiet. Dong Tong quan lai: no la man
