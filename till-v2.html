@@ -1306,7 +1306,7 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 @media (max-width:980px){.ovk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.ov2{grid-template-columns:1fr}.ov2.ovrow{grid-template-rows:324px 324px}}
 @media (max-width:520px){.ovk{grid-template-columns:1fr}}
-.dlg-h{position:sticky;top:0;z-index:2;background:var(--surface);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dlg-h{position:sticky;top:0;z-index:2;background:var(--surface);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 20px 12px;border-bottom:1px solid var(--line)}   /* 29/11: gon nhu dau hop Close register (truoc 18px tren duoi) */
 .dlg-h h2{margin:0;font-size:20px;font-weight:600}
 .dlg-h p{margin:4px 0 0;font-size:13px;color:var(--muted)}
 /* Nut dong: mang xam nhat, khong vien, 38px. Dung --ink 6% trong suot chu
@@ -1499,6 +1499,10 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 #closeDlg .dlg-h{padding:14px 20px 12px;border-bottom:1px solid var(--line)}   /* duong ke xam duoi tieu de, padding gon lai (nguoi dung chot 29/11) */
 #closeDlg #closeBlock{padding-top:16px}
 #closeDlg .dlg.blk{max-width:520px;height:auto;max-height:100%}   /* 29/11: max-height:none -> nhieu ban chua tra thi dau hop troi len khoi man */
+/* Hai nut cua man chot ngay xong (nguoi dung yeu cau 29/11): bang nhau, nut phu kieu vien khong nen nhu cac nut phu khac. */
+#closeDone .cl-done-btns{width:100%;max-width:360px;justify-content:center}
+#closeDone .cl-done-btns > .btn{flex:1 1 0;min-width:0;justify-content:center}
+#closeDone .cl-done-btns > .btn:not(.primary){background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2)}
 #closeDlg #closeForm{flex:1;min-height:0;overflow:hidden;padding:0}
 .clwrap{margin:0}
 .clcount{order:1;overflow:auto}
@@ -8168,7 +8172,7 @@ function submitClose(){
   for (let i = S.orders.length - 1; i >= 0; i--) if (sessPaid(S.orders[i])) closeSession(i);
   render(); renderFloor();
   $('#closeForm').hidden = true; $('#closeDone').hidden = false;
-  $('#closeDone').innerHTML = `<div class="lock" style="max-width:520px"><img class="state-ill" src="${S.offline ? STATE_ILL.warning : STATE_ILL.success}" alt="" aria-hidden="true"><b style="font-size:18px">Close ${S.offline ? 'saved — sends to HQ when back online' : 'submitted to HQ'} at ${hhmm()}</b><span class="note num">Expected ${rm(exp)} · Counted ${rm(exp + d)} · ${d === 0 ? 'Balanced' : (d > 0 ? 'Over +' + rm(d) : 'Short ' + rm(d))}${reason ? ' · Reason: ' + esc(reason) : ''}</span><div class="btns" style="justify-content:center"><button type="button" class="btn" data-act="share-open">${SHARE_SVG}Share report</button><button type="button" class="btn primary" data-act="close-close">Done</button></div></div>`;
+  $('#closeDone').innerHTML = `<div class="lock" style="max-width:520px"><img class="state-ill" src="${S.offline ? STATE_ILL.warning : STATE_ILL.success}" alt="" aria-hidden="true"><b style="font-size:18px">Close ${S.offline ? 'saved — sends to HQ when back online' : 'submitted to HQ'} at ${hhmm()}</b><span class="note num">Expected ${rm(exp)} · Counted ${rm(exp + d)} · ${d === 0 ? 'Balanced' : (d > 0 ? 'Over +' + rm(d) : 'Short ' + rm(d))}${reason ? ' · Reason: ' + esc(reason) : ''}</span><div class="btns cl-done-btns"><button type="button" class="btn" data-act="share-open">${SHARE_SVG}Share report</button><button type="button" class="btn primary" data-act="close-close">Done</button></div></div>`;
   $('#closeDone').querySelector('button').focus();
 }
 
