@@ -363,13 +363,33 @@ button:disabled{cursor:not-allowed}
    thanh toan, lich su...) nam tren ca hai. */
 #ordDlg,#stockDlg,#poDlg{z-index:41}
 /* Ngan keo Orders rong hon va co bo loc ngay tren danh sach (nguoi dung yeu cau 30/11). */
-html:root #ordDlg.scrim.sheet .dlg{width:min(460px, 100%)}
+html:root #ordDlg.scrim.sheet .dlg{width:min(480px, 100%)}   /* 30/11: 460 -> 480 de hang bo loc + nut xoa loc khong rot hang */
 #ordDlg .ordtool{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 #ordDlg .ordtool .search{width:100%;height:44px}
+#ordDlg .ordsrch{position:relative;padding-right:44px}
+#ordDlg .ordsx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer}
+#ordDlg .ordsx::before{content:"";position:absolute;inset:-4px}
+#ordDlg .ordsx:hover{background:var(--surface-2);color:var(--ink)}
+#ordDlg .ordsb{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line-2);border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer}
+#ordDlg .ordsb:hover{border-color:var(--ink)}
 #ordDlg .ordfil{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-#ordDlg .ordfil .ddb{height:40px;padding:0 12px}
+#ordDlg .ordfil .ddb{height:40px;padding:0 10px;gap:6px}   /* gon de kinh lup + 3 bo loc + nut xoa loc vua mot hang 428px */
 #ordDlg .ordfil .ddb.set{border-color:var(--ink)}
-#ordDlg .ordfil .ordclr{margin-left:auto;min-height:40px}
+/* Menu chon nhieu: dau tich nam trong o vuong de doc ra la "chon duoc nhieu muc". Muc "All ..." giu kieu thuong. */
+#ordDlg .ddm.multi button:not([data-v="all"]) .tick{visibility:visible;box-sizing:border-box;width:18px;height:18px;padding:2px;border:1.5px solid var(--line-2);border-radius:5px;color:transparent}
+#ordDlg .ddm.multi button:not([data-v="all"])[aria-selected="true"] .tick{background:var(--ink);border-color:var(--ink);color:#fff}
+#ordDlg .ddm.multi button:not([data-v="all"])[aria-selected="true"]{background:transparent;color:var(--ink)}
+#ordDlg .ordfil .ordclr{margin-left:0}
+/* Hang bo loc KHONG rot hang tren tablet/desktop: cac o loc co gian, nhan dai thi cat bang dau ba cham. Dien thoai (duoi 700px) van cho rot hang, can trai. */
+@media (min-width: 700px){
+  #ordDlg .ordfil{flex-wrap:nowrap}
+  #ordDlg .ordfil .dd{flex:0 0 auto;min-width:0}
+  #ordDlg .ordfil .dd-ordPaid{flex-shrink:1;min-width:104px}   /* o cach tra co nhan dai nhat ("Touch 'n Go eWallet"): co TRUOC, hai o kia giu du chu */
+  #ordDlg .ordfil .dd-ordBy{flex-shrink:.001;min-width:72px}
+  #ordDlg .ordfil .ddb{max-width:100%;min-width:0}
+  #ordDlg .ordfil .ddl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ordDlg .ordfil .ddb .chev{flex:none}
+}   /* 30/11: nut Clear la icon (pheu co dau x), nam ngay sau bo loc; rot hang thi van ben trai */
 .scrim:not(.sheet){z-index:42}
 /* Refund mo TU Order history: hai hop cung z-index 42 va #rfDlg dung truoc trong HTML nen bi History che mat (loi tim thay 29/11). */
 #rfDlg{z-index:43}
@@ -723,6 +743,10 @@ html:root #ordDlg.scrim.sheet .dlg{width:min(460px, 100%)}
 /* Chip LY DO om theo chu, thap hon (36px, vung cham van 44px) de khong lan voi cap Yes/No to ben duoi.
    Le 22px khi chua chon, 12px khi chon: dau check (14px + 6px) chiem dung phan le bot di, chip khong doi be ngang. */
 .vd-chips.hug{display:flex;flex-wrap:wrap;gap:8px}
+/* Hop New area: sau chip so ban rong bang nhau (nguoi dung yeu cau 30/11); dien thoai hep thi ba cot. */
+#areaNs{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:8px}
+#areaNs .btn{padding:0 4px;justify-content:center}
+@media (max-width: 420px){ #areaNs{grid-template-columns:repeat(3, minmax(0, 1fr))} }
 .vd-chips.hug .btn{position:relative;min-height:36px;height:36px;padding:0 22px;font-size:13px;font-weight:500}
 .vd-chips.hug .btn::before{content:"";position:absolute;inset:-4px 0}
 .vd-chips.hug .btn[aria-pressed="true"]{padding:0 12px}
@@ -1508,6 +1532,7 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
    Khac mot cho: cot NHAP nam trai (viec dang lam), cot doi chieu nam phai. */
 #closeDlg .dlg{max-width:1020px;height:calc(100vh - 160px);max-height:calc(100vh - 160px)}
 #closeDlg .dlg-h{padding:14px 20px 12px;border-bottom:1px solid var(--line)}   /* duong ke xam duoi tieu de, padding gon lai (nguoi dung chot 29/11) */
+#closeForm .paywrap{padding-top:20px}   /* 30/11: tren 4px sat duong ke duoi tieu de; nay 20px bang hai ben va day */
 #closeDlg #closeBlock{padding-top:16px}
 #closeDlg .dlg.blk{max-width:520px;height:auto;max-height:100%}   /* 29/11: max-height:none -> nhieu ban chua tra thi dau hop troi len khoi man */
 /* Hai nut cua man chot ngay xong (nguoi dung yeu cau 29/11): bang nhau, nut phu kieu vien khong nen nhu cac nut phu khac. */
@@ -1569,7 +1594,7 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
   .payfoot{border-radius:0 0 var(--r-lg) var(--r-lg)}
   /* 29/11: chan nam TRONG .paypay nen sticky chi bam khi khoi tra tien da cuon toi; mo hop ra la khong thay so tien
      lan Confirm. Bo vo .paypay (display:contents) de chan bam theo ca .paywrap; con cua no giu thu tu sau Order summary. */
-  .paypay{display:contents}.paypay > *{order:2}
+  #payDlg .paypay{display:contents}#payDlg .paypay > *{order:2}   /* chi hop thanh toan; form ket ca cung dung .paypay cho the doanh so */
 }
 /* Man DA THU TIEN khong theo chieu cao do: no ngan, de no tu om noi dung. */
 #payDlg:has(#payDoneBox:not([hidden])) .dlg{height:auto;max-height:100%}
@@ -1759,6 +1784,9 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
    (~950px: "DuitNow QR" tran sat day the — loi nguoi dung bao 28/11). Dong
    chu sat, can giua, co le trong: hai dong van nam gon trong the 84px. */
 .meth{padding:10px 6px;line-height:1.2;text-align:center}
+.meth:disabled{background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--line);cursor:not-allowed}
+.payoff:not([hidden]){display:flex;align-items:flex-start;gap:8px}.payoff svg{flex:none;margin-top:0}
+.payoff{margin:-4px 0 0;padding:8px 12px;border-radius:var(--r-md);background:var(--warn-soft);color:var(--warn-ink);font-size:13px;line-height:18px}
 .meth svg{flex:none}
 /* Giu be day vien 2px o CA HAI trang thai, chi doi mau — doi be day thi
    noi dung nhay 0.5px moi lan chon. */
@@ -2487,6 +2515,10 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .sharemsg{margin:0;padding:14px 16px;border-radius:var(--r-md);background:color-mix(in srgb, var(--ink) 5%, var(--surface));font:inherit;font-size:13px;line-height:1.5;white-space:pre-wrap;max-height:46vh;overflow:auto}
 .daylock-a{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .daylock-a .btn{margin-top:0;min-width:150px}
+/* 30/11: nut chinh "Open next shift" rong het hang; Share report / Sign out la nut phu vien, bang nhau o hang duoi. */
+.daylock-a .dl-next{flex:1 1 100%}
+.daylock-a .btn:not(.primary){flex:1 1 0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+#shiftDlg{z-index:49}   /* tren man khoa (48) khi mo ca ke tiep */
 /* Hop chan ket ca: phan dau la ly do; phan duoi la CUM BAN (tieu de + nut Open floor plan, danh sach, dong tong)
    nam trong mot khoi nen xam, cung kieu voi khoi tom tat don o bang cua ban. */
 .clblk{display:flex;flex-direction:column;gap:20px}
@@ -3091,6 +3123,38 @@ table.tbl tr.his-d .ord-l{font-size:14px}
 .signin-card{margin:auto 0;width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .signin .sub{margin:0 0 12px;font-size:24px;line-height:32px;font-weight:600;color:var(--ink)}
 .pins{display:flex;gap:14px}
+/* Dang nhap email + PIN (30/11) */
+.si-step{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.si-step[hidden]{display:none}
+.si-accts{width:100%;display:flex;flex-direction:column;gap:8px}
+.si-acct,.si-who{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;border-radius:var(--r-lg);text-align:left;color:var(--ink)}
+.si-acct{border:1.5px solid var(--line-2);background:var(--surface);cursor:pointer}
+.si-acct:hover{border-color:var(--ink)}
+.si-acct > span,.si-who > span{flex:1;min-width:0;display:flex;flex-direction:column}
+.si-acct b,.si-who b{font-size:16px;font-weight:600}
+.si-acct small,.si-who small{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.si-acct svg{flex:none;color:var(--muted)}
+.si-who{background:transparent;border:1.5px solid var(--line-2);margin-bottom:4px}   /* 30/11: bo nen xanh nhat, thay bang vien (nguoi dung yeu cau) */
+.si-link{min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--accent-fg, var(--accent));font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.si-who .si-link{flex:none}
+/* Buoc nhap email (nguoi dung bao 30/11: cac phan xa nhau; lam UX/UI tot hon): tieu de + mot dong dan, o co icon thu,
+   loi nam NGAY duoi o va khong chiem cho khi trong, nut Continue sat o. */
+#siEmail{gap:0}
+#siEmail .sub{margin:0 0 4px}
+.si-lead{margin:0 0 20px;font-size:14px;line-height:20px;color:var(--muted)}
+.si-field{width:100%;text-align:left;gap:6px}
+.si-inp{position:relative;display:block}
+.si-inp svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.si-inp input{width:100%;min-height:52px;padding-left:46px}
+.si-inp input:focus{border-color:var(--accent);outline:0}
+.si-field.err .si-inp input{border-color:var(--bad-line)}
+.si-field .msg{min-height:0;font-size:13px;font-weight:600;color:var(--bad-ink)}
+.si-field .msg:empty{display:none}
+.si-next{width:100%;min-height:52px;margin-top:16px}
+#siEmail .si-link{margin-top:8px}
+/* Ban phim ung dung (lop 55) nam DUOI man dang nhap (70) nen go email khong thay phim: dang go o man dang nhap thi dua no len tren. */
+.kb-on .vkb:has(~ .signin:not([hidden])),html.kb-on:has(#signin:not([hidden])) .vkb{z-index:75}
+html.kb-on:has(#signin:not([hidden])) .signin{padding-bottom:var(--kb, 0px)}
 .pins i{width:14px;height:14px;border-radius:var(--r-pill);background:transparent;box-shadow:inset 0 0 0 2px var(--muted);display:block;transition:background .12s,box-shadow .12s}
 .pins i.on{background:var(--accent);box-shadow:none}
 .pins.err i{background:var(--bad-line);box-shadow:none}
@@ -3145,6 +3209,7 @@ table.tbl tr.his-d .ord-l{font-size:14px}
 .ord-top .k::after{content:" : "}
 /* Cot phai khong co flex:1 — no chi rong bang noi dung, phan con lai cho cot trai. */
 .ord-top .rt{flex:none;color:var(--muted)}
+.ord-top .tot.rt{color:var(--accent-fg, var(--accent))}   /* 30/11: so tien tren the don mau xanh thuong hieu, nhu gia o cac man khac (nguoi dung yeu cau) */
 .ord-top .r1 .rt{font-size:13px;font-weight:600;color:var(--ink)}
 .ord-top .wt{flex:none;padding:2px 8px;border-radius:var(--r-pill);background:var(--warn-soft);color:var(--warn-ink);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
 .ord-top .chev{flex:none;color:var(--muted);transition:transform .15s ease}
@@ -3248,7 +3313,7 @@ table.tbl tr.his-d .ord-l{font-size:14px}
 /* nut xoa noi dung o tim */
 .qx{width:36px;height:36px;flex:none;border:0;border-radius:var(--r-pill);background:var(--surface-2);color:var(--muted);display:flex;align-items:center;justify-content:center}
 /* Bo nut X mau xanh mac dinh cua trinh duyet (input type=search) — da co nut .qx rieng (nguoi dung bao 28/11). */
-#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration,#hq::-webkit-search-cancel-button,#hq::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 /* Nut xoa cach mep phai dung bang cach mep tren/duoi: o cao 44, nut 36 -> 4px moi phia. */
 .menu-top .search:has(.qx:not([hidden])){padding-right:4px}
 
@@ -3863,7 +3928,12 @@ html:root[data-layout="modern"] .cscroll,html:root[data-layout="modern"] .cview{
 html:root[data-layout="modern"] .cscroll:hover,html:root[data-layout="modern"] .cview:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 html:root[data-layout="modern"] .cview[aria-pressed="true"]{background:var(--accent);box-shadow:none;color:var(--accent-ink)}
 html:root[data-layout="modern"] .catsrow{gap:8px}
-html:root[data-layout="modern"] .catsrow:has(.cscroll:not(.off)) .cats{-webkit-mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent);mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent)}
+/* Mui ten lui (30/11): nam DE len dau hang chip (absolute), khong chiem cho trong hang — an/hien khong lam xe dich chip, nen
+   khong cat ngang lan cuon muot dang chay. Khi hien, dau hang chip mo dan duoi nut. */
+html:root[data-layout="modern"] .cscroll.prev{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:2}
+html:root[data-layout="modern"] .catsrow:has(.cscroll.prev:not(.off)) .cats{-webkit-mask-image:linear-gradient(to right, transparent 0 40px, #000 64px, #000 calc(100% - 28px), transparent);mask-image:linear-gradient(to right, transparent 0 40px, #000 64px, #000 calc(100% - 28px), transparent)}
+html:root[data-layout="modern"] .catsrow:has(.cscroll.prev:not(.off)):not(:has(#catNext:not(.off))) .cats{-webkit-mask-image:linear-gradient(to right, transparent 0 40px, #000 64px);mask-image:linear-gradient(to right, transparent 0 40px, #000 64px)}
+html:root[data-layout="modern"] .catsrow:has(#catNext:not(.off)):not(:has(.cscroll.prev:not(.off))) .cats{-webkit-mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent);mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent)}
 /* THE MON DANG CO TRONG DON (nguoi dung hoi 29/11: trang thai dang chon kho nhin): truoc la vong 2px mau den tren the trang — lan voi
    vien xam cua the thuong va voi vong focus. Nay vong 2px mau brand + phan chu nen xanh nhat, nhin luot la thay mon nao da co. */
 /* Chip nhom mon dang chon: nen den (nguoi dung chot 29/11), cung kieu voi cong tac bat. Chu, icon va huy hieu so giu trang. */
@@ -4506,7 +4576,7 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
       <div class="who-wrap"><button type="button" class="who" id="whoBtn" data-act="who-menu" aria-haspopup="menu" aria-expanded="false"><span class="av" id="whoAv" aria-hidden="true">A</span><span class="wt"><span class="sr">Signed in as</span><b id="whoName">Aina</b><small id="whoRole">Cashier</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><svg class="chevr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><div class="wmenu" id="whoMenu" role="menu" hidden><p class="wstore"><b>PappaRich</b><span>AEON Maluri</span></p><div class="wsep" role="separator"></div><p class="wlbl">Shift</p><button type="button" class="wmi" role="menuitem" id="closeBtn" data-act="close-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Close register</button><button type="button" class="wmi" role="menuitem" id="setupMi" data-act="setup-open" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>Outlet setup</button><button type="button" class="wmi" role="menuitem" id="staffPinMi" data-act="staff-pin" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>Reset Staff PIN</button><button type="button" class="wmi" role="menuitem" id="myPinMi" data-act="my-pin" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>Change my PIN</button><button type="button" class="wmi" role="menuitem" data-act="signout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>Sign out</button><div id="demoSec"><div class="wsep" role="separator"></div><p class="wlbl">Demo</p><button type="button" class="wmi switch" role="switch" aria-checked="false" id="offSw" data-act="offline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path><path d="M5 12.859a10 10 0 0 1 5.17-2.69"></path><path d="M19 12.859a10 10 0 0 0-2.007-1.523"></path><path d="M2 8.82a15 15 0 0 1 4.177-2.643"></path><path d="M22 8.82a15 15 0 0 0-11.288-3.764"></path><path d="m2 2 20 20"></path></svg>Offline mode<span class="track"></span></button><button type="button" class="wmi switch" role="switch" aria-checked="false" id="prnSw" data-act="prn-fault"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>Bar printer fault<span class="track"></span></button><button type="button" class="wmi" data-act="qr-demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>QR order arrives</button><button type="button" class="wmi" data-act="qr-demo-big"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>Large QR order arrives</button><button type="button" class="wmi switch" role="switch" aria-checked="false" id="cdSw" data-act="cd-toggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>Customer display<span class="track"></span></button></div></div></div>
     </div>
   </header>
-    <div class="catsrow"><nav class="cats" id="cats" aria-label="Menu categories"></nav><button type="button" class="cscroll off" id="catNext" data-act="cat-next" aria-label="Show more categories" title="More categories" class="off" aria-hidden="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><button type="button" class="cview" id="viewBtn" data-act="grid-view" aria-pressed="false" aria-label="Compact menu view" title="Compact view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></svg></button></div>
+    <div class="catsrow"><button type="button" class="cscroll prev off" id="catPrev" data-act="cat-prev" aria-label="Show earlier categories" title="Earlier categories" aria-hidden="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button><nav class="cats" id="cats" aria-label="Menu categories"></nav><button type="button" class="cscroll off" id="catNext" data-act="cat-next" aria-label="Show more categories" title="More categories" class="off" aria-hidden="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><button type="button" class="cview" id="viewBtn" data-act="grid-view" aria-pressed="false" aria-label="Compact menu view" title="Compact view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></svg></button></div>
     <main class="menu">
       <div class="menu-top">
         <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="sr">Search menu</span><input id="q" type="search" placeholder="Search" autocomplete="off"><button type="button" class="qx" id="qx" data-act="qclear" aria-label="Clear search" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></label>
@@ -4625,7 +4695,7 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
     <div class="dlg-h"><button type="button" class="x" data-act="pp-back" aria-label="Back to the form"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><div class="vd-ht"><h2 id="ppTitle">Manager approval</h2></div><button type="button" class="x" data-act="pp-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
     <div class="dlg-b"><div class="vp">
       <div class="vd-warn" id="ppWarn" role="alert" hidden></div>
-      <div class="pins" id="ppDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="pins" id="ppDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="msg" id="ppErr" role="alert"></p>
       <div class="keys" role="group" aria-labelledby="ppTitle"><button type="button" class="key" data-act="pp-key" data-v="1">1</button><button type="button" class="key" data-act="pp-key" data-v="2">2</button><button type="button" class="key" data-act="pp-key" data-v="3">3</button><button type="button" class="key" data-act="pp-key" data-v="4">4</button><button type="button" class="key" data-act="pp-key" data-v="5">5</button><button type="button" class="key" data-act="pp-key" data-v="6">6</button><button type="button" class="key" data-act="pp-key" data-v="7">7</button><button type="button" class="key" data-act="pp-key" data-v="8">8</button><button type="button" class="key" data-act="pp-key" data-v="9">9</button><button type="button" class="key sm" data-act="pp-key" data-v="clear">Clear</button><button type="button" class="key" data-act="pp-key" data-v="0">0</button><button type="button" class="key" data-act="pp-key" data-v="back" aria-label="Delete last digit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"></path><path d="m12 9 6 6"></path><path d="m18 9-6 6"></path></svg></button></div>
     </div></div>
@@ -4667,6 +4737,18 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
 </div>
 
 <!-- luot QR lon cho nhan vien xac nhan (NR-66) -->
+<!-- TAO KHU MOI (nguoi dung de xuat 30/11): dat ten + chon so ban ban dau, may tu dan thanh hang; sua vi tri sau. PRD khong ta, cho PO. -->
+<div class="scrim" id="areaDlg" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="areaTitle" style="max-width:460px">
+    <div class="dlg-h"><div><h2 id="areaTitle">New area</h2><p>A floor or a zone of the outlet.</p></div><button type="button" class="x" data-act="area-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+    <div class="dlg-b vd-b">
+      <label class="field">Area name<input id="areaName" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Terrace"></label>
+      <div class="vd-grp"><span class="vd-k" id="areaNk">Tables to start with</span><div class="vd-chips hug" role="group" aria-labelledby="areaNk" id="areaNs"></div></div>
+      <label class="field" id="areaOthW" hidden>Number of tables<input id="areaOth" type="text" inputmode="numeric" data-kb="numeric" autocomplete="off" placeholder="1 to 32"></label>
+    </div>
+    <div class="dlg-f"><span class="fhint" id="areaErr" role="alert"></span><button type="button" class="btn" data-act="area-close">Cancel</button><button type="button" class="btn primary" id="areaOk" data-act="area-ok">Create area</button></div>
+  </div>
+</div>
 <div class="scrim" id="qrDlg" hidden data-scrim="qr">
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="qrTitle" style="max-width:460px">
     <div class="dlg-h"><div><h2 id="qrTitle">QR order to confirm</h2><p id="qrSub"></p></div><button type="button" class="x" data-act="qr-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
@@ -4808,6 +4890,7 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
         <button type="button" class="meth" data-act="pay-method" data-v="qr" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>DuitNow QR</button>
         <button type="button" class="meth" data-act="pay-method" data-v="more" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>More</button>
       </div>
+      <p class="payoff" id="payOff" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg><span>Not connected to HQ · cash only. Card, DuitNow QR, e-wallets and delivery apps come back with the connection.</span></p>
       <div class="cashsec ewsec" id="payMore" role="group" aria-labelledby="ewK" hidden></div>
       <div class="paygrid" id="payCash">
         <div class="cashsec">
@@ -4889,9 +4972,9 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
           <div class="note" id="closeErr" role="alert"></div>
         </section>
         <section class="paypay clsales" aria-label="Today’s sales">
-          <h3 class="psec">Today’s sales by payment method</h3>
+          <h3 class="psec">This shift’s sales by payment method</h3>
           <div class="tbl-wrap"><table id="methTbl"></table></div>
-          <p class="note" style="margin:0">Counts every order paid today, including the ones you take here. After you submit, HQ sees the close, including any over/short and its reason.</p>
+          <p class="note" style="margin:0"><span id="clSince">Counts every order paid since this shift opened</span>, including the ones you take here. After you submit, HQ sees the close, including any over/short and its reason.</p>
           <div class="dlg-f payfoot" id="closeFoot">
             <span class="payamt" id="diffBox"><span class="k" id="diffK">Over / short</span><span class="v num" id="diffV">—</span></span>
             <div class="payacts"><button type="button" class="btn primary charge" data-act="close-submit">Submit close to HQ</button></div>
@@ -4915,10 +4998,10 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
 <div class="daylock" id="dayLock" hidden role="dialog" aria-modal="true" aria-labelledby="dayLockH">
   <div class="daylock-c">
     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-    <h2 id="dayLockH">Till 1 is closed for today</h2>
+    <h2 id="dayLockH">Till 1 · shift closed</h2>
     <p id="dayLockText"></p>
-    <p class="note">Selling opens again when the next shift starts. Reload the page to restart the demo.</p>
-    <div class="daylock-a"><button type="button" class="btn" id="reopenBtn" data-act="day-reopen" hidden>Reopen day</button><button type="button" class="btn" data-act="share-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="m16 6-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share report</button><button type="button" class="btn primary" data-act="signout">Sign out</button></div>
+    <p class="note">Open the next shift to keep selling. You will count the cash in the drawer first.</p>
+    <div class="daylock-a"><button type="button" class="btn primary dl-next" data-act="shift-next">Open next shift</button><button type="button" class="btn" data-act="share-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="m16 6-4-4-4 4"></path><path d="M12 2v13"></path></svg>Share report</button><button type="button" class="btn" data-act="signout">Sign out</button></div>
   </div>
 </div>
 <div class="signin" id="signin">
@@ -4932,8 +5015,25 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
   </div>
   <div class="signin-main">
   <div class="signin-card">
-    <p class="sub">Enter your PIN to start</p>
-    <div class="pins" id="pins" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <!-- DANG NHAP BANG EMAIL + PIN 6 SO (nguoi dung chot 30/11 — LECH PRD T-020 "Staff sign in with a PIN", cho PO).
+         May nho cac tai khoan da dang nhap: lan sau cham ten roi nhap PIN, khong phai go lai email. -->
+    <div class="si-step" id="siPick" hidden>
+      <p class="sub">Choose your account</p>
+      <div class="si-accts" id="siAccts"></div>
+      <button type="button" class="si-link" data-act="si-other">Use another email</button>
+    </div>
+    <div class="si-step" id="siEmail" hidden>
+      <p class="sub">Sign in</p>
+      <p class="si-lead">Use your work email. This till remembers you for next time.</p>
+      <label class="field si-field" id="siEmailFld">Email<span class="si-inp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><input id="siEmailIn" type="text" inputmode="email" data-kb="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="name@papparich.demo" aria-describedby="siEmailMsg"></span>
+        <span class="msg" id="siEmailMsg" role="alert"></span></label>
+      <button type="button" class="btn primary si-next" data-act="si-next">Continue</button>
+      <button type="button" class="si-link" data-act="si-saved" id="siToSaved" hidden>Back to saved accounts</button>
+    </div>
+    <div class="si-step" id="siPin" hidden>
+    <div class="si-who" id="siWho"></div>
+    <p class="sub">Enter your 6-digit PIN</p>
+    <div class="pins" id="pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="msg" id="pinMsg" role="alert"></p>
     <div class="keys">
       <button type="button" class="key" data-act="pin" data-v="1">1</button><button type="button" class="key" data-act="pin" data-v="2">2</button><button type="button" class="key" data-act="pin" data-v="3">3</button>
@@ -4941,12 +5041,13 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
       <button type="button" class="key" data-act="pin" data-v="7">7</button><button type="button" class="key" data-act="pin" data-v="8">8</button><button type="button" class="key" data-act="pin" data-v="9">9</button>
       <button type="button" class="key sm" data-act="pin" data-v="clear">Clear</button><button type="button" class="key" data-act="pin" data-v="0">0</button><button type="button" class="key" data-act="pin" data-v="back" aria-label="Delete last digit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"></path><path d="m12 9 6 6"></path><path d="m18 9-6 6"></path></svg></button>
     </div>
+    </div>
   </div>
   <p class="hint" id="pinHint"></p>
   </div>
 </div>
 
-<div class="netalert" id="netAlert" role="alert" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path><path d="M2 8.82a15 15 0 0 1 4.17-2.65"></path><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"></path><path d="M5 13a10 10 0 0 1 5.24-2.76"></path><path d="m2 2 20 20"></path></svg><span><b>No internet connection</b><span>Ordering, printing and payment keep working</span></span></div>
+<div class="netalert" id="netAlert" role="alert" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path><path d="M2 8.82a15 15 0 0 1 4.17-2.65"></path><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"></path><path d="M5 13a10 10 0 0 1 5.24-2.76"></path><path d="m2 2 20 20"></path></svg><span><b>No internet connection</b><span>Ordering and printing keep working · cash payment only</span></span></div>
 <aside class="cdpanel" id="cdPanel" aria-label="Customer display (demo)" hidden><div class="cd-bar"><span>Customer display · demo</span><button type="button" class="x" data-act="cd-toggle" aria-label="Close customer display"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="cd-screen" id="cdScreen"></div></aside>
 <button type="button" class="cartbar" id="cartBar" data-act="cart-open" hidden></button>
 <div class="scrim" id="netDlg" hidden data-scrim="net">
@@ -4954,9 +5055,9 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
     <div class="dlg-h"><div><img class="state-ill" id="netIll" alt="" aria-hidden="true"><h2 id="netTitle">Not connected to HQ</h2><p id="netSub"></p></div></div>
     <div class="dlg-b net-b">
       <p class="net-k">Still working</p>
-      <p>Ordering, kitchen and bar printing, and taking payment. Everything is saved in the outlet and sent to HQ when the connection is back.</p>
+      <p>Ordering, kitchen and bar printing, and cash payment. Everything is saved in the outlet and sent to HQ when the connection is back.</p>
       <p class="net-k">Paused until the connection is back</p>
-      <p>QR ordering from tables and the assistant.</p>
+      <p>Card, DuitNow QR, e-wallet and delivery app payments, QR ordering from tables and the assistant.</p>
     </div>
     <div class="dlg-f"><button type="button" class="btn primary grow" data-act="net-close">OK</button></div>
   </div>
@@ -5208,7 +5309,7 @@ const S = {
      bi chan them ngoai chicken_breast. */
   stock:{rice:4.2, chicken_leg:1.6, chicken_breast:0.1, egg:16, sambal:40, noodles:1.8, prawn:0.45, dough:11, tea:120, coffee:14, milo:3},
   orders:[{no:142, type:'dine', table:'', note:'', cart:[]}], act:0, nextNo:143, cat:'all', q:'',
-  done:[], pin:'', locked:true, ordF:'wait', ordOpen:null, hisQ:'', hisPage:0, hisPaid:'all', hisKit:'all', hisBy:'all', hisFrom:'', hisTo:'', hisDD:null, ordQ:'', ordType:'all', ordBy:'all', ordPaid:'all', ordDD:null, ovRange:'today', notifTab:'all', notifRead:false, stkF:'all', standTouched:false, chargeTried:false,
+  done:[], pin:'', locked:true, ordF:'wait', ordOpen:null, hisQ:'', hisPage:0, hisPaid:'all', hisKit:'all', hisBy:'all', hisFrom:'', hisTo:'', hisDD:null, ordSearch:false, ordQ:'', ordType:[], ordBy:[], ordPaid:[], ordDD:null, ovRange:'today', notifTab:'all', notifRead:false, stkF:'all', standTouched:false, chargeTried:false,
   offline:false, queue:0, user:'cashier',
   paid:{cash:{n:62, amt:1284.60}, card:{n:41, amt:1936.40}, qr:{n:38, amt:812.30}},
   sold:{nlag:48, nlb:26, ngk:14, hainan:11, mee:21, ckt:17, laksa:9, roti:55, rtelur:19, teh:73, kopi:30, milo:12},
@@ -5770,15 +5871,37 @@ const PHASE = {overview:false, deliveryFeed:false, setup:true, waiter:/[?&]waite
 /* CA LAM (T-090): tien dau ca NHAP LUC MO CA, co so goi y. Du lieu mau da co don
    ban tu sang nen ca da mo san; them ?newday vao URL de thay buoc mo ca. */
 const FLOAT_SUGGEST = 200;
-S.shift = /[?&]newday\b/.test(location.search) ? null : {float:FLOAT_SUGGEST, by:'Aina', at:'08:02'};
+S.shift = /[?&]newday\b/.test(location.search) ? null : {float:FLOAT_SUGGEST, by:'Aina', at:'08:02', ts:(() => { const t = new Date(); t.setHours(0, 0, 0, 0); return t.getTime(); })()};
 /* NR-06: ky thuat vien cua hang — chi vao Outlet setup, khong thay don, tien, kho hay doanh so. */
 /* NR-12 TAI KHOAN CO DINH (PRD moi, nguoi dung chot dung 29/11): moi quan co san "Staff" (quyen thu ngan) va "Till admin"
    (quyen quan ly) de may dung duoc tu ngay dau; HQ admin dat PIN, khong xoa duoc. Ben canh la tai khoan RIENG theo nguoi.
    Dung tai khoan co dinh thi nhat ky ghi TEN TAI KHOAN, khong ghi ten nguoi. Khoa cua USERS la PIN (PIN phai la duy nhat). */
-const USERS = {'1111':{id:'cashier', name:'Staff', role:'Cashier', fixed:true}, '8888':{id:'manager', name:'Till admin', role:'Manager', fixed:true},
-  '1234':{id:'cashier', name:'Aina', role:'Cashier'}, '9999':{id:'manager', name:'Farid', role:'Manager'}};
-if (PHASE.setup) USERS['4321'] = {id:'tech', name:'Kumar', role:'Technician'};
-if (PHASE.waiter) USERS['5555'] = {id:'waiter', name:'Ben', role:'Waiter'};
+/* PIN 6 SO o MOI cho (dang nhap, PIN quan ly duyet, doi / dat lai PIN) — nguoi dung chot 30/11. Moi tai khoan co EMAIL de dang nhap;
+   PIN van la duy nhat (khoa cua USERS) vi hop PIN quan ly nhan ra nguoi duyet chi bang PIN. Email la MAU. */
+const USERS = {'111111':{id:'cashier', name:'Staff', role:'Cashier', fixed:true, email:'staff.aeonmaluri@papparich.demo'}, '888888':{id:'manager', name:'Till admin', role:'Manager', fixed:true, email:'admin.aeonmaluri@papparich.demo'},
+  '123456':{id:'cashier', name:'Aina', role:'Cashier', email:'aina@papparich.demo'}, '999999':{id:'manager', name:'Farid', role:'Manager', email:'farid@papparich.demo'}};
+if (PHASE.setup) USERS['654321'] = {id:'tech', name:'Kumar', role:'Technician', email:'kumar@papparich.demo'};
+if (PHASE.waiter) USERS['555555'] = {id:'waiter', name:'Ben', role:'Waiter', email:'ben@papparich.demo'};
+const PIN_LEN = 6;
+const acctByEmail = e => Object.values(USERS).find(u => u.email === String(e || '').trim().toLowerCase());
+/* Tai khoan da dang nhap tren MAY NAY (chi la tien loi cua may: hong bo nho trinh duyet thi quay ve go email). */
+function savedAccts(){ let a = []; try { a = JSON.parse(localStorage.getItem('till.accts') || '[]'); } catch (e) {} return (Array.isArray(a) ? a : []).map(acctByEmail).filter(Boolean); }
+function saveAcct(u){ try { const a = savedAccts().map(x => x.email).filter(x => x !== u.email); a.unshift(u.email); localStorage.setItem('till.accts', JSON.stringify(a.slice(0, 6))); } catch (e) {} }
+function siShow(step){ ['siPick', 'siEmail', 'siPin'].forEach(id => { $('#' + id).hidden = id !== step; }); S.siStep = step; }
+function siStart(){
+  S.siAcct = null; S.pin = ''; renderPin('');
+  const list = savedAccts();
+  if (list.length) {
+    $('#siAccts').innerHTML = list.map(u => `<button type="button" class="si-acct" data-act="si-pick" data-v="${esc(u.email)}">${avatar(u.name, 40)}<span><b>${esc(u.name)}</b><small>${esc(u.email)}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>`).join('');
+    siShow('siPick');
+  } else siEmail();
+}
+function siEmail(){ $('#siEmailIn').value = ''; $('#siEmailMsg').textContent = ''; $('#siEmailFld').classList.remove('err'); $('#siToSaved').hidden = !savedAccts().length; siShow('siEmail'); }
+function siChoose(u){
+  S.siAcct = u; S.pin = ''; renderPin('');
+  $('#siWho').innerHTML = `${avatar(u.name, 40)}<span><b>${esc(u.name)}</b><small>${esc(u.email)}</small></span><button type="button" class="si-link" data-act="si-notme">Not you?</button>`;
+  siShow('siPin');
+}
 function renderPin(msg){
   const el = $('#pins');
   el.className = 'pins' + (msg ? ' err' : '');
@@ -5788,15 +5911,15 @@ function renderPin(msg){
 function pinKey(v){
   if (v === 'back') S.pin = S.pin.slice(0, -1);
   else if (v === 'clear') S.pin = '';
-  else if (S.pin.length < 4) S.pin += v;
+  else if (S.pin.length < PIN_LEN) S.pin += v;
   renderPin('');
-  if (S.pin.length < 4) return;
-  const u = USERS[S.pin]; S.pin = '';
-  if (u) signIn(u); else renderPin('PIN not recognised');
+  if (S.pin.length < PIN_LEN || !S.siAcct) return;
+  const ok = USERS[S.pin] === S.siAcct; S.pin = '';
+  if (ok) { saveAcct(S.siAcct); signIn(S.siAcct); } else renderPin('Wrong PIN. Try again.');
 }
 function renderPinHint(){ const es = Object.entries(USERS).sort((a, b) => (b[1].fixed ? 1 : 0) - (a[1].fixed ? 1 : 0));
-  $('#pinHint').innerHTML = 'Prototype only: ' + es.map(([pin, u]) => `${esc(u.name)} (${esc(u.role)} - <b>${pin}</b>)`).join('; '); }
-renderPinHint();
+  $('#pinHint').innerHTML = 'Prototype only: ' + es.map(([pin, u]) => `${esc(u.name)} (${esc(u.role)}) ${esc(u.email)} · <b>${pin}</b>`).join('; '); }
+renderPinHint(); setTimeout(siStart, 0);   /* sau khi ca script chay xong: siStart ve anh dai dien, can AV_COLS khai bao phia duoi */
 /* Gio va ngay tren tam thuong hieu cua man dang nhap: chi hien thi, khong dung cho nghiep vu. */
 function signinNow(){ const d = new Date(); $('#signinTime').textContent = hhmm();
   $('#signinDate').textContent = d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'}); }
@@ -5917,7 +6040,7 @@ function signOut(){
   toggleWho(false); toggleNotif(false);
   PP = null; closeSelMenu();
   ['#ppDlg', '#ordDlg', '#stockDlg', '#ovDlg', '#flrDlg', '#dlvDlg', '#paxDlg', '#clrDlg', '#tpDlg', '#optDlg', '#payDlg', '#hisDlg', '#asstDlg', '#closeDlg', '#poDlg', '#noteDlg', '#voidDlg', '#shiftDlg', '#shareDlg', '#kmsgDlg', '#discDlg', '#rfDlg', '#woDlg', '#rcDlg', '#qrDlg', '#setupDlg'].forEach(id => { $(id).hidden = true; });
-  renderPin(''); signinNow(); $('#signin').hidden = false;
+  renderPin(''); siStart(); signinNow(); $('#signin').hidden = false;
 }
 let toastT = null;
 function netWaiting(){ return S.queue + S.log.filter(x => !x.synced).length; }
@@ -5931,12 +6054,14 @@ function toast(msg){ const t = $('#toast'), tk = S.tkPending; S.tkPending = null
    dung den nghiep vu. An di khi khong con gi de cuon hoac khi da cuon het.
    Quay lai dau hang thi vuot ngang, dung voi thiet bi la tablet cam ung. */
 function syncCats(){
-  const c = $('#cats'), b = $('#catNext');
+  const c = $('#cats'), b = $('#catNext'), p = $('#catPrev');
   if (!c || !b) return;
   const conNua = c.scrollWidth - c.clientWidth - c.scrollLeft > 4;
   b.classList.toggle('off', !conNua);
   b.setAttribute('aria-hidden', String(!conNua));
   b.tabIndex = conNua ? 0 : -1;
+  /* 30/11: mui ten LUI o dau hang, chi hien khi da cuon sang phai (nguoi dung yeu cau). */
+  if (p) { const daCuon = c.scrollLeft > 4; p.classList.toggle('off', !daCuon); p.setAttribute('aria-hidden', String(!daCuon)); p.tabIndex = daCuon ? 0 : -1; }
 }
 function renderCats(){
   /* So mon moi nhom. Theme nau an con so nay bang CSS, theme do hien no tren the. */
@@ -6195,7 +6320,7 @@ function renderBar(){
   p.setAttribute('aria-label', S.offline ? `Not connected to HQ${nW ? `, ${nW} items waiting` : ''}. Tap for details` : 'Online');
   $('#offSw').setAttribute('aria-checked', String(S.offline));
   $('#banner').hidden = true;   /* thay bang huy hieu + hop chi tiet */
-  $('#bannerText').textContent = 'Not connected to HQ' + (S.queue ? `, ${S.queue} item${S.queue > 1 ? 's' : ''} waiting` : '') + '. Ordering, kitchen printing and payment keep working. QR ordering and the assistant are paused until the connection is back.';
+  $('#bannerText').textContent = 'Not connected to HQ' + (S.queue ? `, ${S.queue} item${S.queue > 1 ? 's' : ''} waiting` : '') + '. Ordering, kitchen printing and cash payment keep working. Card, QR and e-wallet payments, QR ordering and the assistant are paused until the connection is back.';
   $('#poBtn').hidden = !PO_ON; $('#ovBtn').hidden = !PHASE.overview;
   $('#poCount').textContent = S.po.filter(o => o.status === 'pending').length;
   $('#whoName').textContent = userName();
@@ -6981,6 +7106,8 @@ const EWAL_MARK = {
   wechat: {col:'#07c160', mark:'W',   pad:5, logo:'data:image/png;base64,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'}
 };
 function renderPay(){ setTimeout(renderCD, 0);
+  /* MAT KET NOI = CHI TIEN MAT (nguoi dung chot 30/11; PRD muc 1: hub giu "ordering, kitchen printing and cash payment" khi mat mang). */
+  if (S.offline && S.pay && S.pay.method !== 'cash') { S.pay.method = 'cash'; $('#extRef').value = ''; }
   const t = payScope(), m = S.pay.method, o = S.orders[S.act];
   /* Thanh chon cach tra. Dang chia deu do dang thi khoa o "Equal shares". */
   const locked = !!(o && o.split);
@@ -7032,7 +7159,8 @@ function renderPay(){ setTimeout(renderCD, 0);
     return `<button type="button" class="ew" data-act="pay-method" data-v="${k}" aria-pressed="${on}">`
       + (g.logo ? `<span class="ewl logo" style="background-image:url(${g.logo});padding:${g.pad}px" aria-hidden="true">` : `<span class="ewl" style="background:${g.col}" aria-hidden="true">${g.mark}`)
       + `</span><span class="ewn">${esc(EWAL[k])}</span>${on ? CHIP_CK : ''}</button>`; }).join('') + `</div>` : '';
-  document.querySelectorAll('.meths [data-act="pay-method"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === m || (b.dataset.v === 'more' && wal))));
+  document.querySelectorAll('.meths [data-act="pay-method"]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.v === m || (b.dataset.v === 'more' && wal))); b.disabled = !!S.offline && b.dataset.v !== 'cash'; });
+  $('#payOff').hidden = !S.offline;
   $('#payCash').hidden = m !== 'cash';
   $('#payExt').hidden = m === 'cash' || m === 'more';
   if (m !== 'cash') $('#payAmt').textContent = rm(t.total);
@@ -7207,26 +7335,35 @@ function renderOrds(){
   const f = S.ordF, q = S.ordQ.trim().toLowerCase();
   const tOf = o => o.type === 'take' ? 'take' : isSlot(o.table) ? 'dlv' : 'dine';
   const hit = (o, names) => !q || ordNo(o.no).toLowerCase().includes(q) || String(o.table || '').toLowerCase().includes(q) || (o.by || '').toLowerCase().includes(q) || names.some(n => n.toLowerCase().includes(q));
-  const okOpen = x => (S.ordType === 'all' || tOf(x.o) === S.ordType) && hit(x.o, x.o.cart.map(l => BY[l.id].name));
-  const okPaid = o => (S.ordType === 'all' || tOf(o) === S.ordType) && (S.ordBy === 'all' || o.by === S.ordBy) && (S.ordPaid === 'all' || o.method === S.ordPaid) && hit(o, o.lines.map(l => BY[l.id].name));
+  /* CHON NHIEU (nguoi dung yeu cau 30/11): moi bo loc la mot MANG; mang rong = tat ca. */
+  const inF = (arr, v) => !arr.length || arr.includes(v);
+  const okOpen = x => inF(S.ordType, tOf(x.o)) && hit(x.o, x.o.cart.map(l => BY[l.id].name));
+  const okPaid = o => inF(S.ordType, tOf(o)) && inF(S.ordBy, o.by) && inF(S.ordPaid, o.method) && hit(o, o.lines.map(l => BY[l.id].name));
   const g = {unsent: g0.unsent.filter(okOpen), unpaid: g0.unpaid.filter(okOpen), paid: g0.paid.filter(okPaid)};
-  const filtered = !!q || S.ordType !== 'all' || (f === 'paid' && (S.ordBy !== 'all' || S.ordPaid !== 'all'));
+  const filtered = !!q || S.ordType.length > 0 || (f === 'paid' && (S.ordBy.length > 0 || S.ordPaid.length > 0));
   $('#ordSub').textContent = f === 'unsent' ? 'Items waiting to go to the kitchen.' : f === 'unpaid' ? 'Open orders waiting for payment.' : 'Paid today, newest first.';
   const tabs = `<div class="ftab" role="tablist">` + [['unsent', 'Not sent', g.unsent.length], ['unpaid', 'Unpaid', g.unpaid.length], ['paid', 'Paid', g.paid.length]]
     .map(([v, l, n]) => `<button type="button" role="tab" class="${f === v ? 'on' : ''}" data-act="ord-filter" data-v="${v}" aria-selected="${f === v}">${l}<span class="n${n ? '' : ' z'}">${n}</span></button>`).join('') + `</div>`;
   const CHEV = '<svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
   const TICK = '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
-  const sel = (id, label, val, opts) => {
-    const cur = (opts.find(o => o[0] === val) || opts[0])[1], open = S.ordDD === id;
-    return `<div class="dd"><button type="button" class="ddb${val !== 'all' ? ' set' : ''}" data-act="ord-dd" data-v="${id}" aria-haspopup="listbox" aria-expanded="${open}" aria-label="${label}">${esc(cur)}${CHEV}</button>` +
-      (open ? `<div class="ddm" role="listbox">` + opts.map(([v, l]) =>
-        `<button type="button" role="option" data-act="ord-pick" data-f="${id}" data-v="${esc(v)}" aria-selected="${val === v}">${TICK}${esc(l)}</button>`).join('') + `</div>` : '') + `</div>`;
+  const sel = (id, label, val, opts, many) => {
+    const one = val.length === 1 && opts.find(o => o[0] === val[0]);
+    const cur = !val.length ? opts[0][1] : one ? one[1] : `${val.length} ${many}`, open = S.ordDD === id;
+    return `<div class="dd dd-${id}"><button type="button" class="ddb${val.length ? ' set' : ''}" data-act="ord-dd" data-v="${id}" aria-haspopup="listbox" aria-expanded="${open}" aria-label="${label}"><span class="ddl">${esc(cur)}</span>${CHEV}</button>` +
+      (open ? `<div class="ddm multi" role="listbox" aria-multiselectable="true">` + opts.map(([v, l]) =>
+        `<button type="button" role="option" data-act="ord-pick" data-f="${id}" data-v="${esc(v)}" aria-selected="${v === 'all' ? !val.length : val.includes(v)}">${TICK}${esc(l)}</button>`).join('') + `</div>` : '') + `</div>`;
   };
-  const tool = `<div class="ordtool"><label class="search sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="sr">Search orders</span><input id="hq" type="search" autocomplete="off" value="${esc(S.ordQ)}" placeholder="Order no., table or dish"></label>` +
-    `<div class="ordfil">` + sel('ordType', 'Order type', S.ordType, [['all', 'All types'], ['dine', 'Dine-in'], ['take', 'Takeaway'], ['dlv', 'Delivery']]) +
-    (f === 'paid' ? sel('ordPaid', 'Paid by', S.ordPaid, [['all', 'All payments']].concat(Object.keys(METH).map(k => [k, METH[k]])))
-      + sel('ordBy', 'Staff', S.ordBy, [['all', 'All staff']].concat(staffList().map(n => [n, n]))) : '') +
-    (filtered ? `<button type="button" class="btn ghost sm ordclr" data-act="ord-clear">Clear</button>` : '') + `</div></div>`;
+  /* 30/11 (nguoi dung de xuat): o tim THU GON thanh nut kinh lup dau hang bo loc; bam moi mo rong het hang, co nut X dong
+     (xoa chu va thu lai). Dang co chu tim thi giu mo rong de nguoi ta thay minh dang loc. */
+  const sOpen = S.ordSearch || !!S.ordQ;
+  const XI = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+  const fils = sel('ordType', 'Order type', S.ordType, [['all', 'All types'], ['dine', 'Dine-in'], ['take', 'Takeaway'], ['dlv', 'Delivery']], 'types') +
+    (f === 'paid' ? sel('ordPaid', 'Paid by', S.ordPaid, [['all', 'All payments']].concat(Object.keys(METH).map(k => [k, METH[k]])), 'payments')
+      + sel('ordBy', 'Staff', S.ordBy, [['all', 'All staff']].concat(staffList().map(n => [n, n])), 'staff') : '') +
+    (filtered ? `<button type="button" class="ordsb ordclr" data-act="ord-clear" aria-label="Clear filters" title="Clear filters"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>` : '');
+  const tool = `<div class="ordtool">` +
+    (sOpen ? `<label class="search sm ordsrch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="sr">Search orders</span><input id="hq" type="search" autocomplete="off" value="${esc(S.ordQ)}" placeholder="Order no., table or dish"><button type="button" class="ordsx" data-act="ord-search-close" aria-label="Close search">${XI}</button></label>` : '') +
+    `<div class="ordfil">` + (sOpen ? '' : `<button type="button" class="ordsb" data-act="ord-search-open" aria-label="Search orders" title="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button>`) + fils + `</div></div>`;
   const none = `<div class="empty">No orders match these filters.</div>`;
   if (f !== 'paid') {
     const list = g[f];
@@ -7324,8 +7461,8 @@ function resetPay(){ $('#payBody').hidden = false; $('#payFoot').hidden = false;
    khong phai S.paid. S.paid la mot tong co dinh cua "ca sang mau" — de hai
    man tinh tu hai nguon thi so tien mat du kien trong ngan keo khong khop
    voi doanh thu ca, ma do la hai con so quan ly se doi chieu voi nhau. */
-function payMix(){
-  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+function payMix(since){   /* since: moc bat dau (ms). Bo trong = ca ngay (tin nhan cuoi ngay); ket ca dung moc dau CA. */
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0); if (since != null) t0.setTime(since);
   const m = {}; Object.keys(METH).forEach(k => m[k] = {n:0, amt:0});
   /* T-091 "orders and amount per tender": mot don tach thanh nhieu lan tra van la MOT don. */
   const seen = {}, all = new Set();
@@ -7335,9 +7472,12 @@ function payMix(){
   return m;
 }
 function shiftFloat(){ return S.shift ? S.shift.float : 0; }
-function cashRefunds(){ const t0 = new Date(); t0.setHours(0, 0, 0, 0); let a = 0;
+function cashRefunds(since){ const t0 = new Date(); t0.setHours(0, 0, 0, 0); if (since != null) t0.setTime(since); let a = 0;
   S.done.forEach(o => { if (o.method === 'cash') (o.refunds || []).forEach(f => { if (f.ts >= t0.getTime()) a = r2(a + f.amt); }); }); return a; }
-function closeNums(){ const exp = r2(shiftFloat() + payMix().cash.amt - cashRefunds()); return {exp}; }
+/* NHIEU CA MOT NGAY (nguoi dung chot 30/11 — LECH PRD T-092 "locks the till day", cho PO): tien du kien cua ket ca chi tinh
+   tu luc MO CA hien tai, khong phai ca ngay. */
+function shiftStart(){ if (S.shift && S.shift.ts) return S.shift.ts; const t = new Date(); t.setHours(0, 0, 0, 0); return t.getTime(); }
+function closeNums(){ const t = shiftStart(); const exp = r2(shiftFloat() + payMix(t).cash.amt - cashRefunds(t)); return {exp}; }
 function openShift(pend){
   S.shiftPend = pend || null;
   $('#shiftIn').value = FLOAT_SUGGEST.toFixed(2); $('#shiftErr').textContent = '';
@@ -7346,8 +7486,9 @@ function openShift(pend){
 function confirmShift(){
   const v = parseFloat($('#shiftIn').value);
   if (!(v >= 0)) { $('#shiftErr').textContent = 'Enter the cash counted in the drawer.'; $('#shiftIn').focus(); return; }
-  S.shift = {float:r2(v), by:userName(), at:hhmm()};
+  S.shift = {float:r2(v), by:userName(), at:hhmm(), ts:Date.now()};
   const pend = S.shiftPend; S.shiftPend = null;
+  if (pend === 'next') { S.dayClosed = null; $('#dayLock').hidden = true; render(); renderFloor(); }   /* ca ke tiep: may ban lai */
   closeLayer('#shiftDlg'); toast(`Shift opened · float ${rm(S.shift.float)}`);
   if (pend === 'charge') { openPay(); tapLock = Date.now() + 450; }
 }
@@ -7522,9 +7663,9 @@ function askPin(o){ PP = Object.assign({pin:''}, o);
   const w = $('#ppWarn'); w.hidden = !o.warn; w.textContent = o.warn || '';
   ppDots(''); tapLock = Date.now() + 450; openLayer('#ppDlg', '.key'); }
 function ppKey(v){ if (!PP) return;
-  if (v === 'back') PP.pin = PP.pin.slice(0, -1); else if (v === 'clear') PP.pin = ''; else if (PP.pin.length < 4) PP.pin += v;
+  if (v === 'back') PP.pin = PP.pin.slice(0, -1); else if (v === 'clear') PP.pin = ''; else if (PP.pin.length < PIN_LEN) PP.pin += v;
   ppDots('');
-  if (PP.pin.length < 4) return;
+  if (PP.pin.length < PIN_LEN) return;
   const pin = PP.pin, cur = PP; PP.pin = '';
   const err = cur.onPin(pin);
   if (err) { ppDots(err); return; }
@@ -7769,7 +7910,7 @@ function renderSetup(){
       + suH('Table slip')
       + `<div class="su-rt"><button type="button" class="wmi switch su-sw" role="switch" aria-checked="${S.slip}" data-act="slip-toggle">Print a copy of each round at the counter<span class="track"></span></button></div>`
       + suH('Hub')
-      + `<div class="su-rt"><div class="su-r"><span class="su-hub"><i class="su-dot${S.offline ? ' off' : ''}"></i>${S.offline ? 'Running without HQ. Ordering, printing and payment keep working.' : 'Connected to HQ · last report a few seconds ago'}</span></div></div>`;
+      + `<div class="su-rt"><div class="su-r"><span class="su-hub"><i class="su-dot${S.offline ? ' off' : ''}"></i>${S.offline ? 'Running without HQ. Ordering, printing and cash payment keep working.' : 'Connected to HQ · last report a few seconds ago'}</span></div></div>`;
   }
   sb.innerHTML = '<div class="su-wrap' + (tab === 'history' && !S.log.some(e => e.kind === 'setup') ? ' nil' : '') + '">' + body + '</div>';
 }
@@ -7807,6 +7948,21 @@ function edA(id){ return ED.areas.find(a => a.id === (id || ED.area)) || ED.area
 function edBusy(t){ return !!t._o && (flrFind(t._o) >= 0 || !!flrDirty(t._o)); }
 function edSnap(){ ED.hist.push(JSON.stringify({tables:ED.tables, marks:ED.marks, areas:ED.areas, area:ED.area, sel:ED.sel})); if (ED.hist.length > 40) { ED.hist.shift(); ED.deep = true; } ED.dirty = true; ED.arm = false; }
 function edUndo(){ const h = ED.hist.pop(); if (!h) return; Object.assign(ED, JSON.parse(h)); ED.dirty = ED.hist.length > 0 || !!ED.deep; ED.arm = false; ED.typing = null; ED.mode = 'edit'; edRender(); }
+/* Khu moi: phong mac dinh 12.25 x 4.65 chua toi da 8 cot x 4 hang = 32 ban (buoc luoi 1.55). So ban ban dau dan thanh
+   hang, moi hang toi da 5 ban khi <= 20 ban (5/10/15/20 -> 1-4 hang deu nhau), can giua phong. */
+const AREA_W = 12.25, AREA_H = 4.65, AREA_MAX = 32, AREA_PRESETS = [0, 5, 10, 15, 20];
+function areaGrid(n){ const rows = Math.min(4, Math.max(1, Math.ceil(n / 5))), cols = Math.ceil(n / rows); return {rows, cols}; }
+function areaN(){ const a = ED.newArea; if (!a) return 0; if (!a.other) return a.n; const v = parseInt($('#areaOth').value, 10); return Number.isFinite(v) ? v : NaN; }
+function renderAreaDlg(){
+  const a = ED.newArea;
+  $('#areaNs').innerHTML = AREA_PRESETS.map(n => `<button type="button" class="btn" data-act="area-n" data-v="${n}" aria-pressed="${!a.other && a.n === n}">${n ? n : 'None'}</button>`).join('')
+    + `<button type="button" class="btn" data-act="area-n" data-v="other" aria-pressed="${a.other}">Other</button>`;
+  $('#areaOthW').hidden = !a.other;
+  /* 30/11: bo dong bao truoc ("10 tables numbered 28-37...") — nguoi dung thay khong can: ket qua hien ngay tren so do va Undo duoc.
+     Chi con bao LOI ngay khi so nhap o Other vuot suc chua. */
+  const n = areaN();
+  $('#areaErr').textContent = a.other && n > AREA_MAX ? `A new area fits up to ${AREA_MAX} tables.` : '';
+}
 function edNextCode(){ const n = ED.tables.reduce((m, t) => Math.max(m, parseInt(t.id, 10) || 0), 0); return String(n + 1); }
 /* CHAN DE LEN NHAU. Ban voi ban cach nhau mot khe; ban khong nam len vat moc.
    Vat moc voi vat moc thi DUOC chong len nhau — do la cach ghep quay chu L. */
@@ -8140,7 +8296,6 @@ function edZoomTo(z, cx, cy){
 function showDayLock(){
   const c = S.dayClosed; if (!c) return;
   $('#dayLockText').textContent = `Closed at ${c.at} by ${c.by}. Counted ${rm(c.counted)} against ${rm(c.exp)} expected. HQ has the close.`;
-  $('#reopenBtn').hidden = S.user !== 'manager';
   $('#dayLock').hidden = false; $('#dayLock').querySelector('button:not([hidden])').focus();
 }
 function openClose(){
@@ -8169,7 +8324,8 @@ function openClose(){
 }
 function renderClose(){
   const {exp} = closeNums();
-  const mix = payMix();
+  const mix = payMix(shiftStart());
+  $('#clSince').textContent = `Counts every order paid since this shift opened${S.shift ? ' at ' + S.shift.at : ''}`;
   $('#closeSub').textContent = 'Till 1 · ' + new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long'}) + ' · ' + userName();
   $('#drawerRows').innerHTML = `<div class="row num" style="padding:4px 0"><span>Opening float${S.shift ? ` <small class="mut">${esc(S.shift.by)} · ${esc(S.shift.at)}</small>` : ''}</span><span>${rm(shiftFloat())}</span></div><div class="row num" style="padding:4px 0"><span>Cash sales</span><span>${rm(mix.cash.amt)}</span></div><div class="row num" style="padding:4px 0"><span>Cash refunds</span><span>${cashRefunds() ? '−' : ''}${rm(cashRefunds())}</span></div><div class="row num" style="padding:8px 0 0;border-top:1px solid var(--line);color:var(--ink);font-weight:600;font-size:16px"><span>Expected in drawer</span><span>${rm(exp)}</span></div>`;
   const tot = {n:0, amt:0};
@@ -8199,6 +8355,7 @@ function submitClose(){
   /* T-092: nop ket ca la KHOA NGAY cua may — dong hop nay xong la man khoa hien
      len (xem dayLock). NR-84 (Proposed): ban da tra du con mo thi ket ca dong luon. */
   S.dayClosed = {at:hhmm(), by:userName(), exp, counted:r2(exp + d), reason};
+  S.shift = null;   /* ca da ket: ban tiep phai mo ca moi, nhap tien dau ca */
   for (let i = S.orders.length - 1; i >= 0; i--) if (sessPaid(S.orders[i])) closeSession(i);
   render(); renderFloor();
   $('#closeForm').hidden = true; $('#closeDone').hidden = false;
@@ -9135,6 +9292,13 @@ document.addEventListener('click', e => {
       else { if (S.act > i) S.act -= 1; S.act = Math.min(S.act, S.orders.length - 1); }
       render(); toast(`${ordNo(o.no)} discarded`); break; }
     case 'pin': pinKey(v); break;
+    case 'si-pick': { const u = acctByEmail(v); if (u) siChoose(u); break; }
+    case 'si-other': siEmail(); setTimeout(() => $('#siEmailIn').focus(), 0); break;
+    case 'si-saved': siStart(); break;
+    case 'si-notme': siStart(); break;
+    case 'si-next': { const raw = $('#siEmailIn').value.trim(), u = acctByEmail(raw);
+      if (!raw || !u) { $('#siEmailMsg').textContent = !raw ? 'Enter your email.' : 'No account at this outlet uses that email.'; $('#siEmailFld').classList.add('err'); $('#siEmailIn').focus(); break; }
+      $('#siEmailIn').blur(); siChoose(u); break; }
     case 'who-menu': toggleNotif(false); toggleWho(); break;
     case 'notif-menu': toggleWho(false); toggleNotif(); break;
     case 'notif-tab': S.notifTab = v; renderNotif(); break;
@@ -9156,6 +9320,7 @@ document.addEventListener('click', e => {
       try { localStorage.setItem('till.view', S.view); } catch (e) {}   /* chi la thoi quen cua may nay */
       renderGrid(); $('#grid').scrollTop = 0; break;
     case 'cat-next': { const c = $('#cats'); c.scrollBy({left: Math.round(c.clientWidth * .7), behavior: 'smooth'}); break; }
+    case 'cat-prev': { const c = $('#cats'); c.scrollBy({left: -Math.round(c.clientWidth * .7), behavior: 'smooth'}); break; }
     case 'qclear': S.q = ''; $('#q').value = ''; $('#qx').hidden = true; renderGrid(); $('#q').focus(); syncSearch(); break;
     /* IN BILL TRUOC KHI THU (UX-REVIEW-TILL-6 U3; may cu co nut PRINT BILL rieng): quan phuc vu tai ban,
        khach xin bill roi moi tra. In dung pham vi dang chon (ca bill / mon da chon / phan chia), KHONG doi trang thai don. */
@@ -9168,7 +9333,7 @@ document.addEventListener('click', e => {
     case 'pay-done': S.paidSess = null; flrMove = null; closeLayer('#payDlg'); tapLock = Date.now() + 450; break;
     /* Ma don trong hop da thanh toan: dong hop nhu nut Close (ban giu nguyen), roi mo don do trong Orders · Paid, bung san chi tiet. */
     case 'pay-ord': S.paidSess = null; flrMove = null; S.afterPay = null; closeLayer('#payDlg');
-      S.ordF = 'paid'; S.ordQ = ''; S.ordType = 'all'; S.ordBy = 'all'; S.ordPaid = 'all'; S.ordOpen = Number(v); renderOrds(); openLayer('#ordDlg', '.x');
+      S.ordF = 'paid'; S.ordQ = ''; S.ordType = []; S.ordBy = []; S.ordPaid = []; S.ordOpen = Number(v); renderOrds(); openLayer('#ordDlg', '.x');
       setTimeout(() => { const c = $('#ordBody [data-act="ord-toggle"][data-v="' + v + '"]'); if (c) c.scrollIntoView({block:'nearest'}); }, 0); tapLock = Date.now() + 450; break;
     /* Khach tra xong roi ve: dong ban ngay tai day (NR-27), khoi phai ve so do cham ban roi moi dong. */
     case 'pay-shut': { const no = S.paidSess; S.paidSess = null; flrMove = null;
@@ -9185,9 +9350,13 @@ document.addEventListener('click', e => {
       S.pay.sel[l.key] = (S.pay.sel[l.key] || 0) > 0 ? 0 : l.qty; payEntryReset(); renderPay(); break; }
     case 'ord-filter': S.ordF = v; S.ordOpen = null; S.ordDD = null; renderOrds(); break;
     case 'ord-dd': S.ordDD = S.ordDD === v ? null : v; renderOrds(); break;
-    case 'ord-pick': S[el.dataset.f] = v; S.ordDD = null; S.ordOpen = null; renderOrds(); break;
-    case 'ord-clear': S.ordQ = ''; S.ordType = 'all'; S.ordBy = 'all'; S.ordPaid = 'all'; S.ordDD = null; renderOrds(); break;
-    case 'ord-open': S.ordF = ordDefault(); S.ordOpen = null; renderOrds(); openLayer('#ordDlg'); break;
+    case 'ord-pick': { const f = el.dataset.f;   /* chon nhieu: bam mot muc la bat/tat, menu GIU MO; "All ..." la bo het va dong */
+      if (v === 'all') { S[f] = []; S.ordDD = null; } else { const a = S[f].slice(), k = a.indexOf(v); if (k >= 0) a.splice(k, 1); else a.push(v); S[f] = a; }
+      S.ordOpen = null; renderOrds(); break; }
+    case 'ord-clear': S.ordQ = ''; S.ordSearch = false; S.ordType = []; S.ordBy = []; S.ordPaid = []; S.ordDD = null; renderOrds(); break;
+    case 'ord-search-open': S.ordSearch = true; S.ordDD = null; renderOrds(); { const i = $('#hq'); if (i) i.focus(); } break;
+    case 'ord-search-close': S.ordSearch = false; S.ordQ = ''; renderOrds(); break;
+    case 'ord-open': S.ordF = ordDefault(); S.ordOpen = null; if (!S.ordQ) S.ordSearch = false; renderOrds(); openLayer('#ordDlg'); break;
     /* Thao tac nhanh tren the don dang mo. */
     case 'ord-go': { const i = Number(el.dataset.i); if (!S.orders[i]) break;
       S.via = 'till'; S.act = i; S.closeArm = null; S.standTouched = false; S.chargeTried = false; goTill(); render(); break; }
@@ -9249,7 +9418,8 @@ document.addEventListener('click', e => {
     /* Doi phuong thuc thi xoa ma da go: ma cua may the khong phai ma cua vi. */
     /* Chon phuong thuc can ma: keo o ma + dong nhac len TREN chan dinh. Thieu
        buoc nay thi chon vi xong o ma bat buoc nam khuat duoi chan (the vi cao). */
-    case 'pay-method': if (v !== S.pay.method) $('#extRef').value = ''; S.pay.method = v; renderPay();
+    case 'pay-method': if (S.offline && v !== 'cash') { toast('Cash only while not connected to HQ'); break; }
+      if (v !== S.pay.method) $('#extRef').value = ''; S.pay.method = v; renderPay();
       if (v === 'gf' || v === 'fp') $('#extRef').focus(); else if (REF[v]) vkbReveal($('#extRef')); break;
     case 'quick': S.pay.entry = v; S.pay.custom = false; renderPay(); break;
     case 'pay-close': closeLayer('#payDlg'); resetPay(); break;
@@ -9260,6 +9430,7 @@ document.addEventListener('click', e => {
       S.offline = !S.offline;
       if (!S.offline) { const n = netWaiting(); S.queue = 0; S.log.forEach(x => x.synced = true); render(); toast(n ? `Back online · synced ${n} item${n > 1 ? 's' : ''} to HQ` : 'Back online'); }
       else render();   /* thong bao do co dinh #netAlert thay cho toast mot lan */
+      if (!$('#payDlg').hidden && !$('#payBody').hidden) renderPay();   /* dang mo hop thanh toan: khoa / mo lai cac phuong thuc ngay */
       break;
     case 'asst-open': if (S.user !== 'manager') break; openAsst(); break;
     case 'asst-close': closeLayer('#asstDlg'); break;
@@ -9390,8 +9561,18 @@ document.addEventListener('click', e => {
     case 'line-void': openVoid([el.dataset.key], el.dataset.key); break;
     case 'flr-area': S.flrArea = v; if (!$('#tpDlg').hidden) renderPick(); else renderFloor(); break;
     case 'ed-area': ED.area = v; ED.sel = null; ED.zoom = null; edRender(); break;
-    case 'ed-area-add': { edSnap(); const id = 'a' + Date.now().toString(36); ED.areas.push({id, name:'New area', expo:'Counter printer', w:12.25, h:4.65}); ED.area = id; ED.sel = null; ED.mode = 'edit'; edRender();
-      const i = $('#edAreaName'); if (i) { i.focus(); i.select(); } break; }
+    case 'ed-area-add': ED.newArea = {n:10, other:false}; $('#areaName').value = ''; $('#areaOth').value = ''; renderAreaDlg(); openLayer('#areaDlg', '#areaName'); break;
+    case 'area-n': if (!ED || !ED.newArea) break; if (v === 'other') { ED.newArea.other = true; renderAreaDlg(); $('#areaOth').focus(); } else { ED.newArea.other = false; ED.newArea.n = Number(v); renderAreaDlg(); } break;
+    case 'area-close': if (ED) ED.newArea = null; closeLayer('#areaDlg'); break;
+    case 'area-ok': { if (!ED || !ED.newArea) break; const n = areaN(), name = $('#areaName').value.trim() || 'New area';
+      if (!(n >= 0) || Number.isNaN(n)) { $('#areaErr').textContent = 'Enter a number of tables.'; $('#areaOth').focus(); break; }
+      if (n > AREA_MAX) { $('#areaErr').textContent = `Up to ${AREA_MAX} tables in a new area.`; $('#areaOth').focus(); break; }
+      if (ED.areas.some(a => a.name.toLowerCase() === name.toLowerCase())) { $('#areaErr').textContent = 'Another area already has this name.'; $('#areaName').focus(); break; }
+      edSnap(); const id = 'a' + Date.now().toString(36); ED.areas.push({id, name, expo:'Counter printer', w:AREA_W, h:AREA_H});
+      if (n) { const g = areaGrid(n), q4 = x => Math.round(x * 4) / 4, x0 = q4((AREA_W - (g.cols - 1) * ED_PITCH) / 2), y0 = q4((AREA_H - (g.rows - 1) * ED_PITCH) / 2);
+        for (let i = 0; i < n; i++) ED.tables.push({id:edNextCode(), x:edR(x0 + (i % g.cols) * ED_PITCH), y:edR(y0 + Math.floor(i / g.cols) * ED_PITCH), area:id, shape:'square', seats:4, _o:null, _k:'k' + (edK++)}); }
+      ED.area = id; ED.sel = null; ED.mode = 'edit'; ED.newArea = null; closeLayer('#areaDlg'); edRender();
+      toast(n ? `${name} added \u00b7 ${n} table${n > 1 ? 's' : ''} lined up. Drag to rearrange.` : `${name} added \u00b7 no tables yet`); break; }
     case 'ed-add': { ED.mode = 'edit'; const shape = v === 'square' || v === 'long' ? v : 'round', nt = {shape, vert:false}, sp = edFree(ED.area, null, null, tbExt(nt));
       if (!sp) { toast('This area is full. Make the room bigger or add another area.'); break; }
       edSnap(); const t = {id:edNextCode(), x:sp.x, y:sp.y, area:ED.area, shape, seats:shape === 'long' ? 6 : 4, _o:null, _k:'k' + (edK++)}; ED.tables.push(t); ED.sel = t._k; edRender(); break; }
@@ -9570,7 +9751,9 @@ document.addEventListener('click', e => {
       toast(`${p.label} now prints on the ${p.backupName}` + (n ? ` · ${n} waiting ticket${n > 1 ? 's' : ''} printed` : '')); break; }
     case 'prn-back': { const p = S.prn[v]; p.backup = false; render(); toast(`${p.label} prints on the ${p.name} again`); break; }
     case 'shift-ok': confirmShift(); break;
-    case 'shift-later': S.shiftPend = null; closeLayer('#shiftDlg'); toast('Shift not opened. Orders can be taken; payment needs an open shift.'); break;
+    case 'shift-next': openShift('next'); break;   /* tu man khoa sau ket ca: mo ca ke tiep, nhap tien dau ca */
+    case 'shift-later': { const nx = S.shiftPend === 'next'; S.shiftPend = null; closeLayer('#shiftDlg');
+      toast(nx ? 'Till stays closed until the next shift opens' : 'Shift not opened. Orders can be taken; payment needs an open shift.'); break; }
     case 'share-open': openShare(); break;
     case 'share-close': closeLayer('#shareDlg'); break;
     case 'share-copy': try { navigator.clipboard.writeText($('#shareMsg').textContent); } catch (e) {} toast('Report text copied'); break;
@@ -9777,7 +9960,7 @@ document.addEventListener('input', e => {
   if (e.target.id === 'woQty') { S.wo.qty = e.target.value = e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'); woSync(); return; }
   if (e.target.id === 'rcBy') { S.rc.by = e.target.value; rcSync(); return; }
   if (e.target.dataset && e.target.dataset.rc === 'qty') { S.rc.lines[Number(e.target.dataset.i)].qty = e.target.value = e.target.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'); rcSync(); return; }
-  if (e.target.id === 'rfPin') { const d = e.target.value.replace(/\D/g, '').slice(0, 4); if (d !== e.target.value) e.target.value = d; $('#rfErr').textContent = ''; rfSync(); return; }
+  if (e.target.id === 'rfPin') { const d = e.target.value.replace(/\D/g, '').slice(0, 6); if (d !== e.target.value) e.target.value = d; $('#rfErr').textContent = ''; rfSync(); return; }
   if (e.target.id === 'edCode') { const t = ED && edT(); if (!t) return; if (ED.typing !== 'c' + t._k) { edSnap(); ED.typing = 'c' + t._k; }
     t.id = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); if (e.target.value !== t.id) e.target.value = t.id; edCodeMsg(); edPaint(); edBar(); return; }
   if (e.target.id === 'edMkLabel') { const m = ED && edM(); if (!m) return; if (ED.typing !== 'l' + m._k) { edSnap(); ED.typing = 'l' + m._k; }
@@ -9786,7 +9969,7 @@ document.addEventListener('input', e => {
     a.name = e.target.value.slice(0, 24); edBar(); return; }
   if (e.target.id === 'vdOth') { if (S.vd) { S.vd.other = e.target.value; voidSync(); } return; }
   if (e.target.id === 'rfOth') { if (S.rf) { S.rf.other = e.target.value; rfSync(); } return; }
-  if (e.target.id === 'voidPin') { const d = e.target.value.replace(/\D/g, '').slice(0, 4); if (d !== e.target.value) e.target.value = d; $('#voidErr').textContent = ''; voidSync(); return; }
+  if (e.target.id === 'voidPin') { const d = e.target.value.replace(/\D/g, '').slice(0, 6); if (d !== e.target.value) e.target.value = d; $('#voidErr').textContent = ''; voidSync(); return; }
   if (e.target.id === 'extRef') { const tsc = payScope();
     const up = e.target.value.toUpperCase();
     if (up !== e.target.value) { const p = e.target.selectionStart; e.target.value = up; e.target.setSelectionRange(p, p); }
@@ -9823,7 +10006,7 @@ document.addEventListener('keydown', e => {
   if (!$('#whoMenu').hidden) { toggleWho(false); $('#whoBtn').focus(); return; }
   if (!$('#rdMenu').hidden) { closeRdMenu(true); return; }
   if (!$('#tbPop').hidden) { closeTbPop(); return; }
-  for (const id of ['#rushDlg', '#adDlg', '#netDlg', '#tkDlg', '#qrDlg', '#woDlg', '#rcDlg', '#rfDlg', '#discDlg', '#kmsgDlg', '#shareDlg', '#voidDlg', '#clrDlg', '#paxDlg', '#tpDlg', '#dlvDlg', '#noteDlg', '#optDlg', '#payDlg', '#hisDlg', '#ordDlg', '#stockDlg', '#poDlg', '#ovDlg', '#flrDlg', '#closeDlg', '#asstDlg']) { if (!$(id).hidden) { closeLayer(id); break; } }
+  for (const id of ['#areaDlg', '#rushDlg', '#adDlg', '#netDlg', '#tkDlg', '#qrDlg', '#woDlg', '#rcDlg', '#rfDlg', '#discDlg', '#kmsgDlg', '#shareDlg', '#voidDlg', '#clrDlg', '#paxDlg', '#tpDlg', '#dlvDlg', '#noteDlg', '#optDlg', '#payDlg', '#hisDlg', '#ordDlg', '#stockDlg', '#poDlg', '#ovDlg', '#flrDlg', '#closeDlg', '#asstDlg']) { if (!$(id).hidden) { closeLayer(id); break; } }
 });
 
 /* ---------- start ---------- */
@@ -9868,11 +10051,11 @@ const VKB_ON = !/[?&]novkb\b/.test(location.search);
 function vkbOk(el){
   return !!el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && ['text', 'search', 'tel', 'number'].includes(el.type))) && !el.readOnly && !el.disabled && !el.dataset.ownpad;
 }
-function vkbKind(el){ const m = el.dataset.kb || ''; return m === 'decimal' ? 'dec' : m === 'numeric' ? 'num' : 'txt'; }
+function vkbKind(el){ const m = el.dataset.kb || ''; return m === 'decimal' ? 'dec' : m === 'numeric' ? 'num' : m === 'email' ? 'email' : 'txt'; }
 function vkbRender(){
   const kind = vkbKind(vkbEl), k = (c, cls, lbl, extra) => `<button type="button" class="vk${cls ? ' ' + cls : ''}" tabindex="-1" data-k="${c}"${lbl ? ` aria-label="${lbl}"` : ''}${extra || ''}>`;
   const sim = '';
-  if (kind !== 'txt') {
+  if (kind !== 'txt' && kind !== 'email') {
     const keys = ['1', '2', '3', 'back', '4', '5', '6', 'done', '7', '8', '9', '.', '0'];
     $('#vkb').innerHTML = sim + `<div class="vkb-in num">` + keys.map(c =>
       c === 'back' ? k('back', 'fn', 'Delete') + VKB_BACK + '</button>'
@@ -9889,7 +10072,9 @@ function vkbRender(){
     + `<div class="vkr">${row('qwertyuiop')}</div>`
     + `<div class="vkr" style="padding:0 4.5%">${row('asdfghjkl')}</div>`
     + `<div class="vkr">${k('caps', 'fn' + (vkbCaps ? ' on' : ''), 'Capital letters', ` aria-pressed="${vkbCaps}"`)}Shift</button>${row('zxcvbnm')}${k('back', 'fn', 'Delete')}${VKB_BACK}</button></div>`
-    + `<div class="vkr">${k(',')},</button>${k('.')}.</button>${k(' ', 'sp', 'Space')}space</button>${k('-')}-</button>${k("'")}'</button>${k('done', 'go')}Done</button></div>`
+    + (kind === 'email'   /* o email (dang nhap): hang cuoi co @ va _ thay cho dau phay va nhay don */
+      ? `<div class="vkr">${k('@')}@</button>${k('.')}.</button>${k(' ', 'sp', 'Space')}space</button>${k('-')}-</button>${k('_')}_</button>${k('done', 'go')}Done</button></div>`
+      : `<div class="vkr">${k(',')},</button>${k('.')}.</button>${k(' ', 'sp', 'Space')}space</button>${k('-')}-</button>${k("'")}'</button>${k('done', 'go')}Done</button></div>`)
     + `</div>`;
 }
 function vkbOpen(el){
@@ -9953,6 +10138,9 @@ $('#vkb').addEventListener('mousedown', e => e.preventDefault());
 $('#vkb').addEventListener('click', e => { const b = e.target.closest('.vk'); if (b && !b.disabled) vkbPress(b.dataset.k); });
 
 $('#paxIn').addEventListener('input', paxSync);
+$('#areaOth').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 2); if (d !== e.target.value) e.target.value = d; renderAreaDlg(); });
+$('#siEmailIn').addEventListener('input', () => { $('#siEmailMsg').textContent = ''; $('#siEmailFld').classList.remove('err'); });   /* go lai = xoa loi */
+$('#siEmailIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fire('si-next'); } });   /* Enter / Done = Continue */
 $('#paxIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const ok = $('#paxOk'); if (!ok.disabled) ok.click(); } });
 $('#standNo').addEventListener('input', e => { if (e.target.readOnly) return;   /* o da chi doc: khong con duong go tay */
   const v = e.target.value.replace(/[^0-9]/g, '').slice(0, 3); if (e.target.value !== v) e.target.value = v; S.table = v; if (v) S.chargeTried = false; renderCart(); });
