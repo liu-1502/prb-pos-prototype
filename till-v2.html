@@ -362,6 +362,14 @@ button:disabled{cursor:not-allowed}
    #ovDlg/#flrDlg trong file) bi ve chim duoi trang. Hop thoai thuong (chon ban,
    thanh toan, lich su...) nam tren ca hai. */
 #ordDlg,#stockDlg,#poDlg{z-index:41}
+/* Ngan keo Orders rong hon va co bo loc ngay tren danh sach (nguoi dung yeu cau 30/11). */
+html:root #ordDlg.scrim.sheet .dlg{width:min(460px, 100%)}
+#ordDlg .ordtool{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+#ordDlg .ordtool .search{width:100%;height:44px}
+#ordDlg .ordfil{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#ordDlg .ordfil .ddb{height:40px;padding:0 12px}
+#ordDlg .ordfil .ddb.set{border-color:var(--ink)}
+#ordDlg .ordfil .ordclr{margin-left:auto;min-height:40px}
 .scrim:not(.sheet){z-index:42}
 /* Refund mo TU Order history: hai hop cung z-index 42 va #rfDlg dung truoc trong HTML nen bi History che mat (loi tim thay 29/11). */
 #rfDlg{z-index:43}
@@ -5200,7 +5208,7 @@ const S = {
      bi chan them ngoai chicken_breast. */
   stock:{rice:4.2, chicken_leg:1.6, chicken_breast:0.1, egg:16, sambal:40, noodles:1.8, prawn:0.45, dough:11, tea:120, coffee:14, milo:3},
   orders:[{no:142, type:'dine', table:'', note:'', cart:[]}], act:0, nextNo:143, cat:'all', q:'',
-  done:[], pin:'', locked:true, ordF:'wait', ordOpen:null, hisQ:'', hisPage:0, hisPaid:'all', hisKit:'all', hisBy:'all', hisFrom:'', hisTo:'', hisDD:null, ovRange:'today', notifTab:'all', notifRead:false, stkF:'all', standTouched:false, chargeTried:false,
+  done:[], pin:'', locked:true, ordF:'wait', ordOpen:null, hisQ:'', hisPage:0, hisPaid:'all', hisKit:'all', hisBy:'all', hisFrom:'', hisTo:'', hisDD:null, ordQ:'', ordType:'all', ordBy:'all', ordPaid:'all', ordDD:null, ovRange:'today', notifTab:'all', notifRead:false, stkF:'all', standTouched:false, chargeTried:false,
   offline:false, queue:0, user:'cashier',
   paid:{cash:{n:62, amt:1284.60}, card:{n:41, amt:1936.40}, qr:{n:38, amt:812.30}},
   sold:{nlag:48, nlb:26, ngk:14, hainan:11, mee:21, ckt:17, laksa:9, roti:55, rtelur:19, teh:73, kopi:30, milo:12},
@@ -7192,24 +7200,43 @@ function ordOpenCard(x, kind){
     </div></div>`;
 }
 function renderOrds(){
-  const g = ordGroups();
+  /* 30/11 (nguoi dung yeu cau: rong hon, loc day du ngay tren danh sach): o tim va loai don dung cho CA BA tab;
+     nhan vien va cach tra chi o tab Paid (don dang mo chua ghi ai tao). So tren tab dem theo bo loc dang chon. */
+  const g0 = ordGroups();
   if (!['unsent', 'unpaid', 'paid'].includes(S.ordF)) S.ordF = ordDefault();
-  const f = S.ordF, q = S.hisQ.trim().toLowerCase();
+  const f = S.ordF, q = S.ordQ.trim().toLowerCase();
+  const tOf = o => o.type === 'take' ? 'take' : isSlot(o.table) ? 'dlv' : 'dine';
+  const hit = (o, names) => !q || ordNo(o.no).toLowerCase().includes(q) || String(o.table || '').toLowerCase().includes(q) || (o.by || '').toLowerCase().includes(q) || names.some(n => n.toLowerCase().includes(q));
+  const okOpen = x => (S.ordType === 'all' || tOf(x.o) === S.ordType) && hit(x.o, x.o.cart.map(l => BY[l.id].name));
+  const okPaid = o => (S.ordType === 'all' || tOf(o) === S.ordType) && (S.ordBy === 'all' || o.by === S.ordBy) && (S.ordPaid === 'all' || o.method === S.ordPaid) && hit(o, o.lines.map(l => BY[l.id].name));
+  const g = {unsent: g0.unsent.filter(okOpen), unpaid: g0.unpaid.filter(okOpen), paid: g0.paid.filter(okPaid)};
+  const filtered = !!q || S.ordType !== 'all' || (f === 'paid' && (S.ordBy !== 'all' || S.ordPaid !== 'all'));
   $('#ordSub').textContent = f === 'unsent' ? 'Items waiting to go to the kitchen.' : f === 'unpaid' ? 'Open orders waiting for payment.' : 'Paid today, newest first.';
   const tabs = `<div class="ftab" role="tablist">` + [['unsent', 'Not sent', g.unsent.length], ['unpaid', 'Unpaid', g.unpaid.length], ['paid', 'Paid', g.paid.length]]
     .map(([v, l, n]) => `<button type="button" role="tab" class="${f === v ? 'on' : ''}" data-act="ord-filter" data-v="${v}" aria-selected="${f === v}">${l}<span class="n${n ? '' : ' z'}">${n}</span></button>`).join('') + `</div>`;
+  const CHEV = '<svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+  const TICK = '<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
+  const sel = (id, label, val, opts) => {
+    const cur = (opts.find(o => o[0] === val) || opts[0])[1], open = S.ordDD === id;
+    return `<div class="dd"><button type="button" class="ddb${val !== 'all' ? ' set' : ''}" data-act="ord-dd" data-v="${id}" aria-haspopup="listbox" aria-expanded="${open}" aria-label="${label}">${esc(cur)}${CHEV}</button>` +
+      (open ? `<div class="ddm" role="listbox">` + opts.map(([v, l]) =>
+        `<button type="button" role="option" data-act="ord-pick" data-f="${id}" data-v="${esc(v)}" aria-selected="${val === v}">${TICK}${esc(l)}</button>`).join('') + `</div>` : '') + `</div>`;
+  };
+  const tool = `<div class="ordtool"><label class="search sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="sr">Search orders</span><input id="hq" type="search" autocomplete="off" value="${esc(S.ordQ)}" placeholder="Order no., table or dish"></label>` +
+    `<div class="ordfil">` + sel('ordType', 'Order type', S.ordType, [['all', 'All types'], ['dine', 'Dine-in'], ['take', 'Takeaway'], ['dlv', 'Delivery']]) +
+    (f === 'paid' ? sel('ordPaid', 'Paid by', S.ordPaid, [['all', 'All payments']].concat(Object.keys(METH).map(k => [k, METH[k]])))
+      + sel('ordBy', 'Staff', S.ordBy, [['all', 'All staff']].concat(staffList().map(n => [n, n]))) : '') +
+    (filtered ? `<button type="button" class="btn ghost sm ordclr" data-act="ord-clear">Clear</button>` : '') + `</div></div>`;
+  const none = `<div class="empty">No orders match these filters.</div>`;
   if (f !== 'paid') {
     const list = g[f];
-    $('#ordBody').innerHTML = tabs + (list.length ? `<div class="ords">` + list.map(x => ordOpenCard(x, f)).join('') + `</div>`
-      : `<div class="empty">${f === 'unsent' ? 'Everything ordered has been sent to the kitchen.' : 'No open orders are waiting for payment.'}</div>`);
+    $('#ordBody').innerHTML = tabs + tool + (list.length ? `<div class="ords">` + list.map(x => ordOpenCard(x, f)).join('') + `</div>`
+      : filtered && g0[f].length ? none : `<div class="empty">${f === 'unsent' ? 'Everything ordered has been sent to the kitchen.' : 'No open orders are waiting for payment.'}</div>`);
     return;
   }
-  /* O tim chi co o tab Paid: do la danh sach dai nhat (ca ngay). */
-  let list = g.paid;
-  if (q) list = list.filter(o => ordNo(o.no).toLowerCase().includes(q) || (o.by || '').toLowerCase().includes(q) || (o.table || '').toLowerCase().includes(q) || o.lines.some(l => BY[l.id].name.toLowerCase().includes(q)));
-  const search = `<label class="search sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="sr">Search orders</span><input id="hq" type="search" value="${esc(S.hisQ)}" placeholder="Order no., staff, table or dish" autocomplete="off"></label>`;
-  $('#ordBody').innerHTML = tabs + search + (list.length ? `<div class="ords">` + list.map(o => ordCard(o)).join('') + `</div>`
-    : `<div class="empty">${q ? `Nothing matches “${esc(S.hisQ)}”.` : 'No paid orders yet today.'}</div>`);
+  const list = g.paid;
+  $('#ordBody').innerHTML = tabs + tool + (list.length ? `<div class="ords">` + list.map(o => ordCard(o)).join('') + `</div>`
+    : filtered && g0.paid.length ? none : `<div class="empty">No paid orders yet today.</div>`);
 }
 /* Mot the don o danh sach rut gon: ba dong doc duoc trong mot lan liec, phan
    chi tiet (tung mon, ghi chu) chi bung ra khi cham. Nut "Send to kitchen" KHONG
@@ -8992,6 +9019,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.who-wrap') && !$('#whoMenu').hidden) toggleWho(false);
   if (!e.target.closest('.nwrap') && !$('#notifMenu').hidden) toggleNotif(false);
   if (S.hisDD && !e.target.closest('.dd')) { S.hisDD = null; renderHis(); }
+  if (S.ordDD && !e.target.closest('.dd')) { S.ordDD = null; renderOrds(); }
   const el = e.target.closest('[data-act]');
   if (!el) {
     const scrim = e.target.closest('[data-scrim]');
@@ -9140,7 +9168,7 @@ document.addEventListener('click', e => {
     case 'pay-done': S.paidSess = null; flrMove = null; closeLayer('#payDlg'); tapLock = Date.now() + 450; break;
     /* Ma don trong hop da thanh toan: dong hop nhu nut Close (ban giu nguyen), roi mo don do trong Orders · Paid, bung san chi tiet. */
     case 'pay-ord': S.paidSess = null; flrMove = null; S.afterPay = null; closeLayer('#payDlg');
-      S.ordF = 'paid'; S.hisQ = ''; S.ordOpen = Number(v); renderOrds(); openLayer('#ordDlg', '.x');
+      S.ordF = 'paid'; S.ordQ = ''; S.ordType = 'all'; S.ordBy = 'all'; S.ordPaid = 'all'; S.ordOpen = Number(v); renderOrds(); openLayer('#ordDlg', '.x');
       setTimeout(() => { const c = $('#ordBody [data-act="ord-toggle"][data-v="' + v + '"]'); if (c) c.scrollIntoView({block:'nearest'}); }, 0); tapLock = Date.now() + 450; break;
     /* Khach tra xong roi ve: dong ban ngay tai day (NR-27), khoi phai ve so do cham ban roi moi dong. */
     case 'pay-shut': { const no = S.paidSess; S.paidSess = null; flrMove = null;
@@ -9155,7 +9183,10 @@ document.addEventListener('click', e => {
       S.pay.sel[l.key] = Math.max(0, Math.min(l.qty, (S.pay.sel[l.key] || 0) + Number(v))); payEntryReset(); renderPay(); break; }
     case 'pay-tog': { const l = S.cart.find(x => x.key === el.dataset.key); if (!l) break;
       S.pay.sel[l.key] = (S.pay.sel[l.key] || 0) > 0 ? 0 : l.qty; payEntryReset(); renderPay(); break; }
-    case 'ord-filter': S.ordF = v; S.ordOpen = null; renderOrds(); break;
+    case 'ord-filter': S.ordF = v; S.ordOpen = null; S.ordDD = null; renderOrds(); break;
+    case 'ord-dd': S.ordDD = S.ordDD === v ? null : v; renderOrds(); break;
+    case 'ord-pick': S[el.dataset.f] = v; S.ordDD = null; S.ordOpen = null; renderOrds(); break;
+    case 'ord-clear': S.ordQ = ''; S.ordType = 'all'; S.ordBy = 'all'; S.ordPaid = 'all'; S.ordDD = null; renderOrds(); break;
     case 'ord-open': S.ordF = ordDefault(); S.ordOpen = null; renderOrds(); openLayer('#ordDlg'); break;
     /* Thao tac nhanh tren the don dang mo. */
     case 'ord-go': { const i = Number(el.dataset.i); if (!S.orders[i]) break;
@@ -9771,7 +9802,7 @@ document.addEventListener('input', e => {
   }
   if (e.target.id !== 'hq') return;
   const pos = e.target.selectionStart;
-  S.hisQ = e.target.value; S.hisPage = 0; renderOrds();
+  S.ordQ = e.target.value; renderOrds();
   const el = $('#hq'); if (el) { el.focus(); el.setSelectionRange(pos, pos); }
 });
 $('#q').addEventListener('input', e => { S.q = e.target.value; $('#qx').hidden = !S.q; syncSearch(); renderGrid(); });
@@ -9803,7 +9834,7 @@ setTheme('leaf');
 { const b = document.querySelector('.rail-logo .blogo'), l = $('#signinLogo'); if (b && l) l.src = b.src; }
 /* A4 (nguoi dung chot 29/11): cong cu Demo va Theme chi hien khi dia chi co ?demo — ban dua nhan vien
    thu khong co nut gia lap mat mang hay doi mau. */
-try { $('#demoSec').hidden = !new URLSearchParams(location.search).has('demo'); } catch (e) { $('#demoSec').hidden = true; }
+$('#demoSec').hidden = false;   /* 30/11: muc Demo LUON hien (nguoi dung chot) — truoc chi hien khi link co ?demo, nguoi nhan link khong thay */
 /* Chi nhan chu so. S.table van la chuoi vi day la ma dinh danh, khong phai so dem. */
 /* Roi khoi o ma van de trong thi luc do moi la loi that. */
 $('#standNo').addEventListener('blur', () => { S.standTouched = true; renderCart(); });
