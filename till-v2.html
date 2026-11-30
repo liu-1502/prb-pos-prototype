@@ -9337,9 +9337,10 @@ document.addEventListener('click', e => {
         closeLayer('#flrDlg'); render();
         toast(`Table ${id} \u00b7 ${ordNo(S.orders[i].no)}`); break;
       }
-      /* Ban trong: CHUA mo ban voi — hoi so khach truoc. Ban chi thuc su mo khi
-         nhan vien chon mot con so (xem 'pax-pick'). */
-      flrPax = {table:id, mode:'open'}; renderPax(); openLayer('#paxDlg'); break; }
+      /* Ban trong: MO BAN NGAY, vao thang don (nguoi dung chot 30/11: bo buoc hoi so khach; so khach KHONG bat buoc).
+         So khach de trong, nhap sau o o so khach trong gio. LECH PRD NR-22 ("staff enter covers when they open the
+         table") — xem PHASE1-CHANGES muc 128, cho PO. Di qua dung nhanh mo ban cua 'pax-pick' voi n = 0. */
+      flrPax = {table:id, mode:'open'}; fire('pax-pick', '0'); break; }
     case 'net-info': if (!S.offline) break;
       { const n = netWaiting(); $('#netSub').textContent = n ? `${n} item${n > 1 ? 's' : ''} waiting to be sent to HQ` : 'Nothing waiting to be sent yet'; }
       if (!$('#netIll').src) $('#netIll').src = STATE_ILL.warning;
@@ -9626,7 +9627,7 @@ document.addEventListener('click', e => {
     case 'pax-pick': {
       const n = Number(v), id = flrPax.table;
       /* Dong hon so ghe + 2 va con ban trong gan do: hoi ghep ban truoc khi mo (xem renderPaxJoin). */
-      if (flrPax.mode !== 'qty' && !flrPax.joined && !flrPax.join && n > paxSeats(id) + 2) { const cands = paxFree(id);
+      if (flrPax.mode !== 'qty' && !flrPax.joined && !flrPax.join && n > 0 && n > paxSeats(id) + 2) { const cands = paxFree(id);
         if (cands.length) { let need = n - paxSeats(id); const sel = []; for (const c of cands) { if (need <= 2 || sel.length >= 3) break; sel.push(c.id); need -= c.seats; }   /* thieu 1-2 cho thi ke them ghe, khong lay them ca mot ban */
           flrPax.join = {n, cands, sel}; renderPaxJoin(); { const b = $('#paxJoin .btn.primary'); if (b) b.focus({preventScroll:true}); } break; } }
       if (flrPax.mode === 'qty') {            /* chon so luong mon */
@@ -9649,7 +9650,8 @@ document.addEventListener('click', e => {
       const reuse = (cur.type === 'dine' && !String(cur.table).trim()) || (cur.type === 'take' && !cur.cart.length);
       if (!reuse) newOrder();
       /* Gio ngoi tinh tu luc MO BAN, ke ca khi dung lai mot tab rong mo tu truoc. */
-      S.type = 'dine'; S.table = id; S.standTouched = true; S.orders[S.act].openAt = Date.now(); S.orders[S.act].pax = n;
+      S.type = 'dine'; S.table = id; S.standTouched = true; S.orders[S.act].openAt = Date.now(); S.orders[S.act].pax = n || null;
+      const gTxt = n ? ` \u00b7 ${n} guest${n > 1 ? 's' : ''}` : '';   /* so khach co the de trong */
       S.closeArm = null; S.chargeTried = false;
       /* LOI "CHON MON TRUOC": nhan vien da bam Send hoac Charge now, may doi chon
          ban. Chon ban + so khach xong thi may LAM NOT dung viec do. Truoc day
@@ -9659,14 +9661,14 @@ document.addEventListener('click', e => {
       if (pend === 'send' && unsentQty(S.orders[S.act])) {
         /* Bam Send tren man Order roi moi chon ban: gui xong O LAI man Order (S.via 'till'). */
         const r = sendToKitchen(S.orders[S.act]); if (!$('#flrDlg').hidden) closeLayer('#flrDlg'); render(); tapLock = Date.now() + 450;
-        toast(`Table ${id} \u00b7 ${n} guest${n > 1 ? 's' : ''} \u00b7 sent ${sentMsg(r)}`); break;
+        toast(`Table ${id}${gTxt} \u00b7 sent ${sentMsg(r)}`); break;
       }
       closeLayer('#flrDlg'); render();
       if (pend === 'charge' && S.cart.length) {
         const r = sendToKitchen(S.orders[S.act]); if (r.food + r.bar) { renderCart(); toast(`Table ${id} \u00b7 sent ${sentMsg(r)} first`); }
         openPay(); tapLock = Date.now() + 450; break;
       }
-      toast(`Table ${id} opened · ${n} guest${n > 1 ? 's' : ''}` + (n > paxSeats(id) ? ` · over its ${paxSeats(id)} seats` : '')); break; }
+      toast(`Table ${id} opened${gTxt}` + (n > paxSeats(id) ? ` · over its ${paxSeats(id)} seats` : '')); break; }
     case 'ov-open': if (!PHASE.overview) break; if (S.user !== 'manager') { toast('Overview is for managers only'); break; } flrFit(); renderOverview(); openLayer('#ovDlg'); break;
     case 'ov-range': S.ovRange = v; renderOverview(); break;
     /* Tu Tong quan di THANG vao man chi tiet. Dong Tong quan lai: no la man
