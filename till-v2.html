@@ -2258,6 +2258,10 @@ html:root[data-theme="leaf"] .tcut{margin:7px 0 5px}
 .su-wrap.nil{flex:1;display:flex;flex-direction:column}
 .su-nil{flex:1;min-height:280px}
 .su-nil span{max-width:40ch}
+.ed-nilacts{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.ed-nilacts > div{display:flex;gap:8px}
+.gempty .ed-nilacts .btn{min-width:120px;margin-top:0}
+.su-nil .ed-nilacts span{max-width:60ch;font-size:13px}
 /* Trang thai trong NAM TRONG mot khoi section: thap hon ban ca trang, co vach ngan voi dong them ben duoi. */
 .su-rt > .su-nil2{min-height:0;padding:24px 16px 22px;border-bottom:1px solid var(--line)}
 .su-nil2 svg{width:88px;height:66px;margin-bottom:6px}
@@ -3151,6 +3155,9 @@ table.tbl tr.his-d .ord-l{font-size:14px}
 .si-field .msg{min-height:0;font-size:13px;font-weight:600;color:var(--bad-ink)}
 .si-field .msg:empty{display:none}
 .si-next{width:100%;min-height:52px;margin-top:16px}
+/* Man trong khi chua co khu nao */
+.gempty .btn{margin-top:14px}
+.flr-none{position:absolute;inset:0;margin:auto;height:max-content;max-width:360px;padding:24px;text-align:center}
 #siEmail .si-link{margin-top:8px}
 /* Ban phim ung dung (lop 55) nam DUOI man dang nhap (70) nen go email khong thay phim: dang go o man dang nhap thi dua no len tren. */
 .kb-on .vkb:has(~ .signin:not([hidden])),html.kb-on:has(#signin:not([hidden])) .vkb{z-index:75}
@@ -4573,7 +4580,7 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
       
       <button type="button" class="fab" data-act="asst-open" aria-label="Assistant" title="Assistant"><span class="aiimg" aria-hidden="true"><i class="ai-lid"></i><i class="ai-s"></i></span></button>
       <div class="nwrap"><button type="button" class="notif" id="notifBtn" data-act="notif-menu" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications" title="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span class="ndot" id="notifDot" hidden>0</span></button><div class="wmenu nmenu" id="notifMenu" tabindex="-1" aria-label="Notifications" hidden><div class="nhead"><b>Notifications</b><button type="button" class="nread" data-act="notif-read">Mark all as read</button></div><div class="ntabs" id="notifTabs"></div><div id="notifList"></div></div></div>
-      <div class="who-wrap"><button type="button" class="who" id="whoBtn" data-act="who-menu" aria-haspopup="menu" aria-expanded="false"><span class="av" id="whoAv" aria-hidden="true">A</span><span class="wt"><span class="sr">Signed in as</span><b id="whoName">Aina</b><small id="whoRole">Cashier</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><svg class="chevr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><div class="wmenu" id="whoMenu" role="menu" hidden><p class="wstore"><b>PappaRich</b><span>AEON Maluri</span></p><div class="wsep" role="separator"></div><p class="wlbl">Shift</p><button type="button" class="wmi" role="menuitem" id="closeBtn" data-act="close-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Close register</button><button type="button" class="wmi" role="menuitem" id="setupMi" data-act="setup-open" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>Outlet setup</button><button type="button" class="wmi" role="menuitem" id="staffPinMi" data-act="staff-pin" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>Reset Staff PIN</button><button type="button" class="wmi" role="menuitem" id="myPinMi" data-act="my-pin" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>Change my PIN</button><button type="button" class="wmi" role="menuitem" data-act="signout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>Sign out</button><div id="demoSec"><div class="wsep" role="separator"></div><p class="wlbl">Demo</p><button type="button" class="wmi switch" role="switch" aria-checked="false" id="offSw" data-act="offline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path><path d="M5 12.859a10 10 0 0 1 5.17-2.69"></path><path d="M19 12.859a10 10 0 0 0-2.007-1.523"></path><path d="M2 8.82a15 15 0 0 1 4.177-2.643"></path><path d="M22 8.82a15 15 0 0 0-11.288-3.764"></path><path d="m2 2 20 20"></path></svg>Offline mode<span class="track"></span></button><button type="button" class="wmi switch" role="switch" aria-checked="false" id="prnSw" data-act="prn-fault"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>Bar printer fault<span class="track"></span></button><button type="button" class="wmi" data-act="qr-demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>QR order arrives</button><button type="button" class="wmi" data-act="qr-demo-big"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>Large QR order arrives</button><button type="button" class="wmi switch" role="switch" aria-checked="false" id="cdSw" data-act="cd-toggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>Customer display<span class="track"></span></button></div></div></div>
+      <div class="who-wrap"><button type="button" class="who" id="whoBtn" data-act="who-menu" aria-haspopup="menu" aria-expanded="false"><span class="av" id="whoAv" aria-hidden="true">A</span><span class="wt"><span class="sr">Signed in as</span><b id="whoName">Aina</b><small id="whoRole">Cashier</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><svg class="chevr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button><div class="wmenu" id="whoMenu" role="menu" hidden><p class="wstore"><b>PappaRich</b><span>AEON Maluri</span></p><div class="wsep" role="separator"></div><p class="wlbl">Shift</p><button type="button" class="wmi" role="menuitem" id="closeBtn" data-act="close-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Close register</button><button type="button" class="wmi" role="menuitem" id="setupMi" data-act="setup-open" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>Outlet setup</button><button type="button" class="wmi" role="menuitem" id="staffPinMi" data-act="staff-pin" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>Reset Staff PIN</button><button type="button" class="wmi" role="menuitem" id="myPinMi" data-act="my-pin" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>Change my PIN</button><button type="button" class="wmi" role="menuitem" data-act="signout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>Sign out</button><div id="demoSec"><div class="wsep" role="separator"></div><p class="wlbl">Demo</p><button type="button" class="wmi switch" role="switch" aria-checked="false" id="offSw" data-act="offline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path><path d="M5 12.859a10 10 0 0 1 5.17-2.69"></path><path d="M19 12.859a10 10 0 0 0-2.007-1.523"></path><path d="M2 8.82a15 15 0 0 1 4.177-2.643"></path><path d="M22 8.82a15 15 0 0 0-11.288-3.764"></path><path d="m2 2 20 20"></path></svg>Offline mode<span class="track"></span></button><button type="button" class="wmi switch" role="switch" aria-checked="false" id="prnSw" data-act="prn-fault"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>Bar printer fault<span class="track"></span></button><button type="button" class="wmi" data-act="qr-demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>QR order arrives</button><button type="button" class="wmi" data-act="qr-demo-big"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path></svg>Large QR order arrives</button><button type="button" class="wmi" data-act="demo-newoutlet" id="demoNewOutlet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg><span id="demoNewOutletL">New outlet, no floor plan</span></button><button type="button" class="wmi switch" role="switch" aria-checked="false" id="cdSw" data-act="cd-toggle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>Customer display<span class="track"></span></button></div></div></div>
     </div>
   </header>
     <div class="catsrow"><button type="button" class="cscroll prev off" id="catPrev" data-act="cat-prev" aria-label="Show earlier categories" title="Earlier categories" aria-hidden="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg></button><nav class="cats" id="cats" aria-label="Menu categories"></nav><button type="button" class="cscroll off" id="catNext" data-act="cat-next" aria-label="Show more categories" title="More categories" class="off" aria-hidden="true" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><button type="button" class="cview" id="viewBtn" data-act="grid-view" aria-pressed="false" aria-label="Compact menu view" title="Compact view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path></svg></button></div>
@@ -4747,6 +4754,15 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
       <label class="field" id="areaOthW" hidden>Number of tables<input id="areaOth" type="text" inputmode="numeric" data-kb="numeric" autocomplete="off" placeholder="1 to 32"></label>
     </div>
     <div class="dlg-f"><span class="fhint" id="areaErr" role="alert"></span><button type="button" class="btn" data-act="area-close">Cancel</button><button type="button" class="btn primary" id="areaOk" data-act="area-ok">Create area</button></div>
+  </div>
+</div>
+<!-- XOA KHU (nguoi dung chot 30/11): khu nao cung xoa duoc (ke ca khu dau) khi con khu khac va khong ban nao dang co khach.
+     Ban DA LUU khong bi xoa (NR-21: active / hidden) ma chuyen sang khu duoc chon; ban moi chua luu thi bo. PRD khong ta, cho PO. -->
+<div class="scrim" id="areaDelDlg" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="adlTitle" style="max-width:440px">
+    <div class="dlg-h"><div><h2 id="adlTitle">Delete area</h2><p id="adlSub"></p></div><button type="button" class="x" data-act="adl-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+    <div class="dlg-b"><p class="clr-msg" id="adlMsg"></p></div>
+    <div class="dlg-f"><button type="button" class="btn" data-act="adl-close" style="margin-left:auto">Cancel</button><button type="button" class="btn danger" id="adlOk" data-act="adl-ok">Delete area</button></div>
   </div>
 </div>
 <div class="scrim" id="qrDlg" hidden data-scrim="qr">
@@ -6461,7 +6477,8 @@ S.areas = [{id:'a1', name:'Dining room', expo:'Counter printer', w:12.25, h:4.65
 S.marks = [{id:'m1', area:'a1', type:'cashier', label:'', x:4.8, y:2.15, w:0.6, h:2.25}, {id:'m2', area:'a1', type:'cashier', label:'Cashier', x:5.5, y:3, w:1.95, h:0.65}];
 S.flrArea = 'a1';
 FLOOR.forEach(t => { t.seats = flrSeats(t.id); t.area = 'a1'; t.shape = 'square'; });   /* quan PappaRich dung ban vuong (nguoi dung bao 28/11) */
-function flrAreaCur(){ let a = S.areas.find(x => x.id === S.flrArea); if (!a) { a = S.areas[0]; S.flrArea = a.id; } return a; }
+function flrAreaCur(){ if (!S.areas.length) return {id:null, name:'Floor plan', expo:'Counter printer', w:12.25, h:4.65, none:true};   /* cua hang moi, chua co khu nao */
+  let a = S.areas.find(x => x.id === S.flrArea); if (!a) { a = S.areas[0]; S.flrArea = a.id; } return a; }
 /* Kich thuoc phong → bien CSS cua khung so do: so do tu co gian theo phong, ban nho lai khi phong lon. */
 /* slack: khoang trong quanh phong trong trinh sua, de keo ban ra ngoai thi phong tu no ra. */
 function flrPlanVars(el, a, slack){ const w = a.w || 12.25, h = a.h || 4.65, k = slack || 0;
@@ -6828,6 +6845,7 @@ function renderFloor(){
   flrFit();
   const {html, cnt, nUn, guests} = flrPaint(null);
   $('#flrPlan').innerHTML = html; flrPlanVars($('#flrPlan'), flrAreaCur()); flrWatch($('#flrPlan'));
+  if (!S.areas.length) $('#flrPlan').innerHTML = `<div class="gempty flr-none"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="36" height="26" rx="3" fill="var(--surface)"></rect><path d="M6 14h36"></path><path d="M20 14v17"></path><rect x="25.5" y="19" width="6" height="6" rx="1.2"></rect><rect x="11" y="19" width="5" height="5" rx="1.2"></rect></svg><b>No floor plan yet</b><span>${S.user === 'manager' || S.user === 'tech' ? 'Create the first area and its tables in Outlet setup.' : 'Ask a manager to set up the tables in Outlet setup.'}</span>${PHASE.setup && (S.user === 'manager' || S.user === 'tech') ? '<button type="button" class="btn primary" data-act="flr-setup">Set up floor plan</button>' : ''}</div>`;
   /* Nhieu khu vuc: tieu de nhuong cho cho day tab khu vuc (NR-25: mot luoi cho moi khu). */
   { const multi = S.areas.length > 1, ar = flrAreaCur(), fa = $('#flrAreas'); $('#flrDineName').textContent = ar.name; $('#flrDineT').classList.toggle('sr', multi);
     fa.hidden = !multi; fa.innerHTML = multi ? flrAreaTabs('flr-area', ar.id, S.areas, flrAreaBusy) : ''; }
@@ -7864,6 +7882,12 @@ function renderSetup(){
   const sb = $('#setupBody'); sb.classList.toggle('ed-on', tab === 'tables');
   if (tab === 'tables') {
     if (!ED) edInit();
+    /* CHUA CO KHU NAO (cua hang moi): man trong, mot nut tao khu dau tien — mo dung hop New area. */
+    if (!ED.areas.length) { sb.classList.remove('ed-on');
+      sb.innerHTML = `<div class="su-wrap nil"><div class="gempty su-nil"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="36" height="26" rx="3" fill="var(--surface)"></rect><path d="M6 14h36"></path><path d="M20 14v17"></path><rect x="25.5" y="19" width="6" height="6" rx="1.2"></rect><rect x="11" y="19" width="5" height="5" rx="1.2"></rect></svg><b>No areas yet</b><span>An area is a floor or a zone of the outlet. Create the first one and choose how many tables it starts with.</span><button type="button" class="btn primary ed-first" data-act="ed-area-add">Create first area</button>`
+        /* 30/11: vua xoa khu cuoi cung (co ban da luu) thi thay doi do con CHUA LUU — phai co cho Undo va Save ngay tren man trong. */
+        + (() => { const d = edDiff(); return d.n ? `<div class="ed-nilacts"><span>Not saved yet \u00b7 ${esc(d.parts.join(', '))}</span><div><button type="button" class="btn" data-act="ed-undo">Undo</button><button type="button" class="btn" data-act="ed-save">Save ${d.n} change${d.n === 1 ? '' : 's'}</button></div></div>` : ''; })()
+        + `</div></div>`; return; }
     /* Dang go trong o cua khung ben phai thi KHONG dung lai khung do (mat con tro); chi ve lai so do va thanh cong cu. */
     const ae = document.activeElement, side = $('#edSide');
     if (side && ae && ae.tagName === 'INPUT' && side.contains(ae) && side.dataset.for === edSideKey()) { edBar(); edPaint(); return; }
@@ -7940,7 +7964,7 @@ let ED = null, edDrag = null, edK = 1;
 const edR = v => Math.round(v * 100) / 100, edCl = (v, a, b) => Math.max(a, Math.min(b, v));
 function edInit(keep){
   ED = {tables:FLOOR.map(t => Object.assign({}, t, {_o:t.id, _k:'k' + (edK++)})), marks:S.marks.map(m => Object.assign({}, m, {_k:'m' + (edK++)})), areas:S.areas.map(a => Object.assign({}, a)),
-        area:keep && S.areas.some(a => a.id === keep) ? keep : S.areas[0].id, sel:null, mode:'edit', hist:[], dirty:false, arm:false, typing:null, zoom:ED ? ED.zoom : null};
+        area:keep && S.areas.some(a => a.id === keep) ? keep : (S.areas[0] || {}).id || null, sel:null, mode:'edit', hist:[], dirty:false, arm:false, typing:null, zoom:ED ? ED.zoom : null};
 }
 function edT(k){ return ED.tables.find(t => t._k === (k || ED.sel)); }
 function edM(k){ return ED.marks.find(m => m._k === (k || ED.sel)); }
@@ -7963,6 +7987,26 @@ function renderAreaDlg(){
   const n = areaN();
   $('#areaErr').textContent = a.other && n > AREA_MAX ? `A new area fits up to ${AREA_MAX} tables.` : '';
 }
+/* 30/11 (nguoi dung chot): NR-24 "tables are hidden, not deleted" chi ap cho BAN DA CO DON.
+   Ban chua co don nao (dang mo hay da tra) thi xoa binh thuong; khu ma chua ban nao co don thi xoa ca khu lan ban.
+   Khu co ban da co don thi KHONG xoa duoc, va noi ro ly do. */
+function tbHasOrd(code){ const c = String(code).trim();
+  return S.orders.some(o => o.type === 'dine' && String(o.table || '').trim() === c && ((o.cart || []).length > 0 || o.payN > 0)) || S.done.some(o => o.type === 'dine' && String(o.table || '').trim() === c); }
+function edOrd(t){ return !!t._o && tbHasOrd(t._o); }
+function edOrdWhy(a){ const ts = ED.tables.filter(t => t.area === a.id), od = ts.filter(edOrd); if (!od.length) return '';
+  const ids = od.map(t => String(t.id).trim()), list = ids.length === 1 ? `Table ${ids[0]} already has` : ids.length <= 4 ? `Tables ${ids.slice(0, -1).join(', ')} and ${ids[ids.length - 1]} already have` : `${ids.length} of its ${ts.length} tables already have`;
+  return `${list} orders. Tables with orders are kept, so past orders still show their table. Hide them instead.`; }
+function renderAreaDel(){
+  const d = ED.delArea, a = ED.areas.find(x => x.id === d.id), n = ED.tables.filter(t => t.area === a.id).length;
+  $('#adlTitle').textContent = `Delete ${a.name}?`;
+  $('#adlSub').textContent = `${n} table${n > 1 ? 's are' : ' is'} deleted with it.`;
+  $('#adlMsg').textContent = `${n > 1 ? 'None of these tables has' : 'This table has not had'} an order yet. Table QR codes already printed for ${n > 1 ? 'them' : 'it'} stop working.`;
+}
+/* Xoa khu cung moi ban va vat moc trong khu. Khu cuoi cung bi xoa -> ve man "No areas yet" de tao lai. */
+function edAreaDrop(a){ const n = ED.tables.filter(t => t.area === a.id).length;
+  edSnap(); ED.tables = ED.tables.filter(t => t.area !== a.id); ED.marks = ED.marks.filter(m => m.area !== a.id); ED.areas = ED.areas.filter(x => x !== a);
+  ED.area = (ED.areas[0] || {}).id || null; ED.sel = null; edRender();
+  toast(`${a.name} deleted` + (n ? ` \u00b7 ${n} table${n > 1 ? 's' : ''} deleted` : '')); }
 function edNextCode(){ const n = ED.tables.reduce((m, t) => Math.max(m, parseInt(t.id, 10) || 0), 0); return String(n + 1); }
 /* CHAN DE LEN NHAU. Ban voi ban cach nhau mot khe; ban khong nam len vat moc.
    Vat moc voi vat moc thi DUOC chong len nhau — do la cach ghep quay chu L. */
@@ -8100,7 +8144,11 @@ function edSide(){
       + sec('Expo printer', `<div class="vd-chips hug" role="group" aria-label="Expo printer">${expoPrinters().map(n => chip('ed-expo', n, (a.expo || 'Counter printer') === n, n)).join('')}</div>`
           + `<p class="ed-tip">Prints the full ticket for this area.</p>`)
       + (many ? sec('Tab order', `<div class="ed-two"><button type="button" class="btn" data-act="ed-area-ord" data-v="-1"${i === 0 ? ' disabled' : ''}>${ED_ARW(180)}Earlier</button><button type="button" class="btn" data-act="ed-area-ord" data-v="1"${i === ED.areas.length - 1 ? ' disabled' : ''}>Later${ED_ARW(0)}</button></div>`) : '')
-      + (many ? `<div class="ed-foot2"><div class="ed-two"><button type="button" class="btn rfb" data-act="ed-area-del"${has ? ' disabled' : ''}>Delete this area</button></div>` + (has ? `<p class="ed-tip">Move its tables out first.</p>` : '') + `</div>` : '')
+      /* 30/11 (nguoi dung bao: khong thay nut xoa): nut LUON hien, ke ca khi chi co mot khu; bi khoa thi ghi ro ly do ngay duoi. */
+      + (() => { const busyA = ED.tables.some(x => x.area === a.id && edBusy(x)), nAll = ED.tables.filter(x => x.area === a.id).length, why = edOrdWhy(a), off = busyA || !!why;
+          return `<div class="ed-foot2"><div class="ed-two"><button type="button" class="btn rfb" data-act="ed-area-del"${off ? ' disabled' : ''}>Delete this area</button></div>`
+            + (why ? `<p class="ed-tip">Can’t delete this area. ${why}</p>` : busyA ? `<p class="ed-tip">A table here is in use. Close it first.</p>` : '')
+            + (!off && nAll ? `<p class="ed-tip">Its ${nAll} table${nAll > 1 ? 's are' : ' is'} deleted with it.</p>` : '') + `</div>`; })()
     ;
     return;
   }
@@ -8122,12 +8170,17 @@ function edSide(){
         : `<div class="ed-two"><button type="button" class="btn" data-act="tb-qr-print" data-v="${esc(t._o)}">${EDI_PRN}Print</button><button type="button" class="btn" data-act="tb-qr-new" data-v="${esc(t._o)}">${EDI_NEW}New code</button></div>`
           + (S.qrNote && S.qrNote.id === t._o ? `<p class="ed-qrn" role="status">${EDI_OK}<span>${esc(S.qrNote.text)}</span></p>` : `<p class="ed-tip">Reprint if damaged. New code if copied.</p>`),
         isNew ? '' : `<span class="mut">Code ${qv}</span>`)
-    /* NR-24: ban da luu chi AN, khong xoa (don cu van giu so ban). Ban moi chua luu thi xoa han. */
-    + `<div class="ed-foot2"><div class="ed-two"><button type="button" class="btn" data-act="ed-dup">${EDI_DUP}Duplicate</button>`
-      + (isNew ? `<button type="button" class="btn rfb" data-act="ed-del">${EDI_DEL}Remove</button>`
-         : t.hidden ? `<button type="button" class="btn" data-act="ed-hide">${EDI_SHOW}Show table</button>`
-         : `<button type="button" class="btn rfb" data-act="ed-hide"${busy ? ' disabled' : ''}>${EDI_HIDE}Hide table</button>`) + `</div>`
-      + (isNew ? '' : `<p class="ed-tip">${busy ? 'Can’t hide while guests are seated.' : t.hidden ? 'Hidden from staff. Past orders keep its number.' : 'Hiding keeps past orders.'}</p>`) + `</div>`;
+    /* NR-24 "hidden, not deleted" chi ap cho BAN DA CO DON (nguoi dung chot 30/11): ban da luu ma chua co don nao thi co them nut Remove
+       o hang duoi; ban da co don thi chi An, va dong chu duoi noi ro ly do. Ban moi chua luu thi xoa han nhu cu. */
+    + (() => { const ord = edOrd(t), canDel = !isNew && !ord;
+        return `<div class="ed-foot2"><div class="ed-two"><button type="button" class="btn" data-act="ed-dup">${EDI_DUP}Duplicate</button>`
+          + (isNew ? `<button type="button" class="btn rfb" data-act="ed-del">${EDI_DEL}Remove</button>`
+             : t.hidden ? `<button type="button" class="btn" data-act="ed-hide">${EDI_SHOW}Show table</button>`
+             : `<button type="button" class="btn${canDel ? '' : ' rfb'}" data-act="ed-hide"${busy ? ' disabled' : ''}>${EDI_HIDE}Hide table</button>`) + `</div>`
+          + (canDel ? `<div class="ed-two"><button type="button" class="btn rfb" data-act="ed-del"${busy ? ' disabled' : ''}>${EDI_DEL}Remove</button></div>` : '')
+          + (isNew ? '' : `<p class="ed-tip">${busy ? (canDel ? 'Can’t hide or remove while guests are seated.' : 'Can’t hide while guests are seated.')
+              : ord ? (t.hidden ? 'Hidden from staff. It has orders, so it can’t be removed.' : 'This table has orders, so it can’t be removed. Hiding keeps past orders.')
+              : (t.hidden ? 'Hidden from staff. No orders yet, so it can also be removed.' : 'No orders yet, so it can be removed. Its printed QR code then stops working.')}</p>`) + `</div>`; })();
   edCodeMsg();
 }
 function edShell(){
@@ -8153,6 +8206,7 @@ function edDiff(){
     if (o.area !== t.area || edR(t.x - o.x) !== sh[0] || edR(t.y - o.y) !== sh[1]) mv += 1;
     if (o.id !== String(t.id).trim() || o.seats !== t.seats || (o.shape || 'round') !== (t.shape || 'round') || !!o.vert !== !!t.vert) ch += 1;
     if (!!o.hidden !== !!t.hidden) hid += 1; });
+  const rem = FLOOR.filter(o => !ED.tables.some(t => t._o === o.id)).length;   /* ban da luu bi xoa theo khu (30/11) */
   const om = new Map(S.marks.map(m => [m.id, JSON.stringify(m)]));
   ED.marks.forEach(m => { const o = S.marks.find(x => x.id === m.id); if (!o) { mk += 1; return; } const sh = shift[m.area] || [0, 0];
     if (o.area !== m.area || o.type !== m.type || (o.label || '') !== (m.label || '') || o.w !== m.w || o.h !== m.h || edR(m.x - o.x) !== sh[0] || edR(m.y - o.y) !== sh[1]) mk += 1; });
@@ -8164,8 +8218,8 @@ function edDiff(){
   S.areas.forEach(o => { if (!ED.areas.some(a => a.id === o.id)) arParts.push(`area ${o.name} deleted`); });
   if (arParts.length === 0 && ED.areas.map(a => a.id).join() !== S.areas.map(a => a.id).join()) arParts.push('area order changed');
   const pl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
-  const parts = [add && pl(add, 'table') + ' added', mv && pl(mv, 'table') + ' moved', ch && pl(ch, 'table') + ' changed', hid && pl(hid, 'table') + ' shown or hidden', mk && pl(mk, 'landmark') + ' changed'].filter(Boolean).concat(arParts);
-  return {parts, n:add + mv + ch + hid + mk + arParts.length};
+  const parts = [add && pl(add, 'table') + ' added', rem && pl(rem, 'table') + ' deleted', mv && pl(mv, 'table') + ' moved', ch && pl(ch, 'table') + ' changed', hid && pl(hid, 'table') + ' shown or hidden', mk && pl(mk, 'landmark') + ' changed'].filter(Boolean).concat(arParts);
+  return {parts, n:add + rem + mv + ch + hid + mk + arParts.length};
 }
 function edSave(){
   const codes = {}; let bad = null, dup = null;
@@ -9619,13 +9673,26 @@ document.addEventListener('click', e => {
       if (!sp) { toast('This area is full. Make the room bigger or add another area.'); break; }
       edSnap(); const c = {id:edNextCode(), x:sp.x, y:sp.y, area:t.area, shape:t.shape, vert:t.vert, seats:t.seats, _o:null, _k:'k' + (edK++)}; ED.tables.push(c); ED.sel = c._k; edRender(); break; }
     case 'ed-del': { const m = edM(); if (m) { edSnap(); ED.marks = ED.marks.filter(x => x !== m); ED.sel = null; edRender(); break; }
-      const t = edT(); if (!t || t._o) break; edSnap(); ED.tables = ED.tables.filter(x => x !== t); ED.sel = null; edRender(); break; }
+      const t = edT(); if (!t) break;
+      if (t._o && edBusy(t)) { toast(`Table ${t.id} is in use. Close it first.`); break; }
+      if (edOrd(t)) { toast(`Table ${t.id} has orders, so it can’t be removed. Hide it instead.`); break; }   /* NR-24 */
+      edSnap(); ED.tables = ED.tables.filter(x => x !== t); ED.sel = null; edRender(); if (t._o) toast(`Table ${t.id} removed`); break; }
     case 'ed-undo': edUndo(); break;
     case 'ed-zoom': if (v === 'fit') { ED.zoom = 1; edZoomApply(); edCenter(); } else edZoomTo((ED.zoom || 1) * (v === 'in' ? 1.25 : 0.8)); break;
     case 'ed-mode': if (ED.mode !== v) { ED.mode = v; if (v === 'preview') ED.sel = null; edRender(); } break;
     case 'ed-expo': { const a = edA(); if ((a.expo || 'Counter printer') !== v) { edSnap(); a.expo = v; edRender(); } break; }
     case 'ed-area-ord': { const i = ED.areas.indexOf(edA()), j = i + Number(v); if (j < 0 || j >= ED.areas.length) break; edSnap(); const x = ED.areas[i]; ED.areas[i] = ED.areas[j]; ED.areas[j] = x; edRender(); break; }
-    case 'ed-area-del': { const a = edA(); if (ED.areas.length < 2 || ED.tables.some(t => t.area === a.id)) break; edSnap(); ED.areas = ED.areas.filter(x => x !== a); ED.marks = ED.marks.filter(m => m.area !== a.id); ED.area = ED.areas[0].id; ED.sel = null; edRender(); break; }
+    case 'ed-area-del': { const a = edA(); if (!a) break;
+      const ts = ED.tables.filter(t => t.area === a.id);
+      const why = edOrdWhy(a); if (why) { toast('Can’t delete this area. ' + why); break; }   /* NR-24: ban da co don thi giu lai */
+      if (ts.some(edBusy)) { toast('A table in this area is in use. Close it first.'); break; }
+      if (!ts.some(t => t._o)) { edAreaDrop(a); break; }   /* chua luu ban nao: xoa ngay, Undo duoc */
+      ED.delArea = {id:a.id}; renderAreaDel(); openLayer('#areaDelDlg', '#adlOk'); break; }
+    case 'adl-close': if (ED) ED.delArea = null; closeLayer('#areaDelDlg'); break;
+    case 'adl-ok': { const d = ED && ED.delArea; if (!d) break; const a = ED.areas.find(x => x.id === d.id); if (!a) break;
+      ED.delArea = null; closeLayer('#areaDelDlg'); edAreaDrop(a); break; }
+    case 'flr-setup': S.setupTab = 'tables'; fire('setup-open'); break;
+    case 'demo-newoutlet': location.href = location.pathname + (/[?&]newoutlet\b/.test(location.search) ? '' : '?newoutlet'); break;
     case 'ed-discard': if (!edDiff().n) break; if (!ED.arm) { ED.arm = true; edBar(); break; } edInit(ED.area); edRender(); toast('Changes discarded'); break;
     case 'ed-save': edSave(); break;
     case 'setup-open': if (!PHASE.setup || (S.user !== 'manager' && S.user !== 'tech')) break; toggleWho(false); flrFit(); renderSetup(); openLayer('#setupDlg'); break;
@@ -10006,7 +10073,7 @@ document.addEventListener('keydown', e => {
   if (!$('#whoMenu').hidden) { toggleWho(false); $('#whoBtn').focus(); return; }
   if (!$('#rdMenu').hidden) { closeRdMenu(true); return; }
   if (!$('#tbPop').hidden) { closeTbPop(); return; }
-  for (const id of ['#areaDlg', '#rushDlg', '#adDlg', '#netDlg', '#tkDlg', '#qrDlg', '#woDlg', '#rcDlg', '#rfDlg', '#discDlg', '#kmsgDlg', '#shareDlg', '#voidDlg', '#clrDlg', '#paxDlg', '#tpDlg', '#dlvDlg', '#noteDlg', '#optDlg', '#payDlg', '#hisDlg', '#ordDlg', '#stockDlg', '#poDlg', '#ovDlg', '#flrDlg', '#closeDlg', '#asstDlg']) { if (!$(id).hidden) { closeLayer(id); break; } }
+  for (const id of ['#areaDelDlg', '#areaDlg', '#rushDlg', '#adDlg', '#netDlg', '#tkDlg', '#qrDlg', '#woDlg', '#rcDlg', '#rfDlg', '#discDlg', '#kmsgDlg', '#shareDlg', '#voidDlg', '#clrDlg', '#paxDlg', '#tpDlg', '#dlvDlg', '#noteDlg', '#optDlg', '#payDlg', '#hisDlg', '#ordDlg', '#stockDlg', '#poDlg', '#ovDlg', '#flrDlg', '#closeDlg', '#asstDlg']) { if (!$(id).hidden) { closeLayer(id); break; } }
 });
 
 /* ---------- start ---------- */
@@ -10223,6 +10290,14 @@ S.thread.push({role:'bot', html: PO_ON
         at:Date.now() - (2 + k * 2) * 60000, note:'', lines:[['nlb', 1 + (k % 2)], ['teh', 1]]}));
   }
 })();
+/* DEMO "cua hang moi" (?newoutlet, 30/11): chua co khu va ban nao, de xem man tao khu dau tien. Don an tai cho mau bo di; mang ve va giao hang giu. */
+if (/[?&]newoutlet\b/.test(location.search)) {
+  S.areas = []; FLOOR.length = 0; S.marks = []; S.merged = {};
+  S.orders = S.orders.filter(o => o.type !== 'dine' || isSlot(o.table) || !String(o.table).trim());
+  S.done = S.done.filter(o => o.type !== 'dine' || isSlot(o.table) || !String(o.table || '').trim());   /* quan moi: chua ban nao co don */
+  if (!S.orders.length) newOrder(); S.act = 0;   /* S.cart / S.table... la getter theo S.act */
+  $('#demoNewOutletL').textContent = 'Back to the demo floor plan';
+}
 render();
 setInterval(renderBar, 30000);
 })();
