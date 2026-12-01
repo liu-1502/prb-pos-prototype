@@ -4459,6 +4459,14 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
 .cd-tot b{font-size:24px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
 .cd-tot.pay b{font-size:28px;line-height:32px;color:var(--accent)}
 /* --- CAM ON --- */
+.cd-qrw{flex:1;min-height:0;display:flex;align-items:center;gap:16px;padding:14px 16px}
+.cd-qr{flex:none;width:156px;height:156px;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#fff}
+.cd-qrt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.cd-qrt .ey{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cd-qrt h3{margin:0;font-size:20px;line-height:24px;font-weight:700}
+.cd-qrt b{margin-top:8px;font-size:26px;line-height:30px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd-qrt small{font-size:11px;line-height:14px;color:var(--muted)}
+.cd-qrt p{margin:10px 0 0;font-size:12px;line-height:16px;color:var(--muted)}
 .cd-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 120%, rgba(255,255,255,.08) 0 46%, transparent 46.3%),var(--accent)}
 .cd-done .cd-logo{width:64px;height:64px;margin-bottom:10px}
 .cd-done .cd-logo img{width:48px;height:50px}
@@ -6389,6 +6397,17 @@ function cdAdShow(){ const ads = document.querySelectorAll('#cdScreen .cd-ad'), 
   document.querySelectorAll('#cdScreen .cd-dots i').forEach((x, k) => x.classList.toggle('on', k === S.cdAd % n));
   const f = document.querySelector('#cdScreen .cd-adf'); if (f) f.className = 'cd-adf ' + (ads[S.cdAd % n].dataset.f || 'lt'); }
 function cdTimer(on){ if (on && !CD_TIMER) CD_TIMER = setInterval(() => { S.cdAd++; cdAdShow(); }, 6000); if (!on && CD_TIMER) { clearInterval(CD_TIMER); CD_TIMER = null; } }
+/* MA QR MINH HOA cho man khach (1/12, nguoi dung yeu cau): KHONG quet duoc. 25x25 o, ba o dinh vi o goc,
+   phan con lai sinh tu mot hat co dinh de moi lan ve ra cung mot hinh. */
+function cdQr(){
+  const N = 25; let s = 20261, d = '';
+  const rnd = () => (s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff) / 0x7fffffff;
+  const fp = (x, y) => { for (const [cx, cy] of [[0, 0], [N - 7, 0], [0, N - 7]]) { const dx = x - cx, dy = y - cy;
+      if (dx >= -1 && dx <= 7 && dy >= -1 && dy <= 7) return (dx < 0 || dx > 6 || dy < 0 || dy > 6) ? 0 : (dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4)) ? 1 : 0; }
+    return -1; };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const f = fp(x, y), v = f >= 0 ? f : (rnd() < 0.48 ? 1 : 0); if (v) d += `M${x} ${y}h1v1h-1z`; }
+  return `<svg class="cd-qr" viewBox="-2 -2 ${N + 4} ${N + 4}" role="img" aria-label="Payment QR code (sample)" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${N + 4}" height="${N + 4}" fill="#fff"></rect><path d="${d}" fill="#171717"></path></svg>`;
+}
 /* ===== MAN HINH CHO KHACH (PRD NR-56) — ban demo trong menu Demo. Chi DOC tu bill dang mo. ===== */
 function renderCD(){
   $('#cdPanel').hidden = !S.cd; $('#cdSw').setAttribute('aria-checked', String(S.cd));
@@ -6406,7 +6425,14 @@ function renderCD(){
   cdTimer(false); sc.dataset.mode = 'order';
   const tt = totals(), paying = !$('#payDlg').hidden && S.pay ? payScope() : null;
   const keys = S.cart.map(l => l.key + ':' + l.qty), prev = CD_LAST || []; CD_LAST = keys;
-  sc.innerHTML = `<div class="cd-ord"><div class="cd-top">${cdLogo()}<span><b>PappaRich</b><small>${esc(OUTLET.name.replace(/^PappaRich\s*/, ''))}</small></span>${where ? `<span class="cd-tbl">${esc(where)}</span>` : ''}</div>`
+  const top = `<div class="cd-top">${cdLogo()}<span><b>PappaRich</b><small>${esc(OUTLET.name.replace(/^PappaRich\s*/, ''))}</small></span>${where ? `<span class="cd-tbl">${esc(where)}</span>` : ''}</div>`;
+  /* 1/12 (nguoi dung yeu cau): thu ngan chon DuitNow QR trong hop Payment -> man khach hien MA QR va so tien can tra thay cho danh sach mon.
+     Chi la HIEN THI: viec ghi nhan da tra van do thu ngan bam Confirm (T-051), man nay khong tu biet khach da tra. */
+  if (paying && S.pay.method === 'qr') { sc.dataset.mode = 'qr';
+    sc.innerHTML = `<div class="cd-ord">${top}<div class="cd-qrw">${cdQr()}<div class="cd-qrt"><span class="ey">DuitNow QR</span><h3>Scan to pay</h3><b class="num">${rm(paying.total)}</b>`
+      + (paying.label ? `<small>${esc(paying.label)} \u00b7 bill ${rm(tt.total)}</small>` : '')
+      + `<p>Use your banking or e-wallet app, then show the cashier your payment screen.</p></div></div></div>`; return; }
+  sc.innerHTML = `<div class="cd-ord">${top}`
     + `<div class="cd-ls">` + S.cart.slice().reverse().map(l => { const d = lineDesc(l), isNew = prev.length && !prev.includes(l.key + ':' + l.qty);
         return `<div class="cd-l${isNew ? ' new' : ''}"><span class="q">${l.qty}×</span><img src="${IMG[l.id]}" alt=""><span class="t"><b>${esc(BY[l.id].name)}</b>${d ? `<i>${esc(d)}</i>` : ''}</span><span class="num">${rm(l.unit * l.qty)}</span></div>`; }).join('') + `</div>`
     + `<div class="cd-sum"><div class="row num"><span>Subtotal</span><span>${rm(tt.sub)}</span></div>${tt.disc ? `<div class="row num"><span>Discount</span><span>−${rm(tt.disc)}</span></div>` : ''}`
@@ -7211,18 +7237,21 @@ function renderPay(){ setTimeout(renderCD, 0);
        lam gi tren may, roi bam Confirm khi nao. Bo "with any banking or e-wallet
        app" (chua duoc quan xac nhan, va de chon nham giua DuitNow QR voi vi) va
        "The terminal is not connected to the POS" (thu ngan da biet). */
+    /* 01/12: man khach dang bat thi ma DuitNow QR hien o DO (renderCD, mode 'qr'), nen cau
+       huong dan va goi y ma tham chieu doi theo; man khach tat thi giu cau "on the terminal". */
+    const cdq = m === 'qr' && S.cd;
     $('#extText').innerHTML = m === 'card'
       ? `<b>Charge <span class="num">${rm(t.total)}</span> on the card terminal.</b> Confirm once it is approved.`
       : m === 'gf' || m === 'fp'
       ? `<b><span class="num">${rm(t.total)}</span> was paid in the ${esc(EWAL[m])} app.</b> Confirm once the rider has the order.`
       : EWAL[m]
       ? `<b>Customer pays <span class="num">${rm(t.total)}</span> with ${esc(EWAL[m])}</b> on the terminal. Confirm once it shows successful.`
-      : `<b>Customer scans the DuitNow QR for <span class="num">${rm(t.total)}</span></b> on the terminal. Confirm once it shows successful.`;
+      : `<b>Customer scans the DuitNow QR for <span class="num">${rm(t.total)}</span></b> ` + (cdq ? 'on the customer display. Confirm once their app shows successful.' : 'on the terminal. Confirm once it shows successful.');
     const ref = REF[m];
     if (ref) {
       $('#extLabel').firstChild.textContent = ref.label + (ref.req ? '' : ' (optional)');
       $('#extRef').required = ref.req;
-      $('#extHint').textContent = (ref.req ? 'Required to confirm. ' : '') + ref.hint;
+      $('#extHint').textContent = (ref.req ? 'Required to confirm. ' : '') + (cdq ? 'Shown in the customer\u2019s app after a successful scan.' : ref.hint);
     }
     $('#payDone').disabled = m === 'more' || !refOk() || (t.mode === 'item' && !t.picks.length);
     $('#payDoneLbl').textContent = 'Confirm payment';
@@ -9602,7 +9631,9 @@ document.addEventListener('click', e => {
       if (!$('#netIll').src) $('#netIll').src = STATE_ILL.warning;
       openLayer('#netDlg', '#netDlg .btn.primary'); break;
     case 'net-close': closeLayer('#netDlg'); break;
-    case 'cd-toggle': S.cd = !S.cd; S.cdDone = null; S.cdAd = 0; $('#cdScreen').dataset.mode = ''; renderCD(); break;
+    case 'cd-toggle': S.cd = !S.cd; S.cdDone = null; S.cdAd = 0; $('#cdScreen').dataset.mode = ''; renderCD();
+      if (!$('#payDlg').hidden) renderPay();   /* cau huong dan DuitNow QR phu thuoc man khach bat hay tat */
+      break;
     case 'cart-open': document.documentElement.classList.add('cart-open'); break;
     case 'cart-close': document.documentElement.classList.remove('cart-open'); break;
     case 'tk-view': openTk(v); $('#toast').hidden = true; break;
