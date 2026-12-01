@@ -4394,88 +4394,103 @@ html:root[data-theme="leaf"] .who .wt small{line-height:14px}
    Mau: chi ho xanh thuong hieu --accent #0b5144 (do tren logo) + trang; khong them mau moi. Chu cua quang cao lay tu web
    papparich.com.sg ("Asia's Top Brand!", "The pleasure of variety on your plate", "Lose The Sugar, Not The Taste"); gia lay tu thuc don
    cua ban thu. Khach KHONG bam duoc gi tren man nay. */
-.cd-screen{position:relative;margin:0 8px 8px;height:340px;overflow:hidden;border-radius:14px;background:var(--surface);color:var(--ink)}
-.cd-logo{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#fff}
-.cd-logo img{width:30px;height:31px;object-fit:contain;display:block}
-.cd-ig{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.cd-screen{position:relative;margin:0 8px 8px;height:340px;overflow:hidden;border-radius:14px;background:var(--surface);color:var(--ink);container-type:size}
+/* CO GIAN CO MUC TRAN (nguoi dung yeu cau 1/12: len man lon thong tin khong qua to, khong qua be). Moi so do ben trong man khach tinh theo
+   --cu = 1/376 be ngang (hoac 1/340 chieu cao, lay cai nho hon) cua man: khung demo 376x340 -> --cu = 1px, y nhu truoc; man that lon hon thi
+   phong deu, TRAN 2.5 lan (chu mon 13 -> 32px, so tien 28 -> 70px); nho hon khung demo thi giu 1px, khong thu nho them.
+   --cw: cot noi dung rong toi da 440 don vi, can giua; nen (thanh tren, dai tong) van tran het be ngang. */
+.cd-screen > *{--cu:1px; --cw:calc(14 * var(--cu))}
+@supports (width:1cqw){ .cd-screen > *{--cu:clamp(1px, min(100cqw / 376, 100cqh / 340), 2.5px); --cw:max(calc(14 * var(--cu)), calc((100cqw - 440 * var(--cu)) / 2))} }
+.cd-ig svg{width:calc(14 * var(--cu));height:calc(14 * var(--cu))}
+.cd-logo{display:grid;place-items:center;flex:none;width:calc(40 * var(--cu));height:calc(40 * var(--cu));border-radius:50%;background:#fff}
+.cd-logo img{width:calc(30 * var(--cu));height:calc(31 * var(--cu));object-fit:contain;display:block}
+.cd-ig{display:inline-flex;align-items:center;gap:calc(6 * var(--cu));font-size:calc(12 * var(--cu));font-weight:600}
 /* --- CHO: ba trang quang cao xoay vong 6 giay --- */
 .cd-ads{position:absolute;inset:0}
-.cd-ad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:18px 20px;opacity:0;transition:opacity .6s ease;overflow:hidden}
+.cd-ad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:calc(18 * var(--cu)) calc(20 * var(--cu));opacity:0;transition:opacity .6s ease;overflow:hidden}
 .cd-ad.on{opacity:1}
-.cd-ad .ey{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.cd-ad h3{margin:6px 0 0;font-size:26px;line-height:30px;font-weight:700;letter-spacing:-.01em;max-width:11ch}
-.cd-ad p{margin:6px 0 0;font-size:13px;line-height:18px;max-width:20ch}
-.cd-ad .pic{position:absolute;border-radius:50%;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cd-ad .ey{font-size:calc(11 * var(--cu));font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cd-ad h3{margin:calc(6 * var(--cu)) 0 0;font-size:calc(26 * var(--cu));line-height:calc(30 * var(--cu));font-weight:700;letter-spacing:-.01em;max-width:11ch}
+.cd-ad p{margin:calc(6 * var(--cu)) 0 0;font-size:calc(13 * var(--cu));line-height:calc(18 * var(--cu));max-width:20ch}
+.cd-ad .pic{position:absolute;border-radius:50%;object-fit:cover;box-shadow:0 calc(10 * var(--cu)) calc(30 * var(--cu)) rgba(0,0,0,.25)}
 .cd-ad.brand{background:radial-gradient(circle at 100% 100%, rgba(255,255,255,.06) 0 42%, transparent 42.3%),radial-gradient(circle at 100% 100%, rgba(255,255,255,.04) 0 64%, transparent 64.3%),var(--accent);color:#fff}
-.cd-ad.brand{margin:0}   /* 29/11: trung ten voi .brand cua thanh tren (margin-right 6px) -> slide hut 6px, lo dai sang o mep phai */
+.cd-ad.brand{margin:0}   /* 29/11: trung ten voi .brand cua thanh tren (margin-right calc(6 * var(--cu))) -> slide hut calc(6 * var(--cu)), lo dai sang o mep phai */
 .cd-ad.brand .ey{color:rgba(255,255,255,.7)}
 .cd-ad.brand p{color:rgba(255,255,255,.82);max-width:17ch}
-.cd-ad.brand .pic{right:-44px;bottom:-40px;width:184px;height:184px;border:5px solid rgba(255,255,255,.9)}
-.cd-ad.brand .cd-logo{margin-bottom:14px}
+.cd-ad.brand .pic{right:calc(-44 * var(--cu));bottom:calc(-40 * var(--cu));width:calc(184 * var(--cu));height:calc(184 * var(--cu));border:calc(5 * var(--cu)) solid rgba(255,255,255,.9)}
+.cd-ad.brand .cd-logo{margin-bottom:calc(14 * var(--cu))}
 .cd-ad.soft{background:var(--accent-soft);color:var(--accent-soft-ink)}
 .cd-ad.soft .ey{color:var(--accent)}
 .cd-ad.soft p{color:var(--muted)}
-.cd-ad.soft .pic{right:-20px;top:50%;transform:translateY(-50%);width:176px;height:176px;border:5px solid #fff}
-.cd-pr{display:inline-flex;align-items:baseline;gap:4px;align-self:flex-start;margin-top:14px;padding:6px 14px;border-radius:var(--r-pill);background:var(--accent);color:#fff;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
-.cd-pr small{font-size:11px;font-weight:600;opacity:.8}
+.cd-ad.soft .pic{right:calc(-20 * var(--cu));top:50%;transform:translateY(-50%);width:calc(176 * var(--cu));height:calc(176 * var(--cu));border:calc(5 * var(--cu)) solid #fff}
+.cd-pr{display:inline-flex;align-items:baseline;gap:calc(4 * var(--cu));align-self:flex-start;margin-top:calc(14 * var(--cu));padding:calc(6 * var(--cu)) calc(14 * var(--cu));border-radius:var(--r-pill);background:var(--accent);color:#fff;font-size:calc(18 * var(--cu));font-weight:700;font-variant-numeric:tabular-nums}
+.cd-pr small{font-size:calc(11 * var(--cu));font-weight:600;opacity:.8}
 .cd-ad.photo{padding:0;color:#fff;background:#000}
 .cd-ad.photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cd-ad.photo .ov{position:relative;align-self:stretch;margin-top:auto;padding:60px 20px 40px;background:linear-gradient(to top, rgba(4,30,25,.92) 0, rgba(4,30,25,.7) 55%, transparent)}
+.cd-ad.photo .ov{position:relative;align-self:stretch;margin-top:auto;padding:calc(60 * var(--cu)) calc(20 * var(--cu)) calc(40 * var(--cu));background:linear-gradient(to top, rgba(4,30,25,.92) 0, rgba(4,30,25,.7) 55%, transparent)}
 .cd-ad.photo .ey{color:rgba(255,255,255,.75)}
-.cd-ad.photo h3{max-width:16ch;font-size:22px;line-height:26px}
+.cd-ad.photo h3{max-width:16ch;font-size:calc(22 * var(--cu));line-height:calc(26 * var(--cu))}
 .cd-ad.photo .cd-pr{background:#fff;color:var(--accent)}
-.cd-adf{position:absolute;left:20px;right:20px;bottom:12px;display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
-.cd-dots{display:flex;gap:5px}
-.cd-dots i{width:6px;height:6px;border-radius:3px;background:currentColor;opacity:.35;transition:width .3s,opacity .3s}
-.cd-dots i.on{width:18px;opacity:.95}
+.cd-adf{position:absolute;left:calc(20 * var(--cu));right:calc(20 * var(--cu));bottom:calc(12 * var(--cu));display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
+.cd-dots{display:flex;gap:calc(5 * var(--cu))}
+.cd-dots i{width:calc(6 * var(--cu));height:calc(6 * var(--cu));border-radius:calc(3 * var(--cu));background:currentColor;opacity:.35;transition:width .3s,opacity .3s}
+.cd-dots i.on{width:calc(18 * var(--cu));opacity:.95}
 .cd-adf.lt{color:#fff}
 .cd-adf.dk{color:var(--accent)}
 /* --- DANG GOI / DANG THU TIEN --- */
 .cd-ord{position:absolute;inset:0;display:flex;flex-direction:column}
-.cd-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--accent);color:#fff}
-.cd-top .cd-logo{width:32px;height:32px}
-.cd-top .cd-logo img{width:24px;height:25px}
-.cd-top b{font-size:14px;font-weight:700;line-height:18px}
-.cd-top small{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.75)}
-.cd-tbl{margin-left:auto;padding:4px 10px;border-radius:var(--r-pill);background:rgba(255,255,255,.16);font-size:12px;font-weight:600;white-space:nowrap}
-.cd-ls{flex:1;min-height:0;overflow:auto;padding:4px 14px}
-.cd-l{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.cd-top{display:flex;align-items:center;gap:calc(10 * var(--cu));padding:calc(10 * var(--cu)) var(--cw);background:var(--accent);color:#fff}
+.cd-top .cd-logo{width:calc(32 * var(--cu));height:calc(32 * var(--cu))}
+.cd-top .cd-logo img{width:calc(24 * var(--cu));height:calc(25 * var(--cu))}
+.cd-top b{font-size:calc(14 * var(--cu));font-weight:700;line-height:calc(18 * var(--cu))}
+.cd-top small{display:block;font-size:calc(11 * var(--cu));font-weight:500;color:rgba(255,255,255,.75)}
+.cd-tbl{margin-left:auto;padding:calc(4 * var(--cu)) calc(10 * var(--cu));border-radius:var(--r-pill);background:rgba(255,255,255,.16);font-size:calc(12 * var(--cu));font-weight:600;white-space:nowrap}
+.cd-ls{flex:1;min-height:0;overflow:auto;padding:calc(4 * var(--cu)) var(--cw)}
+.cd-l{display:flex;align-items:center;gap:calc(10 * var(--cu));padding:calc(7 * var(--cu)) 0;border-bottom:1px solid var(--line);font-size:calc(13 * var(--cu))}
 .cd-l:last-child{border-bottom:0}
-.cd-l img{flex:none;width:34px;height:34px;border-radius:8px;object-fit:cover}
-.cd-l .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cd-l img{flex:none;width:calc(34 * var(--cu));height:calc(34 * var(--cu));border-radius:calc(8 * var(--cu));object-fit:cover}
+.cd-l .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(1 * var(--cu))}
 .cd-l .t b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd-l .t i{font-style:normal;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd-l .q{flex:none;min-width:24px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.cd-l .t i{font-style:normal;font-size:calc(11 * var(--cu));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd-l .q{flex:none;min-width:calc(24 * var(--cu));font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .cd-l > .num{flex:none;white-space:nowrap;font-weight:600}
 .cd-l.new{animation:cdNew 1.2s ease-out}
 @keyframes cdNew{from{background:var(--accent-soft)}to{background:transparent}}
-.cd-sum{flex:none;padding:6px 14px 0;border-top:1px solid var(--line);background:var(--surface)}
-.cd-sum .row{display:flex;justify-content:space-between;padding:1px 0;font-size:12px;color:var(--muted)}
+.cd-sum{flex:none;padding:calc(6 * var(--cu)) var(--cw) 0;border-top:1px solid var(--line);background:var(--surface)}
+.cd-sum .row{display:flex;justify-content:space-between;padding:calc(1 * var(--cu)) 0;font-size:calc(12 * var(--cu));color:var(--muted)}
 /* O TONG la THONG TIN, khong phai nut (nguoi dung bao 29/11: khoi bo goc nen dam tach mep trong y nhu nut Charge).
    Nay la mot dai phang sat day va hai mep man, nen xanh nhat, khong bo goc; nhan manh bang co chu chu khong bang khoi mau. */
-.cd-tot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:10px 14px 12px;border-top:1px solid var(--line);background:var(--accent-soft);color:var(--ink)}
-.cd-tot span{font-size:13px;font-weight:600}
-.cd-tot span small{display:block;margin-top:1px;font-size:11px;font-weight:500;color:var(--muted)}
-.cd-tot b{font-size:24px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
-.cd-tot.pay b{font-size:28px;line-height:32px;color:var(--accent)}
+.cd-tot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:calc(12 * var(--cu));margin-top:calc(6 * var(--cu));padding:calc(10 * var(--cu)) var(--cw) calc(12 * var(--cu));border-top:1px solid var(--line);background:var(--accent-soft);color:var(--ink)}
+.cd-tot span{font-size:calc(13 * var(--cu));font-weight:600}
+.cd-tot span small{display:block;margin-top:calc(1 * var(--cu));font-size:calc(11 * var(--cu));font-weight:500;color:var(--muted)}
+.cd-tot b{font-size:calc(24 * var(--cu));line-height:calc(28 * var(--cu));font-weight:700;font-variant-numeric:tabular-nums}
+.cd-tot.pay b{font-size:calc(28 * var(--cu));line-height:calc(32 * var(--cu));color:var(--accent)}
 /* --- CAM ON --- */
-.cd-qrw{flex:1;min-height:0;display:flex;align-items:center;gap:16px;padding:14px 16px}
-.cd-qr{flex:none;width:156px;height:156px;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:#fff}
-.cd-qrt{min-width:0;display:flex;flex-direction:column;gap:2px}
-.cd-qrt .ey{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.cd-qrt h3{margin:0;font-size:20px;line-height:24px;font-weight:700}
-.cd-qrt b{margin-top:8px;font-size:26px;line-height:30px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-.cd-qrt small{font-size:11px;line-height:14px;color:var(--muted)}
-.cd-qrt p{margin:10px 0 0;font-size:12px;line-height:16px;color:var(--muted)}
-.cd-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 120%, rgba(255,255,255,.08) 0 46%, transparent 46.3%),var(--accent)}
-.cd-done .cd-logo{width:64px;height:64px;margin-bottom:10px}
-.cd-done .cd-logo img{width:48px;height:50px}
-.cd-done h3{margin:0;font-size:28px;line-height:32px;font-weight:700}
-.cd-done .ms{font-size:13px;color:rgba(255,255,255,.75)}
-.cd-paid{display:flex;gap:8px;margin-top:12px}
-.cd-paid span{display:flex;flex-direction:column;gap:2px;min-width:104px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:11px;color:rgba(255,255,255,.75)}
-.cd-paid b{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
-.cd-done .cd-ig{position:absolute;bottom:12px;color:rgba(255,255,255,.8)}
+/* --- QUET MA (1/12, dung lai theo yeu cau "visual hon, sap xep cho logic") ---
+   Thu tu doc: MA (trai, khung ngam xanh nhat) -> LAM GI (phai: ten cach tra, "Scan to pay", ba buoc danh so) -> BAO NHIEU (dai "To pay now"
+   o day, DUNG CHO va DUNG KIEU voi buoc dang thu tien ngay truoc do, nen khach khong phai tim lai so tien). Chi mot ho xanh --accent. */
+.cd-qrw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:calc(16 * var(--cu));padding:calc(12 * var(--cu)) max(calc(16 * var(--cu)), var(--cw))}
+.cd-qrf{position:relative;flex:none;width:calc(164 * var(--cu));height:calc(164 * var(--cu));padding:calc(10 * var(--cu));border-radius:calc(18 * var(--cu));background:var(--accent-soft)}
+.cd-qr{display:block;width:100%;height:100%;border-radius:calc(10 * var(--cu));background:#fff}
+.cd-qrc{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--accent);stroke-width:calc(3 * var(--cu));stroke-linecap:round;pointer-events:none}
+.cd-qrt{flex:0 1 calc(236 * var(--cu));min-width:0;display:flex;flex-direction:column}
+.cd-qrt .ey{font-size:calc(11 * var(--cu));line-height:calc(14 * var(--cu));font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cd-qrt h3{margin:calc(2 * var(--cu)) 0 0;font-size:calc(20 * var(--cu));line-height:calc(24 * var(--cu));font-weight:700}
+.cd-qrs{list-style:none;margin:calc(12 * var(--cu)) 0 0;padding:0;display:flex;flex-direction:column;gap:calc(8 * var(--cu))}
+.cd-qrs li{display:flex;align-items:flex-start;gap:calc(8 * var(--cu));font-size:calc(12 * var(--cu));line-height:calc(16 * var(--cu));font-weight:500}
+/* Icon buoc tren nen XAM NHAT trung tinh, khong xanh (nguoi dung yeu cau 1/12). #f5f5f5 = xam nhat cua design system (bg_disable / neutral-100). */
+.cd-qrs i{flex:none;display:grid;place-items:center;width:calc(24 * var(--cu));height:calc(24 * var(--cu));margin-top:calc(-4 * var(--cu));border-radius:50%;background:#f5f5f5;color:var(--ink)}
+.cd-qrs i svg{display:block;width:calc(14 * var(--cu));height:calc(14 * var(--cu));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cd-qrw + .cd-tot{margin-top:0}
+.cd-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4 * var(--cu));padding:calc(18 * var(--cu));text-align:center;color:#fff;background:radial-gradient(circle at 50% 120%, rgba(255,255,255,.08) 0 46%, transparent 46.3%),var(--accent)}
+.cd-done .cd-logo{width:calc(64 * var(--cu));height:calc(64 * var(--cu));margin-bottom:calc(10 * var(--cu))}
+.cd-done .cd-logo img{width:calc(48 * var(--cu));height:calc(50 * var(--cu))}
+.cd-done h3{margin:0;font-size:calc(28 * var(--cu));line-height:calc(32 * var(--cu));font-weight:700}
+.cd-done .ms{font-size:calc(13 * var(--cu));color:rgba(255,255,255,.75)}
+.cd-paid{display:flex;gap:calc(8 * var(--cu));margin-top:calc(12 * var(--cu))}
+.cd-paid span{display:flex;flex-direction:column;gap:calc(2 * var(--cu));min-width:calc(104 * var(--cu));padding:calc(8 * var(--cu)) calc(12 * var(--cu));border-radius:calc(12 * var(--cu));background:rgba(255,255,255,.12);font-size:calc(11 * var(--cu));color:rgba(255,255,255,.75)}
+.cd-paid b{font-size:calc(17 * var(--cu));color:#fff;font-variant-numeric:tabular-nums}
+.cd-done .cd-ig{position:absolute;bottom:calc(12 * var(--cu));color:rgba(255,255,255,.8)}
 @media (prefers-reduced-motion: reduce){ .cd-ad{transition:none} .cd-l.new{animation:none} }
 @media (max-width: 699px){ .cdpanel{left:12px;right:12px;width:auto;bottom:calc(var(--ph-bot, 0px) + 12px)} }
 /* THONG BAO MAT KET NOI: dang toast, mau do loi cua design system (bg_error #e41e32, text_light),
@@ -6406,7 +6421,9 @@ function cdQr(){
       if (dx >= -1 && dx <= 7 && dy >= -1 && dy <= 7) return (dx < 0 || dx > 6 || dy < 0 || dy > 6) ? 0 : (dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4)) ? 1 : 0; }
     return -1; };
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const f = fp(x, y), v = f >= 0 ? f : (rnd() < 0.48 ? 1 : 0); if (v) d += `M${x} ${y}h1v1h-1z`; }
-  return `<svg class="cd-qr" viewBox="-2 -2 ${N + 4} ${N + 4}" role="img" aria-label="Payment QR code (sample)" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${N + 4}" height="${N + 4}" fill="#fff"></rect><path d="${d}" fill="#171717"></path></svg>`;
+  /* khung ngam: bon goc bo tron om lay o xanh nhat (vector-effect giu net deu khi phong to) */
+  return `<span class="cd-qrf"><svg class="cd-qr" viewBox="-2 -2 ${N + 4} ${N + 4}" role="img" aria-label="Payment QR code (sample)" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${N + 4}" height="${N + 4}" fill="#fff"></rect><path d="${d}" fill="#171717"></path></svg>`
+    + `<svg class="cd-qrc" viewBox="0 0 100 100" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1.5 26V12.5a11 11 0 0 1 11-11H26M74 1.5h13.5a11 11 0 0 1 11 11V26M98.5 74v13.5a11 11 0 0 1-11 11H74M26 98.5H12.5a11 11 0 0 1-11-11V74"></path></svg></span>`;
 }
 /* ===== MAN HINH CHO KHACH (PRD NR-56) — ban demo trong menu Demo. Chi DOC tu bill dang mo. ===== */
 function renderCD(){
@@ -6429,9 +6446,13 @@ function renderCD(){
   /* 1/12 (nguoi dung yeu cau): thu ngan chon DuitNow QR trong hop Payment -> man khach hien MA QR va so tien can tra thay cho danh sach mon.
      Chi la HIEN THI: viec ghi nhan da tra van do thu ngan bam Confirm (T-051), man nay khong tu biet khach da tra. */
   if (paying && S.pay.method === 'qr') { sc.dataset.mode = 'qr';
-    sc.innerHTML = `<div class="cd-ord">${top}<div class="cd-qrw">${cdQr()}<div class="cd-qrt"><span class="ey">DuitNow QR</span><h3>Scan to pay</h3><b class="num">${rm(paying.total)}</b>`
-      + (paying.label ? `<small>${esc(paying.label)} \u00b7 bill ${rm(tt.total)}</small>` : '')
-      + `<p>Use your banking or e-wallet app, then show the cashier your payment screen.</p></div></div></div>`; return; }
+    sc.innerHTML = `<div class="cd-ord">${top}<div class="cd-qrw">${cdQr()}<div class="cd-qrt"><span class="ey">DuitNow QR</span><h3>Scan to pay</h3>`
+      + `<ol class="cd-qrs">` + [
+          ['<rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path>', 'Open your banking or e\u2011wallet app'],   /* gach noi khong ngat: tranh xuong dong giua "e-" va "wallet" */
+          ['<path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path>', 'Scan this QR code'],
+          ['<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>', 'Show the cashier your payment screen']
+        ].map(([ic, tx]) => `<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${ic}</svg></i><span>${tx}</span></li>`).join('') + `</ol></div></div>`
+      + `<div class="cd-tot pay"><span>To pay now${paying.label ? `<small>${esc(paying.label)} \u00b7 bill ${rm(tt.total)}</small>` : ''}</span><b>${rm(paying.total)}</b></div></div>`; return; }
   sc.innerHTML = `<div class="cd-ord">${top}`
     + `<div class="cd-ls">` + S.cart.slice().reverse().map(l => { const d = lineDesc(l), isNew = prev.length && !prev.includes(l.key + ':' + l.qty);
         return `<div class="cd-l${isNew ? ' new' : ''}"><span class="q">${l.qty}×</span><img src="${IMG[l.id]}" alt=""><span class="t"><b>${esc(BY[l.id].name)}</b>${d ? `<i>${esc(d)}</i>` : ''}</span><span class="num">${rm(l.unit * l.qty)}</span></div>`; }).join('') + `</div>`
